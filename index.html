@@ -8,13 +8,14 @@
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
 
-    <!-- Vazirmatn & Inter Fonts -->
+    <!-- Vazirmatn Font with instant system font fallback -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <!-- JSZip for Batch ZIP Downloads -->
-    <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+    <!-- JSZip with automatic fallback -->
+    <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"
+            onerror="const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';document.head.appendChild(s);"></script>
 
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
@@ -24,15 +25,16 @@
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Vazirmatn', 'Inter', 'system-ui', 'sans-serif'],
+                        sans: ['Vazirmatn', 'Tahoma', 'Segoe UI', 'system-ui', '-apple-system', 'sans-serif'],
                     },
                     colors: {
                         studio: {
-                            bg: '#FFF9FB',
-                            border: '#FCE7F3',
-                            soft: '#FDF2F8',
-                            pink: '#EC4899',
-                            pinkDark: '#DB2777',
+                            bg: '#FFF7FA',
+                            accent: '#FCE7F3',
+                            primary: '#DB2777',
+                            primaryHover: '#BE185D',
+                            border: '#FBCFE8',
+                            soft: '#FFF0F5'
                         }
                     }
                 }
@@ -42,12 +44,12 @@
 
     <style>
         body {
-            background-color: #FFF9FB;
+            background-color: #FFF7FA;
             color: #1F2937;
-            font-family: 'Vazirmatn', 'Inter', system-ui, sans-serif;
+            font-family: 'Vazirmatn', 'Tahoma', 'Segoe UI', system-ui, -apple-system, sans-serif;
+            overflow-x: hidden;
         }
 
-        /* Clean checkerboard background for transparent PNG/WebP preview */
         .checkerboard {
             background-color: #ffffff;
             background-image:
@@ -55,55 +57,48 @@
                 linear-gradient(-45deg, #f3e8ee 25%, transparent 25%),
                 linear-gradient(45deg, transparent 75%, #f3e8ee 75%),
                 linear-gradient(-45deg, transparent 75%, #f3e8ee 75%);
-            background-size: 16px 16px;
-            background-position: 0 0, 0 8px, 8px -8px, -8px 0px;
+            background-size: 14px 14px;
+            background-position: 0 0, 0 7px, 7px -7px, -7px 0px;
         }
 
         .studio-card {
             background: #FFFFFF;
             border: 1px solid #FCE7F3;
-            box-shadow: 0 4px 20px -4px rgba(236, 72, 153, 0.06);
+            box-shadow: 0 4px 20px -6px rgba(219, 39, 119, 0.08);
         }
 
         input[type="range"] {
-            accent-color: #EC4899;
+            accent-color: #DB2777;
         }
     </style>
 </head>
-<body class="min-h-screen flex flex-col justify-between selection:bg-pink-100 selection:text-pink-700">
+<body class="min-h-screen flex flex-col justify-between selection:bg-pink-100 selection:text-pink-800">
 
     <!-- Header -->
-    <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-studio-border px-4 sm:px-8 py-4">
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-studio-accent px-4 sm:px-8 py-4">
         <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
             <div class="flex items-center gap-3">
-                <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-studio-pinkDark to-studio-pink flex items-center justify-center text-white shadow-md shadow-pink-500/25 shrink-0">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-studio-primaryHover to-studio-primary flex items-center justify-center text-white shadow-md shadow-pink-500/20 shrink-0">
                     <i data-lucide="sparkles" class="w-5 h-5"></i>
                 </div>
                 <div>
                     <h1 class="text-base sm:text-xl font-extrabold text-gray-800 tracking-tight flex flex-wrap items-center gap-2">
                         <span>NAFAS Studio</span>
-                        <span class="text-gray-300 font-normal hidden sm:inline">|</span>
+                        <span class="text-pink-200 font-normal hidden sm:inline">|</span>
                         <span class="text-sm sm:text-base font-bold text-gray-700">استودیو هوشمند تصاویر محصولات</span>
-                        <span class="text-[11px] font-semibold bg-studio-soft text-studio-pinkDark px-2.5 py-0.5 rounded-full border border-studio-border">
+                        <span class="text-[11px] font-bold bg-studio-accent text-studio-primary px-2.5 py-0.5 rounded-full">
                             1000×1000 WebP &lt; 500KB
                         </span>
                     </h1>
                     <p class="text-xs text-gray-500 mt-0.5">
-                        حذف واقعی پس‌زمینه با هوش مصنوعی • ارتقای تصاویر کوچک به ۱۰۰۰×۱۰۰۰ پیکسل • فشرده‌سازی هوشمند WebP
+                        حذف پس‌زمینه با هوش مصنوعی در پس‌زمینه (بدون هنگ کروم) • ارتقای تصاویر کوچک به ۱۰۰۰×۱۰۰۰ • خروجی WebP باکیفیت
                     </p>
                 </div>
             </div>
 
             <div class="flex items-center gap-2 sm:gap-3">
-                <!-- AI Model Status Pill -->
-                <div id="aiPill" class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-studio-soft text-gray-600 border border-studio-border">
-                    <span id="aiPillDot" class="w-2 h-2 rounded-full bg-amber-400"></span>
-                    <span id="aiPillText">مدل هوش مصنوعی آماده بارگذاری</span>
-                </div>
-
-                <!-- Batch Download ZIP Button -->
                 <button id="downloadAllBtn" type="button" disabled
-                    class="px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold bg-studio-pink hover:bg-studio-pinkDark disabled:bg-gray-200 disabled:text-gray-400 disabled:cursor-not-allowed text-white transition flex items-center gap-2 shadow-md shadow-pink-500/20 cursor-pointer">
+                    class="px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold bg-studio-primary hover:bg-studio-primaryHover disabled:bg-gray-200 disabled:text-gray-400 disabled:cursor-not-allowed text-white transition flex items-center gap-2 shadow-md shadow-pink-500/20 cursor-pointer">
                     <i data-lucide="archive" class="w-4 h-4"></i>
                     <span>دانلود همه (ZIP)</span>
                     <span id="readyCountBadge" class="hidden bg-white/25 px-1.5 py-0.5 rounded-md text-[11px]">0</span>
@@ -112,124 +107,127 @@
         </div>
     </header>
 
-    <!-- Toast Notifications -->
+    <!-- Toast Container -->
     <div id="toastContainer" class="fixed bottom-5 left-5 z-50 flex flex-col gap-2 max-w-sm w-[calc(100%-2.5rem)] pointer-events-none"></div>
 
-    <!-- Main Workspace -->
+    <!-- Main Content -->
     <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-8 py-6 space-y-6">
 
-        <!-- AI Model Loading / Ready Banner -->
-        <div id="aiBanner" class="hidden studio-card rounded-3xl p-4 sm:p-5 border-pink-200 bg-white">
-            <div class="flex items-center justify-between gap-3 mb-2">
+        <!-- Live Engine & Web Worker Status Bar -->
+        <section id="engineStatusBar" class="studio-card rounded-2xl p-4 border-pink-200">
+            <div class="flex flex-wrap items-center justify-between gap-3">
                 <div class="flex items-center gap-2.5">
-                    <div id="aiSpinner" class="w-5 h-5 border-2 border-studio-pink border-t-transparent rounded-full animate-spin shrink-0"></div>
-                    <span id="aiBannerTitle" class="text-xs sm:text-sm font-bold text-gray-800">
-                        در حال بارگذاری مدل هوش مصنوعی حذف پس‌زمینه (فقط بار اول)...
+                    <span id="engineDot" class="w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0"></span>
+                    <span id="engineStatusText" class="text-xs sm:text-sm font-bold text-gray-800">
+                        موتور هوش مصنوعی آماده شروع (با آپلود اولین عکس در پس‌زمینه بارگذاری می‌شود)
                     </span>
                 </div>
-                <span id="aiBannerPct" class="text-xs font-extrabold text-studio-pinkDark bg-studio-soft px-2.5 py-1 rounded-full">0%</span>
+                <span id="enginePctBadge" class="hidden text-xs font-extrabold text-studio-primary bg-studio-accent px-2.5 py-0.5 rounded-full">0%</span>
             </div>
-            <div class="w-full h-2.5 bg-studio-soft rounded-full overflow-hidden border border-studio-border">
-                <div id="aiProgressBar" class="h-full bg-gradient-to-l from-studio-pinkDark to-studio-pink rounded-full transition-all duration-200" style="width: 0%"></div>
+            <div id="engineProgressWrap" class="hidden mt-3">
+                <div class="w-full h-2 bg-studio-accent rounded-full overflow-hidden">
+                    <div id="engineProgressFill" class="h-full bg-gradient-to-l from-studio-primaryHover to-studio-primary rounded-full transition-all duration-200" style="width: 0%"></div>
+                </div>
+                <p id="engineSubText" class="text-[11px] text-gray-500 mt-1.5">در حال دریافت مدل RMBG-1.4...</p>
             </div>
-            <p id="aiBannerSub" class="text-[11px] text-gray-500 mt-2">
-                مدل حرفه‌ای RMBG-1.4 برای جداسازی دقیق محصول از پس‌زمینه در حال دریافت است.
-            </p>
-        </div>
+            <div id="fileProtocolTip" class="hidden mt-2.5 text-[11px] text-amber-700 bg-amber-50 border border-amber-200 rounded-xl px-3 py-2">
+                نکته: فایل را به‌صورت مستقیم از روی هارد (<span dir="ltr" class="font-mono">file://</span>) باز کرده‌اید. برای اجرای کاملاً روان در Web Worker بدون فریز روی ویندوز، پیشنهاد می‌شود از طریق لینک HTTPS (گیت‌هاب پیجز یا هاست سایتتان) باز کنید.
+            </div>
+        </section>
 
         <!-- Settings Panel -->
-        <section class="studio-card rounded-3xl p-5 sm:p-6 space-y-5">
+        <section class="studio-card rounded-3xl p-5 sm:p-6 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2">
-                <h2 class="text-sm sm:text-base font-bold text-gray-800 flex items-center gap-2">
-                    <i data-lucide="sliders-horizontal" class="w-4 h-4 text-studio-pink"></i>
-                    <span>تنظیمات خروجی استاندارد</span>
+                <h2 class="text-sm sm:text-base font-extrabold text-gray-800 flex items-center gap-2">
+                    <i data-lucide="sliders-horizontal" class="w-4 h-4 text-studio-primary"></i>
+                    <span>تنظیمات خروجی ۱۰۰۰×۱۰۰۰</span>
                 </h2>
-                <span class="text-xs text-gray-500 bg-studio-soft px-3 py-1 rounded-full border border-studio-border">
-                    تغییر این تنظیمات بلافاصله بدون اجرای مجدد هوش مصنوعی اعمال می‌شود
+                <span class="text-[11px] text-gray-500 bg-studio-soft px-3 py-1 rounded-full border border-studio-accent">
+                    تغییر تنظیمات بلافاصله بدون اجرای مجدد هوش مصنوعی اعمال می‌شود
                 </span>
             </div>
 
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-5">
-                <!-- 1. Background Color Pill Selector -->
-                <div class="bg-studio-bg/70 rounded-2xl p-4 border border-studio-border flex flex-col justify-between gap-3">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+                <!-- Background Selector -->
+                <div class="bg-studio-bg rounded-2xl p-4 border border-studio-accent flex flex-col justify-between gap-3">
                     <span class="text-xs sm:text-sm font-bold text-gray-700 flex items-center gap-2">
-                        <i data-lucide="palette" class="w-4 h-4 text-studio-pink"></i>
-                        <span>پس‌زمینه خروجی پس از حذف</span>
+                        <i data-lucide="palette" class="w-4 h-4 text-studio-primary"></i>
+                        <span>پس‌زمینه خروجی</span>
                     </span>
                     <div class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3 gap-2">
                         <button type="button" data-bg="transparent"
-                            class="bg-pill active ring-2 ring-studio-pink bg-white text-studio-pinkDark rounded-xl px-2.5 py-2 text-[11px] font-bold border border-pink-200 flex items-center justify-center gap-1.5 transition cursor-pointer">
+                            class="bg-pill active ring-2 ring-studio-primary bg-white text-studio-primary rounded-xl px-2.5 py-2 text-[11px] font-bold border border-pink-200 flex items-center justify-center gap-1.5 transition cursor-pointer">
                             <span class="w-3.5 h-3.5 rounded-full checkerboard border border-gray-300 shrink-0"></span>
-                            <span>شفاف (حذف کامل)</span>
+                            <span>شفاف (حذف کامل پس‌زمینه)</span>
                         </button>
                         <button type="button" data-bg="#FFFFFF"
                             class="bg-pill bg-white hover:bg-gray-50 text-gray-700 rounded-xl px-2.5 py-2 text-[11px] font-semibold border border-gray-200 flex items-center justify-center gap-1.5 transition cursor-pointer">
                             <span class="w-3.5 h-3.5 rounded-full bg-white border border-gray-300 shrink-0"></span>
                             <span>سفید خالص</span>
                         </button>
-                        <button type="button" data-bg="#FDF2F8"
-                            class="bg-pill bg-white hover:bg-pink-50/50 text-gray-700 rounded-xl px-2.5 py-2 text-[11px] font-semibold border border-gray-200 flex items-center justify-center gap-1.5 transition cursor-pointer">
-                            <span class="w-3.5 h-3.5 rounded-full bg-[#FDF2F8] border border-pink-200 shrink-0"></span>
+                        <button type="button" data-bg="#FFF0F5"
+                            class="bg-pill bg-white hover:bg-pink-50 text-gray-700 rounded-xl px-2.5 py-2 text-[11px] font-semibold border border-gray-200 flex items-center justify-center gap-1.5 transition cursor-pointer">
+                            <span class="w-3.5 h-3.5 rounded-full bg-[#FFF0F5] border border-pink-200 shrink-0"></span>
                             <span>صورتی پاستلی</span>
                         </button>
                     </div>
                 </div>
 
-                <!-- 2. Framing Mode -->
-                <div class="bg-studio-bg/70 rounded-2xl p-4 border border-studio-border flex flex-col justify-between gap-3">
+                <!-- Framing Mode -->
+                <div class="bg-studio-bg rounded-2xl p-4 border border-studio-accent flex flex-col justify-between gap-3">
                     <span class="text-xs sm:text-sm font-bold text-gray-700 flex items-center gap-2">
-                        <i data-lucide="crop" class="w-4 h-4 text-studio-pink"></i>
-                        <span>حالت کادربندی ۱۰۰۰×۱۰۰۰</span>
+                        <i data-lucide="crop" class="w-4 h-4 text-studio-primary"></i>
+                        <span>حالت کادربندی</span>
                     </span>
                     <div class="grid grid-cols-2 gap-2">
                         <button type="button" data-fit="contain"
-                            class="fit-pill active ring-2 ring-studio-pink bg-white rounded-xl p-2.5 text-right border border-pink-200 transition cursor-pointer">
-                            <div class="text-xs font-bold text-gray-800">جاگذاری کامل در کادر</div>
-                            <div class="text-[10px] text-studio-pinkDark mt-0.5 font-medium">توصیه‌شده (بدون برش)</div>
+                            class="fit-pill active ring-2 ring-studio-primary bg-white rounded-xl p-2.5 text-right border border-pink-200 transition cursor-pointer">
+                            <div class="text-xs font-bold text-gray-800">جاگذاری کامل با حاشیه</div>
+                            <div class="text-[10px] text-studio-primary mt-0.5 font-medium">پیش‌فرض (بدون برش)</div>
                         </button>
                         <button type="button" data-fit="cover"
                             class="fit-pill bg-white hover:bg-gray-50 rounded-xl p-2.5 text-right border border-gray-200 transition cursor-pointer">
-                            <div class="text-xs font-bold text-gray-800">پر کردن کادر</div>
-                            <div class="text-[10px] text-gray-500 mt-0.5">برش مرکزی مربع</div>
+                            <div class="text-xs font-bold text-gray-800">برش مرکزی (پر کردن کادر)</div>
+                            <div class="text-[10px] text-gray-500 mt-0.5">پر کردن کل مربع</div>
                         </button>
                     </div>
                 </div>
 
-                <!-- 3. Product Scale in Frame -->
-                <div class="bg-studio-bg/70 rounded-2xl p-4 border border-studio-border flex flex-col justify-between gap-2">
+                <!-- Scale Slider -->
+                <div class="bg-studio-bg rounded-2xl p-4 border border-studio-accent flex flex-col justify-between gap-2">
                     <div class="flex items-center justify-between">
-                        <label for="zoomSlider" class="text-xs sm:text-sm font-bold text-gray-700 flex items-center gap-2">
-                            <i data-lucide="zoom-in" class="w-4 h-4 text-studio-pink"></i>
+                        <label for="scaleSlider" class="text-xs sm:text-sm font-bold text-gray-700 flex items-center gap-2">
+                            <i data-lucide="zoom-in" class="w-4 h-4 text-studio-primary"></i>
                             <span>مقیاس محصول در کادر</span>
                         </label>
-                        <span id="zoomValueBadge" class="text-xs font-extrabold text-studio-pinkDark bg-white px-2.5 py-0.5 rounded-lg border border-studio-border">85%</span>
+                        <span id="scaleValueBadge" class="text-xs font-extrabold text-studio-primary bg-white px-2.5 py-0.5 rounded-lg border border-studio-accent">86%</span>
                     </div>
-                    <input id="zoomSlider" type="range" min="50" max="100" value="85" class="w-full cursor-pointer mt-1">
+                    <input id="scaleSlider" type="range" min="55" max="100" value="86" class="w-full cursor-pointer mt-1">
                     <div class="flex justify-between text-[10px] text-gray-400">
-                        <span>50% (حاشیه زیاد)</span>
-                        <span>85% (استاندارد)</span>
-                        <span>100% (حداکثر کادر)</span>
+                        <span>55%</span>
+                        <span>86% (استاندارد)</span>
+                        <span>100%</span>
                     </div>
                 </div>
             </div>
         </section>
 
         <!-- Drag & Drop Upload Zone -->
-        <section id="dropZone" class="group cursor-pointer rounded-3xl border-2 border-dashed border-pink-300 hover:border-studio-pink bg-white hover:bg-studio-soft/40 transition-all p-8 sm:p-12 text-center shadow-sm">
+        <section id="dropZone" class="group cursor-pointer rounded-3xl border-2 border-dashed border-pink-300 hover:border-studio-primary bg-white hover:bg-studio-soft/60 transition-all p-8 sm:p-10 text-center shadow-sm">
             <input id="fileInput" type="file" multiple accept="image/*" class="hidden">
             <div class="max-w-lg mx-auto flex flex-col items-center">
-                <div class="w-16 h-16 rounded-2xl bg-studio-soft group-hover:bg-pink-100 text-studio-pink flex items-center justify-center mb-4 transition-transform group-hover:scale-105">
-                    <i data-lucide="upload-cloud" class="w-8 h-8"></i>
+                <div class="w-14 h-14 rounded-2xl bg-studio-accent group-hover:bg-pink-200/70 text-studio-primary flex items-center justify-center mb-4 transition-transform group-hover:scale-105">
+                    <i data-lucide="upload-cloud" class="w-7 h-7"></i>
                 </div>
                 <h3 class="text-base sm:text-lg font-extrabold text-gray-800 mb-1.5">
-                    تصاویر محصولات را اینجا رها کنید یا کلیک کنید
+                    تصاویر محصولات را اینجا رها کنید یا کلیک نمایید
                 </h3>
                 <p class="text-xs sm:text-sm text-gray-500 mb-5 leading-relaxed">
-                    پشتیبانی از JPG، PNG، WebP، AVIF، BMP و GIF • انتخاب هم‌زمان چند عکس
+                    پشتیبانی از JPG، PNG، WebP، GIF، BMP و AVIF • پردازش صف‌بندی‌شده (تک‌به‌تک) برای مصرف کم رم در ویندوز
                     <br>
-                    عکس‌های کوچک‌تر (مثل ۷۰۰×۴۰۰) به‌صورت خودکار به <strong class="text-studio-pinkDark">۱۰۰۰×۱۰۰۰ پیکسل</strong> ارتقا می‌یابند
+                    تصاویر کوچک‌تر (مثلاً ۷۰۰×۴۰۰) با کیفیت بالا به <strong class="text-studio-primary">۱۰۰۰×۱۰۰۰ پیکسل</strong> ارتقا می‌یابند
                 </p>
-                <span class="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-studio-pink group-hover:bg-studio-pinkDark text-white text-xs sm:text-sm font-bold shadow-md shadow-pink-500/20 transition">
+                <span class="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-studio-primary group-hover:bg-studio-primaryHover text-white text-xs sm:text-sm font-bold shadow-md shadow-pink-500/20 transition">
                     <i data-lucide="image-plus" class="w-4 h-4"></i>
                     <span>انتخاب تصاویر از سیستم</span>
                 </span>
@@ -240,38 +238,38 @@
         <section id="resultsSection" class="hidden space-y-4">
             <div class="flex items-center justify-between">
                 <h3 class="text-base font-extrabold text-gray-800 flex items-center gap-2">
-                    <i data-lucide="images" class="w-5 h-5 text-studio-pink"></i>
+                    <i data-lucide="images" class="w-5 h-5 text-studio-primary"></i>
                     <span>تصاویر پردازش‌شده</span>
-                    <span id="itemCountBadge" class="text-xs bg-pink-100 text-studio-pinkDark px-2.5 py-0.5 rounded-full font-extrabold">0</span>
+                    <span id="itemCountBadge" class="text-xs bg-studio-accent text-studio-primary px-2.5 py-0.5 rounded-full font-extrabold">0</span>
                 </h3>
                 <button id="clearAllBtn" type="button"
-                    class="text-xs font-semibold text-gray-500 hover:text-red-600 flex items-center gap-1.5 px-3 py-1.5 rounded-xl hover:bg-red-50 transition cursor-pointer">
+                    class="text-xs font-bold text-gray-500 hover:text-red-600 flex items-center gap-1.5 px-3 py-2 rounded-xl hover:bg-red-50 transition cursor-pointer">
                     <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
                     <span>پاک کردن لیست</span>
                 </button>
             </div>
 
-            <div id="cardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <!-- Image cards injected here -->
+            <div id="cardsGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Cards injected dynamically -->
             </div>
         </section>
 
     </main>
 
     <!-- Footer -->
-    <footer class="mt-12 border-t border-studio-border bg-white/80 py-5 px-4 text-center">
-        <p class="text-xs sm:text-sm font-medium text-gray-500 tracking-wide">
-            Designed by <span class="font-extrabold text-studio-pinkDark">NAFAS</span>
+    <footer class="mt-12 border-t border-studio-accent bg-white/90 py-5 px-4 text-center">
+        <p class="text-xs sm:text-sm font-semibold text-gray-500 tracking-wide">
+            Designed by <span class="font-extrabold text-studio-primary">NAFAS</span>
         </p>
     </footer>
 
-    <!-- Manual Crop / Pan / Zoom Modal -->
+    <!-- Interactive Manual Framing Modal ("تنظیم کادر") -->
     <div id="adjustModal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-studio-border space-y-5">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-studio-accent space-y-5">
             <div class="flex items-center justify-between border-b border-gray-100 pb-3">
                 <h3 class="text-base font-extrabold text-gray-800 flex items-center gap-2">
-                    <i data-lucide="move" class="w-4 h-4 text-studio-pink"></i>
-                    <span>تنظیم دستی کادر ۱۰۰۰×۱۰۰۰</span>
+                    <i data-lucide="move" class="w-4 h-4 text-studio-primary"></i>
+                    <span>تنظیم کادر ۱۰۰۰×۱۰۰۰</span>
                 </h3>
                 <button id="closeModalBtn" type="button" class="p-1.5 rounded-xl hover:bg-gray-100 text-gray-500 cursor-pointer">
                     <i data-lucide="x" class="w-5 h-5"></i>
@@ -279,19 +277,19 @@
             </div>
 
             <p class="text-xs text-gray-500">
-                محصول را با ماوس یا لمس داخل کادر جابه‌جا کنید و میزان زوم را تنظیم نمایید.
+                محصول را با ماوس یا لمس داخل کادر بکشید و بزرگ‌نمایی را تنظیم کنید.
             </p>
 
-            <div class="relative w-full aspect-square max-w-[320px] mx-auto rounded-2xl overflow-hidden border-2 border-studio-pink checkerboard cursor-grab active:cursor-grabbing shadow-inner">
+            <div class="relative w-full aspect-square max-w-[320px] mx-auto rounded-2xl overflow-hidden border-2 border-studio-primary checkerboard cursor-grab active:cursor-grabbing shadow-inner">
                 <canvas id="modalPreviewCanvas" width="500" height="500" class="w-full h-full block"></canvas>
             </div>
 
             <div class="space-y-2">
                 <div class="flex justify-between text-xs font-bold text-gray-700">
                     <span>بزرگ‌نمایی (Zoom)</span>
-                    <span id="modalZoomLabel" class="text-studio-pinkDark">85%</span>
+                    <span id="modalZoomLabel" class="text-studio-primary">86%</span>
                 </div>
-                <input id="modalZoomSlider" type="range" min="40" max="200" value="85" class="w-full cursor-pointer">
+                <input id="modalZoomSlider" type="range" min="40" max="200" value="86" class="w-full cursor-pointer">
             </div>
 
             <div class="flex items-center justify-end gap-3 pt-2">
@@ -300,104 +298,60 @@
                     بازنشانی
                 </button>
                 <button id="saveAdjustBtn" type="button"
-                    class="px-5 py-2.5 rounded-xl text-xs font-bold bg-studio-pink hover:bg-studio-pinkDark text-white shadow-md shadow-pink-500/20 transition cursor-pointer">
-                    ذخیره و بروزرسانی WebP
+                    class="px-5 py-2.5 rounded-xl text-xs font-bold bg-studio-primary hover:bg-studio-primaryHover text-white shadow-md shadow-pink-500/20 transition cursor-pointer">
+                    اعمال و ساخت WebP
                 </button>
             </div>
         </div>
     </div>
 
-    <!-- Main Application Module -->
+    <!-- Main Application Script -->
     <script type="module">
-        import { AutoModel, AutoProcessor, env, RawImage } from 'https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2';
-
-        // CRITICAL configuration for reliable execution on BOTH HTTPS (GitHub Pages) AND local file://
-        env.allowLocalModels = false;
-        env.useBrowserCache = (window.location.protocol === 'http:' || window.location.protocol === 'https:');
-        env.backends.onnx.wasm.proxy = false;
-        env.backends.onnx.wasm.numThreads = 1;
-
-        // Render initial Lucide icons
         lucide.createIcons();
 
         // --- Application State ---
         const state = {
-            bgColor: 'transparent', // 'transparent' | '#FFFFFF' | '#FDF2F8'
+            bgColor: 'transparent', // 'transparent' | '#FFFFFF' | '#FFF0F5'
             fitMode: 'contain',     // 'contain' | 'cover'
-            globalZoom: 0.85,
+            globalScale: 0.86,
             items: [],
-            aiPromise: null,
+            queue: [],
+            isProcessingQueue: false,
+            worker: null,
+            workerFailed: false,
             aiReady: false,
-            model: null,
-            processor: null,
+            fallbackEngine: null,
+            pendingWorkerRequests: new Map(),
             editingItemId: null,
-            tempTransform: { zoom: 0.85, offsetX: 0, offsetY: 0 }
+            tempTransform: { zoom: 0.86, offsetX: 0, offsetY: 0 }
         };
 
-        // --- Toast Helper (No alert() ever) ---
-        function showToast(message, type = 'info') {
-            const container = document.getElementById('toastContainer');
-            const toast = document.createElement('div');
-            const styles = {
-                info: 'bg-white border-pink-200 text-gray-800',
-                success: 'bg-emerald-50 border-emerald-200 text-emerald-800',
-                error: 'bg-red-50 border-red-200 text-red-800'
-            };
-            toast.className = `pointer-events-auto p-3.5 rounded-2xl border shadow-lg text-xs font-semibold transition-all duration-300 translate-y-2 opacity-0 ${styles[type] || styles.info}`;
-            toast.textContent = message;
-            container.appendChild(toast);
+        // --- Inline ES Module Web Worker Code ---
+        const workerCode = `
+            import { AutoModel, AutoProcessor, RawImage, env } from 'https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2';
 
-            requestAnimationFrame(() => {
-                toast.classList.remove('translate-y-2', 'opacity-0');
-            });
-
-            setTimeout(() => {
-                toast.classList.add('opacity-0', 'translate-y-2');
-                setTimeout(() => toast.remove(), 300);
-            }, 4500);
-        }
-
-        // --- Singleton AI Model Loader (briaai/RMBG-1.4) ---
-        function updateAiPill(status, text) {
-            const pill = document.getElementById('aiPill');
-            const dot = document.getElementById('aiPillDot');
-            const label = document.getElementById('aiPillText');
-            if (!pill) return;
-
-            pill.classList.remove('hidden');
-            pill.classList.add('flex');
-            label.textContent = text;
-
-            dot.className = 'w-2 h-2 rounded-full ' + (
-                status === 'ready' ? 'bg-emerald-500' :
-                status === 'loading' ? 'bg-studio-pink animate-pulse' :
-                status === 'error' ? 'bg-red-500' : 'bg-amber-400'
-            );
-        }
-
-        async function loadAiEngine() {
-            if (state.aiReady && state.model && state.processor) {
-                return { model: state.model, processor: state.processor };
+            env.allowLocalModels = false;
+            try {
+                env.useBrowserCache = (self.location.protocol !== 'file:');
+            } catch (e) {
+                env.useBrowserCache = false;
             }
-            if (state.aiPromise) return state.aiPromise;
+            env.backends.onnx.wasm.proxy = false;
+            env.backends.onnx.wasm.numThreads = 1;
 
-            const banner = document.getElementById('aiBanner');
-            const bannerTitle = document.getElementById('aiBannerTitle');
-            const bannerPct = document.getElementById('aiBannerPct');
-            const bannerBar = document.getElementById('aiProgressBar');
-            const bannerSub = document.getElementById('aiBannerSub');
-            const spinner = document.getElementById('aiSpinner');
-
-            banner.classList.remove('hidden');
-            spinner.classList.remove('hidden');
-            updateAiPill('loading', 'در حال بارگذاری مدل...');
-
-            // Track file download progress across chunks
+            let model = null;
+            let processor = null;
+            let loadPromise = null;
             const fileProgress = new Map();
 
-            state.aiPromise = (async () => {
-                try {
-                    const model = await AutoModel.from_pretrained('briaai/RMBG-1.4', {
+            async function ensureModel() {
+                if (model && processor) return { model, processor };
+                if (loadPromise) return loadPromise;
+
+                loadPromise = (async () => {
+                    self.postMessage({ type: 'status', status: 'loading', progress: 0, text: 'در حال اتصال به سرور مدل هوش مصنوعی...' });
+
+                    const loadedModel = await AutoModel.from_pretrained('briaai/RMBG-1.4', {
                         config: { model_type: 'custom' },
                         progress_callback: (info) => {
                             if (!info) return;
@@ -407,35 +361,27 @@
                                     total: info.total || 0,
                                     progress: info.progress || 0
                                 });
-
                                 let totalLoaded = 0;
                                 let totalSize = 0;
                                 for (const entry of fileProgress.values()) {
                                     totalLoaded += entry.loaded;
                                     totalSize += entry.total;
                                 }
-
                                 const pct = totalSize > 0
                                     ? Math.min(99, Math.round((totalLoaded / totalSize) * 100))
                                     : Math.min(99, Math.round(info.progress || 0));
-
-                                const loadedMB = (totalLoaded / (1024 * 1024)).toFixed(1);
-                                const totalMB = totalSize > 0 ? (totalSize / (1024 * 1024)).toFixed(1) : '?';
-
-                                bannerTitle.textContent = `در حال بارگذاری مدل هوش مصنوعی حذف پس‌زمینه (فقط بار اول)... ${pct}٪`;
-                                bannerPct.textContent = `${pct}%`;
-                                bannerBar.style.width = `${pct}%`;
-                                bannerSub.textContent = totalSize > 0
-                                    ? `دریافت شده: ${loadedMB} مگابایت از ${totalMB} مگابایت`
-                                    : 'در حال آماده‌سازی فایل‌های مدل RMBG-1.4...';
-                            } else if (info.status === 'ready') {
-                                bannerPct.textContent = '100%';
-                                bannerBar.style.width = '100%';
+                                self.postMessage({
+                                    type: 'status',
+                                    status: 'loading',
+                                    progress: pct,
+                                    loadedMB: (totalLoaded / (1024 * 1024)).toFixed(1),
+                                    totalMB: totalSize > 0 ? (totalSize / (1024 * 1024)).toFixed(1) : '?'
+                                });
                             }
                         }
                     });
 
-                    const processor = await AutoProcessor.from_pretrained('briaai/RMBG-1.4', {
+                    const loadedProcessor = await AutoProcessor.from_pretrained('briaai/RMBG-1.4', {
                         config: {
                             do_normalize: true,
                             do_pad: false,
@@ -450,47 +396,278 @@
                         }
                     });
 
-                    state.model = model;
-                    state.processor = processor;
-                    state.aiReady = true;
-
-                    spinner.classList.add('hidden');
-                    bannerTitle.textContent = 'مدل هوش مصنوعی آماده است ✓';
-                    bannerPct.textContent = 'آماده';
-                    bannerBar.style.width = '100%';
-                    bannerSub.textContent = 'تمام پردازش‌ها به‌صورت مستقیم و با دقت استودیویی روی سیستم شما انجام می‌شود.';
-                    updateAiPill('ready', 'مدل هوش مصنوعی آماده است');
-
-                    setTimeout(() => {
-                        banner.classList.add('hidden');
-                    }, 3500);
-
+                    model = loadedModel;
+                    processor = loadedProcessor;
+                    self.postMessage({ type: 'status', status: 'ready', progress: 100 });
                     return { model, processor };
+                })();
+
+                try {
+                    return await loadPromise;
                 } catch (err) {
-                    state.aiPromise = null;
-                    state.aiReady = false;
-                    banner.classList.add('hidden');
-                    updateAiPill('error', 'خطا در بارگذاری مدل');
+                    loadPromise = null;
                     throw err;
                 }
-            })();
+            }
 
-            return state.aiPromise;
+            self.onmessage = async (event) => {
+                const { id, type, blob } = event.data || {};
+                if (type !== 'segment') return;
+
+                try {
+                    const { model: m, processor: p } = await ensureModel();
+                    const image = await RawImage.fromBlob(blob);
+                    const { pixel_values } = await p(image);
+                    const { output } = await m({ input: pixel_values });
+
+                    const mask = await RawImage.fromTensor(output[0].mul(255).to('uint8')).resize(image.width, image.height);
+                    const maskCopy = new Uint8ClampedArray(mask.data);
+
+                    self.postMessage({
+                        type: 'result',
+                        id,
+                        maskBuffer: maskCopy.buffer,
+                        width: mask.width,
+                        height: mask.height,
+                        channels: mask.channels || 1
+                    }, [maskCopy.buffer]);
+                } catch (err) {
+                    self.postMessage({
+                        type: 'error',
+                        id,
+                        message: err?.message || String(err)
+                    });
+                }
+            };
+        `;
+
+        // --- Engine Status UI ---
+        function updateEngineUI(status, progress = 0, subText = '') {
+            const dot = document.getElementById('engineDot');
+            const text = document.getElementById('engineStatusText');
+            const pctBadge = document.getElementById('enginePctBadge');
+            const progWrap = document.getElementById('engineProgressWrap');
+            const progFill = document.getElementById('engineProgressFill');
+            const subEl = document.getElementById('engineSubText');
+
+            if (status === 'loading') {
+                dot.className = 'w-2.5 h-2.5 rounded-full bg-studio-primary animate-pulse shrink-0';
+                text.textContent = 'در حال بارگذاری مدل هوش مصنوعی حذف پس‌زمینه در پس‌زمینه (فقط بار اول)...';
+                pctBadge.classList.remove('hidden');
+                pctBadge.textContent = `${progress}%`;
+                progWrap.classList.remove('hidden');
+                progFill.style.width = `${progress}%`;
+                if (subText) subEl.textContent = subText;
+            } else if (status === 'ready') {
+                state.aiReady = true;
+                dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0';
+                text.textContent = 'موتور هوش مصنوعی آماده است (اجرای روان در پس‌زمینه)';
+                pctBadge.classList.remove('hidden');
+                pctBadge.textContent = 'آماده ✓';
+                progWrap.classList.add('hidden');
+            } else if (status === 'error') {
+                dot.className = 'w-2.5 h-2.5 rounded-full bg-red-500 shrink-0';
+                text.textContent = 'خطا در بارگذاری مدل هوش مصنوعی — در ویندوز اتصال اینترنت یا فیلترشکن را بررسی کنید';
+                pctBadge.classList.add('hidden');
+                progWrap.classList.add('hidden');
+            }
         }
 
-        // --- Tight Bounding Box Detection on Cutout Canvas (alpha > 15) ---
+        // --- Toast Helper ---
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            const styles = {
+                info: 'bg-white border-pink-200 text-gray-800',
+                success: 'bg-emerald-50 border-emerald-200 text-emerald-800',
+                error: 'bg-red-50 border-red-200 text-red-800'
+            };
+            toast.className = `pointer-events-auto p-3.5 rounded-2xl border shadow-lg text-xs font-semibold transition-all duration-300 translate-y-2 opacity-0 ${styles[type] || styles.info}`;
+            toast.textContent = message;
+            container.appendChild(toast);
+            requestAnimationFrame(() => toast.classList.remove('translate-y-2', 'opacity-0'));
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 4500);
+        }
+
+        // --- Initialize Web Worker (with Graceful Fallback for file:// SecurityError) ---
+        function initWorkerIfNeeded() {
+            if (state.worker || state.workerFailed) return;
+            try {
+                const blob = new Blob([workerCode], { type: 'text/javascript' });
+                const workerUrl = URL.createObjectURL(blob);
+                const worker = new Worker(workerUrl, { type: 'module' });
+
+                worker.onmessage = (event) => {
+                    const data = event.data || {};
+                    if (data.type === 'status') {
+                        if (data.status === 'loading') {
+                            const sub = data.totalMB && data.totalMB !== '?'
+                                ? `دریافت شده: ${data.loadedMB} مگابایت از ${data.totalMB} مگابایت`
+                                : (data.text || 'در حال دریافت فایل‌های مدل RMBG-1.4...');
+                            updateEngineUI('loading', data.progress || 0, sub);
+                        } else if (data.status === 'ready') {
+                            updateEngineUI('ready', 100);
+                        }
+                    } else if (data.type === 'result') {
+                        const pending = state.pendingWorkerRequests.get(data.id);
+                        if (pending) {
+                            state.pendingWorkerRequests.delete(data.id);
+                            pending.resolve({
+                                maskData: new Uint8ClampedArray(data.maskBuffer),
+                                width: data.width,
+                                height: data.height,
+                                channels: data.channels || 1
+                            });
+                        }
+                    } else if (data.type === 'error') {
+                        const pending = state.pendingWorkerRequests.get(data.id);
+                        if (pending) {
+                            state.pendingWorkerRequests.delete(data.id);
+                            pending.reject(new Error(data.message || 'Worker inference error'));
+                        }
+                    }
+                };
+
+                worker.onerror = (err) => {
+                    console.warn('Web Worker error, switching to main-thread fallback:', err);
+                    state.worker = null;
+                    state.workerFailed = true;
+                    if (window.location.protocol === 'file:') {
+                        document.getElementById('fileProtocolTip').classList.remove('hidden');
+                    }
+                    for (const [id, pending] of state.pendingWorkerRequests.entries()) {
+                        state.pendingWorkerRequests.delete(id);
+                        pending.reject(new Error('WORKER_FALLBACK'));
+                    }
+                };
+
+                state.worker = worker;
+            } catch (err) {
+                console.warn('Module Web Worker blocked (likely file://), using fallback:', err);
+                state.workerFailed = true;
+                if (window.location.protocol === 'file:') {
+                    document.getElementById('fileProtocolTip').classList.remove('hidden');
+                }
+            }
+        }
+
+        // --- Fallback Main-Thread AI Runner (Only if Web Worker is blocked on file://) ---
+        async function runFallbackSegmentation(blob) {
+            if (!state.fallbackEngine) {
+                updateEngineUI('loading', 5, 'در حال بارگذاری مدل در حالت سازگار...');
+                const { AutoModel, AutoProcessor, RawImage, env } = await import('https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2');
+                env.allowLocalModels = false;
+                try {
+                    env.useBrowserCache = (window.location.protocol !== 'file:');
+                } catch (e) {
+                    env.useBrowserCache = false;
+                }
+                env.backends.onnx.wasm.proxy = false;
+                env.backends.onnx.wasm.numThreads = 1;
+
+                const fileProgress = new Map();
+                const model = await AutoModel.from_pretrained('briaai/RMBG-1.4', {
+                    config: { model_type: 'custom' },
+                    progress_callback: (info) => {
+                        if (info?.status === 'progress' && info.file) {
+                            fileProgress.set(info.file, { loaded: info.loaded || 0, total: info.total || 0 });
+                            let loaded = 0, total = 0;
+                            for (const v of fileProgress.values()) { loaded += v.loaded; total += v.total; }
+                            const pct = total > 0 ? Math.min(99, Math.round((loaded / total) * 100)) : 50;
+                            updateEngineUI('loading', pct, `دریافت شده: ${(loaded / 1048576).toFixed(1)} مگابایت`);
+                        }
+                    }
+                });
+                const processor = await AutoProcessor.from_pretrained('briaai/RMBG-1.4', {
+                    config: {
+                        do_normalize: true,
+                        do_pad: false,
+                        do_rescale: true,
+                        do_resize: true,
+                        image_mean: [0.5, 0.5, 0.5],
+                        feature_extractor_type: 'ImageFeatureExtractor',
+                        image_std: [1, 1, 1],
+                        resample: 2,
+                        rescale_factor: 0.00392156862745098,
+                        size: { width: 1024, height: 1024 }
+                    }
+                });
+                state.fallbackEngine = { model, processor, RawImage };
+                updateEngineUI('ready', 100);
+            }
+
+            // Yield to UI before inference
+            await new Promise(r => setTimeout(r, 30));
+            const { model, processor, RawImage } = state.fallbackEngine;
+            const image = await RawImage.fromBlob(blob);
+            const { pixel_values } = await processor(image);
+            const { output } = await model({ input: pixel_values });
+            const mask = await RawImage.fromTensor(output[0].mul(255).to('uint8')).resize(image.width, image.height);
+            return {
+                maskData: new Uint8ClampedArray(mask.data),
+                width: mask.width,
+                height: mask.height,
+                channels: mask.channels || 1
+            };
+        }
+
+        // --- Unified Segmentation Call (Web Worker first, Fallback on SecurityError) ---
+        async function segmentImageBlob(blob) {
+            initWorkerIfNeeded();
+            if (state.worker && !state.workerFailed) {
+                const reqId = 'req_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+                try {
+                    return await new Promise((resolve, reject) => {
+                        state.pendingWorkerRequests.set(reqId, { resolve, reject });
+                        state.worker.postMessage({ type: 'segment', id: reqId, blob });
+                    });
+                } catch (err) {
+                    if (err?.message === 'WORKER_FALLBACK') {
+                        return await runFallbackSegmentation(blob);
+                    }
+                    throw err;
+                }
+            }
+            return await runFallbackSegmentation(blob);
+        }
+
+        // --- Canvas Helpers: High-Res Source (<=2048px) & Fast AI Input (<=1024px) ---
+        function createCappedCanvas(img, maxSide) {
+            let w = img.naturalWidth;
+            let h = img.naturalHeight;
+            if (w > maxSide || h > maxSide) {
+                const scale = maxSide / Math.max(w, h);
+                w = Math.max(1, Math.round(w * scale));
+                h = Math.max(1, Math.round(h * scale));
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.imageSmoothingEnabled = true;
+            ctx.imageSmoothingQuality = 'high';
+            ctx.drawImage(img, 0, 0, w, h);
+            return canvas;
+        }
+
+        function canvasToBlob(canvas, mime, quality) {
+            return new Promise((resolve) => canvas.toBlob(resolve, mime, quality));
+        }
+
+        // --- Tight Bounding Box Detection (alpha > 15) ---
         function computeTightBoundingBox(canvas) {
             const w = canvas.width;
             const h = canvas.height;
-            const ctx = canvas.getContext('2d');
-            const data = ctx.getImageData(0, 0, w, h).data;
-
+            const data = canvas.getContext('2d').getImageData(0, 0, w, h).data;
             let minX = w, minY = h, maxX = -1, maxY = -1;
 
             for (let y = 0; y < h; y++) {
-                const rowOffset = y * w * 4;
+                const row = y * w * 4;
                 for (let x = 0; x < w; x++) {
-                    if (data[rowOffset + x * 4 + 3] > 15) {
+                    if (data[row + x * 4 + 3] > 15) {
                         if (x < minX) minX = x;
                         if (x > maxX) maxX = x;
                         if (y < minY) minY = y;
@@ -499,35 +676,22 @@
                 }
             }
 
-            // If mask was completely empty, fall back to full canvas bounds
             if (maxX < minX || maxY < minY) {
                 return { x: 0, y: 0, width: w, height: h };
             }
-
-            return {
-                x: minX,
-                y: minY,
-                width: maxX - minX + 1,
-                height: maxY - minY + 1
-            };
+            return { x: minX, y: minY, width: maxX - minX + 1, height: maxY - minY + 1 };
         }
 
-        // --- Draw Cutout onto Exact 1000x1000 Square Canvas (Auto-Upscales Small Images) ---
+        // --- Draw Cutout onto Exact 1000x1000 Square (Smooth Upscaling for Small Images) ---
         function drawCutoutToSquare(ctx, cutoutCanvas, bbox, size, opts) {
             ctx.clearRect(0, 0, size, size);
 
-            // Fill selected background color (or leave transparent)
             if (opts.bgColor && opts.bgColor !== 'transparent') {
                 ctx.fillStyle = opts.bgColor;
                 ctx.fillRect(0, 0, size, size);
             }
 
-            const sx = bbox.x;
-            const sy = bbox.y;
-            const sw = bbox.width;
-            const sh = bbox.height;
-
-            // Compute scale so even small images (e.g. 700x400) upscale cleanly to 1000x1000
+            const { x: sx, y: sy, width: sw, height: sh } = bbox;
             const baseScale = opts.fitMode === 'cover'
                 ? Math.max(size / sw, size / sh)
                 : Math.min(size / sw, size / sh);
@@ -536,78 +700,73 @@
             const drawW = sw * finalScale;
             const drawH = sh * finalScale;
 
-            const scaleRatio = size / 1000;
-            const dx = (size - drawW) / 2 + (opts.offsetX * scaleRatio);
-            const dy = (size - drawH) / 2 + (opts.offsetY * scaleRatio);
+            const ratio = size / 1000;
+            const dx = (size - drawW) / 2 + (opts.offsetX * ratio);
+            const dy = (size - drawH) / 2 + (opts.offsetY * ratio);
 
             ctx.imageSmoothingEnabled = true;
             ctx.imageSmoothingQuality = 'high';
             ctx.drawImage(cutoutCanvas, sx, sy, sw, sh, dx, dy, drawW, drawH);
         }
 
-        function canvasToWebP(canvas, quality) {
-            return new Promise((resolve) => {
-                canvas.toBlob((blob) => resolve(blob), 'image/webp', quality);
-            });
-        }
-
-        // --- Smart WebP Compression Under 500 KB (Binary Search for Maximum Sharpness) ---
+        // --- High-Quality WebP Compression Under 500 KB ---
         async function encodeWebPUnder500KB(canvas) {
-            const MAX_BYTES = 495 * 1024; // 495 KB safety ceiling (< 500 KB guaranteed)
+            const LIMIT = 500 * 1024;
 
-            let bestQuality = 0.96;
-            let bestBlob = await canvasToWebP(canvas, bestQuality);
-
-            if (!bestBlob) {
-                throw new Error('مرورگر نتوانست خروجی WebP تولید کند.');
+            // 1. Try near-lossless 0.95 first and stop immediately if <= 500KB
+            const q95 = await canvasToBlob(canvas, 'image/webp', 0.95);
+            if (!q95) throw new Error('مرورگر نتوانست فایل WebP بسازد.');
+            if (q95.size <= LIMIT) {
+                return { blob: q95, quality: 0.95 };
             }
 
-            if (bestBlob.size <= MAX_BYTES) {
-                return { blob: bestBlob, quality: bestQuality };
-            }
+            // 2. 8-step binary search between 0.40 and 0.94
+            let low = 0.40;
+            let high = 0.94;
+            let bestBlob = null;
+            let bestQuality = low;
 
-            // Binary search between 0.15 and 0.95 for 7 iterations
-            let low = 0.15;
-            let high = 0.95;
-            let validBlob = null;
-            let validQuality = low;
-
-            for (let i = 0; i < 7; i++) {
+            for (let i = 0; i < 8; i++) {
                 const mid = (low + high) / 2;
-                const candidate = await canvasToWebP(canvas, mid);
-                if (candidate && candidate.size <= MAX_BYTES) {
-                    validBlob = candidate;
-                    validQuality = mid;
+                const cand = await canvasToBlob(canvas, 'image/webp', mid);
+                if (cand && cand.size <= LIMIT) {
+                    bestBlob = cand;
+                    bestQuality = mid;
                     low = mid;
                 } else {
                     high = mid;
                 }
             }
 
-            if (validBlob) {
-                return { blob: validBlob, quality: validQuality };
+            if (bestBlob) {
+                return { blob: bestBlob, quality: bestQuality };
             }
 
-            // Fallback at minimum quality if still above limit
-            const minBlob = await canvasToWebP(canvas, 0.15);
-            return { blob: minBlob, quality: 0.15 };
+            // 3. Only if still > 500KB at 0.40, step down as needed
+            let q = 0.35;
+            let fallbackBlob = await canvasToBlob(canvas, 'image/webp', q);
+            while (fallbackBlob && fallbackBlob.size > LIMIT && q > 0.10) {
+                q = Math.max(0.10, q - 0.05);
+                fallbackBlob = await canvasToBlob(canvas, 'image/webp', q);
+            }
+            return { blob: fallbackBlob, quality: q };
         }
 
-        // --- Render Final 1000x1000 WebP for an Item (Instant, No AI Re-run) ---
+        // --- Render Final 1000x1000 WebP from Cached Cutout (Instant) ---
         async function renderFinalWebP(item) {
             if (!item.cutoutCanvas || !item.bbox) return;
 
             item.status = 'rendering';
-            item.statusText = 'در حال ساخت خروجی ۱۰۰۰×۱۰۰۰ WebP زیر ۵۰۰ کیلوبایت...';
+            item.statusText = 'در حال ساخت خروجی ۱۰۰۰×۱۰۰۰ WebP...';
             updateCardUI(item);
 
             try {
-                const canvas = document.createElement('canvas');
-                canvas.width = 1000;
-                canvas.height = 1000;
-                const ctx = canvas.getContext('2d');
+                const outCanvas = document.createElement('canvas');
+                outCanvas.width = 1000;
+                outCanvas.height = 1000;
+                const outCtx = outCanvas.getContext('2d');
 
-                drawCutoutToSquare(ctx, item.cutoutCanvas, item.bbox, 1000, {
+                drawCutoutToSquare(outCtx, item.cutoutCanvas, item.bbox, 1000, {
                     bgColor: state.bgColor,
                     fitMode: state.fitMode,
                     zoom: item.transform.zoom,
@@ -615,10 +774,9 @@
                     offsetY: item.transform.offsetY
                 });
 
-                const { blob, quality } = await encodeWebPUnder500KB(canvas);
+                const { blob, quality } = await encodeWebPUnder500KB(outCanvas);
 
                 if (item.outputUrl) URL.revokeObjectURL(item.outputUrl);
-
                 item.outputBlob = blob;
                 item.outputUrl = URL.createObjectURL(blob);
                 item.outputSize = blob.size;
@@ -627,7 +785,7 @@
                 item.statusText = 'آماده دانلود';
                 item.errorDetail = '';
             } catch (err) {
-                console.error('Render WebP error:', err);
+                console.error('WebP render error:', err);
                 item.status = 'error';
                 item.statusText = 'خطا در تولید فایل WebP';
                 item.errorDetail = err?.message || String(err);
@@ -637,57 +795,79 @@
             updateGlobalButtons();
         }
 
-        // --- Full AI Pipeline for Each Uploaded Image ---
-        async function processItemWithAI(item) {
+        // --- Sequential Queue Processor (1 image at a time to protect Windows RAM) ---
+        async function processQueue() {
+            if (state.isProcessingQueue) return;
+            state.isProcessingQueue = true;
+
+            while (state.queue.length > 0) {
+                const itemId = state.queue.shift();
+                const item = state.items.find(i => i.id === itemId);
+                if (!item) continue;
+
+                await processSingleItem(item);
+            }
+
+            state.isProcessingQueue = false;
+        }
+
+        async function processSingleItem(item) {
             item.status = 'processing';
-            item.statusText = 'در حال بارگذاری و اجرای هوش مصنوعی حذف پس‌زمینه...';
+            item.statusText = 'در حال حذف پس‌زمینه با هوش مصنوعی در پس‌زمینه...';
             item.errorDetail = '';
             updateCardUI(item);
 
             try {
-                const { model, processor } = await loadAiEngine();
+                // 1. High-res source canvas (max 2048px) for razor-sharp original quality
+                const sourceCanvas = createCappedCanvas(item.originalImage, 2048);
 
-                item.statusText = 'در حال حذف پس‌زمینه با مدل RMBG-1.4...';
-                updateCardUI(item);
+                // 2. Smaller AI input canvas (max 1024px) for fast low-RAM inference
+                const aiInputCanvas = createCappedCanvas(item.originalImage, 1024);
+                const aiInputBlob = await canvasToBlob(aiInputCanvas, 'image/png');
 
-                // Read image into RawImage via Object URL
-                const rawImage = await RawImage.fromURL(item.originalUrl);
+                // 3. Run RMBG-1.4 in Web Worker
+                const { maskData, width: maskW, height: maskH, channels } = await segmentImageBlob(aiInputBlob);
 
-                // Run RMBG-1.4 inference
-                const { pixel_values } = await processor(rawImage);
-                const { output } = await model({ input: pixel_values });
-
-                // Extract and resize alpha matte mask back to original dimensions
-                const mask = await RawImage.fromTensor(output[0].mul(255).to('uint8'))
-                    .resize(rawImage.width, rawImage.height);
-
-                // Apply mask to original image on offscreen cutoutCanvas
-                const cutoutCanvas = document.createElement('canvas');
-                cutoutCanvas.width = rawImage.width;
-                cutoutCanvas.height = rawImage.height;
-                const cutoutCtx = cutoutCanvas.getContext('2d');
-                cutoutCtx.drawImage(item.originalImage, 0, 0, rawImage.width, rawImage.height);
-
-                const imgData = cutoutCtx.getImageData(0, 0, rawImage.width, rawImage.height);
-                const pixels = imgData.data;
-                const maskData = mask.data;
-                const totalPixels = rawImage.width * rawImage.height;
+                // 4. Build mask canvas with RGBA (255, 255, 255, alpha)
+                const maskCanvas = document.createElement('canvas');
+                maskCanvas.width = maskW;
+                maskCanvas.height = maskH;
+                const maskCtx = maskCanvas.getContext('2d');
+                const maskImageData = maskCtx.createImageData(maskW, maskH);
+                const md = maskImageData.data;
+                const totalPixels = maskW * maskH;
 
                 for (let i = 0; i < totalPixels; i++) {
-                    pixels[4 * i + 3] = maskData[i];
+                    const p = i * 4;
+                    md[p] = 255;
+                    md[p + 1] = 255;
+                    md[p + 2] = 255;
+                    md[p + 3] = maskData[i * channels];
                 }
-                cutoutCtx.putImageData(imgData, 0, 0);
+                maskCtx.putImageData(maskImageData, 0, 0);
 
-                // Store cutoutCanvas & tight bounding box for instant re-renders
+                // 5. Composite crisp full-res original image with smooth mask using destination-in
+                const cutoutCanvas = document.createElement('canvas');
+                cutoutCanvas.width = sourceCanvas.width;
+                cutoutCanvas.height = sourceCanvas.height;
+                const cutoutCtx = cutoutCanvas.getContext('2d');
+                cutoutCtx.imageSmoothingEnabled = true;
+                cutoutCtx.imageSmoothingQuality = 'high';
+                cutoutCtx.drawImage(sourceCanvas, 0, 0);
+                cutoutCtx.globalCompositeOperation = 'destination-in';
+                cutoutCtx.drawImage(maskCanvas, 0, 0, cutoutCanvas.width, cutoutCanvas.height);
+                cutoutCtx.globalCompositeOperation = 'source-over';
+
                 item.cutoutCanvas = cutoutCanvas;
                 item.bbox = computeTightBoundingBox(cutoutCanvas);
 
-                // Render final 1000x1000 WebP < 500KB
+                // 6. Generate final 1000x1000 WebP under 500 KB
                 await renderFinalWebP(item);
             } catch (err) {
-                console.error('AI processing failed:', err);
+                console.error('AI processing error:', err);
+                updateEngineUI('error');
                 item.status = 'error';
-                item.statusText = 'خطا در حذف پس‌زمینه. لطفاً اتصال اینترنت (یا فیلترشکن) را بررسی کرده و دوباره تلاش کنید.';
+                item.statusText = 'خطا در بارگذاری یا اجرای مدل هوش مصنوعی — در ویندوز اتصال اینترنت یا فیلترشکن را بررسی کنید';
                 item.errorDetail = err?.message || String(err);
                 updateCardUI(item);
                 updateGlobalButtons();
@@ -700,7 +880,7 @@
             return new Promise((resolve, reject) => {
                 const img = new Image();
                 img.onload = () => resolve(img);
-                img.onerror = (e) => reject(new Error('فرمت تصویر قابل خواندن نیست.'));
+                img.onerror = () => reject(new Error('فرمت تصویر قابل خواندن نیست.'));
                 img.src = url;
             });
         }
@@ -709,7 +889,6 @@
             const files = Array.from(fileList).filter(f =>
                 f.type.startsWith('image/') || /\.(jpg|jpeg|png|webp|avif|bmp|gif)$/i.test(f.name)
             );
-
             if (files.length === 0) {
                 showToast('لطفاً فایل تصویری معتبر انتخاب کنید.', 'error');
                 return;
@@ -717,40 +896,35 @@
 
             document.getElementById('resultsSection').classList.remove('hidden');
 
-            const newItems = [];
             for (const file of files) {
                 const originalUrl = URL.createObjectURL(file);
                 try {
                     const img = await loadImageElement(originalUrl);
                     const id = 'item_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
                     const cleanName = file.name.replace(/\.[^/.]+$/, '');
-                    const isSmall = img.naturalWidth < 1000 || img.naturalHeight < 1000;
-
                     const item = {
                         id,
-                        file,
                         name: cleanName,
                         originalUrl,
                         originalImage: img,
                         originalSize: file.size,
                         originalWidth: img.naturalWidth,
                         originalHeight: img.naturalHeight,
-                        isUpscaled: isSmall,
+                        isUpscaled: img.naturalWidth < 1000 || img.naturalHeight < 1000,
                         cutoutCanvas: null,
                         bbox: null,
                         outputBlob: null,
                         outputUrl: null,
                         outputSize: 0,
-                        finalQuality: 96,
+                        finalQuality: 95,
                         status: 'queued',
                         statusText: 'در صف پردازش...',
                         errorDetail: '',
-                        showBefore: false,
-                        transform: { zoom: state.globalZoom, offsetX: 0, offsetY: 0 }
+                        transform: { zoom: state.globalScale, offsetX: 0, offsetY: 0 }
                     };
 
                     state.items.unshift(item);
-                    newItems.push(item);
+                    state.queue.push(item.id);
                 } catch (err) {
                     URL.revokeObjectURL(originalUrl);
                     showToast(`خطا در خواندن فایل ${file.name}`, 'error');
@@ -759,14 +933,10 @@
 
             renderAllCards();
             updateGlobalButtons();
-
-            // Process sequentially to keep memory usage smooth in Chrome
-            for (const item of newItems) {
-                await processItemWithAI(item);
-            }
+            processQueue();
         }
 
-        // --- UI Formatting & Rendering ---
+        // --- UI Rendering (Side-by-Side Before/After Preview) ---
         function formatKB(bytes) {
             if (!bytes) return '0 KB';
             return (bytes / 1024).toFixed(1) + ' KB';
@@ -774,8 +944,8 @@
 
         function renderAllCards() {
             const grid = document.getElementById('cardsGrid');
-            const countBadge = document.getElementById('itemCountBadge');
-            countBadge.textContent = state.items.length;
+            const badge = document.getElementById('itemCountBadge');
+            badge.textContent = state.items.length;
 
             if (state.items.length === 0) {
                 document.getElementById('resultsSection').classList.add('hidden');
@@ -799,62 +969,59 @@
 
             const isReady = item.status === 'done' && Boolean(item.outputBlob);
             const isBusy = item.status === 'processing' || item.status === 'rendering' || item.status === 'queued';
-            const displayUrl = (item.showBefore || !item.outputUrl) ? item.originalUrl : item.outputUrl;
             const under500 = item.outputSize > 0 && item.outputSize <= 500 * 1024;
 
             card.innerHTML = `
-                <!-- Visual Preview Area -->
-                <div class="relative aspect-square w-full checkerboard overflow-hidden">
-                    <img src="${displayUrl}" alt="${item.name}" class="w-full h-full object-contain">
+                <!-- Side-by-Side Before / After Preview -->
+                <div class="grid grid-cols-2 gap-0.5 bg-studio-accent border-b border-studio-accent">
+                    <!-- Before -->
+                    <div class="relative aspect-square bg-gray-50 overflow-hidden">
+                        <img src="${item.originalUrl}" alt="قبل" class="w-full h-full object-contain p-1">
+                        <span class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-full text-[10px] font-bold bg-gray-800/80 text-white">
+                            قبل (${item.originalWidth}×${item.originalHeight})
+                        </span>
+                    </div>
 
-                    ${isBusy ? `
-                        <div class="absolute inset-0 bg-white/85 backdrop-blur-sm flex flex-col items-center justify-center p-5 text-center gap-3">
-                            <div class="w-10 h-10 border-4 border-pink-200 border-t-studio-pink rounded-full animate-spin"></div>
-                            <span class="text-xs font-bold text-studio-pinkDark leading-relaxed">${item.statusText}</span>
-                        </div>
-                    ` : ''}
-
-                    ${item.status === 'error' ? `
-                        <div class="absolute inset-0 bg-red-50/95 backdrop-blur-sm flex flex-col items-center justify-center p-5 text-center gap-2.5">
-                            <div class="w-10 h-10 rounded-full bg-red-100 text-red-600 flex items-center justify-center">
-                                <i data-lucide="alert-circle" class="w-5 h-5"></i>
+                    <!-- After -->
+                    <div class="relative aspect-square checkerboard overflow-hidden">
+                        ${isReady ? `
+                            <img src="${item.outputUrl}" alt="بعد" class="w-full h-full object-contain">
+                        ` : `
+                            <div class="w-full h-full flex items-center justify-center bg-white/75 p-4 text-center">
+                                ${isBusy ? `
+                                    <div class="flex flex-col items-center gap-2.5">
+                                        <div class="w-8 h-8 border-4 border-pink-200 border-t-studio-primary rounded-full animate-spin"></div>
+                                        <span class="text-[11px] font-bold text-studio-primary leading-relaxed">${item.statusText}</span>
+                                    </div>
+                                ` : `
+                                    <div class="flex flex-col items-center gap-2">
+                                        <div class="w-9 h-9 rounded-full bg-red-100 text-red-600 flex items-center justify-center">
+                                            <i data-lucide="alert-circle" class="w-5 h-5"></i>
+                                        </div>
+                                        <p class="text-[11px] font-bold text-red-700 leading-relaxed">${item.statusText}</p>
+                                        <button type="button" data-action="retry" data-id="${item.id}"
+                                            class="mt-1 px-3.5 py-1.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-[11px] font-bold transition cursor-pointer">
+                                            تلاش مجدد
+                                        </button>
+                                    </div>
+                                `}
                             </div>
-                            <p class="text-xs font-bold text-red-700 leading-relaxed">${item.statusText}</p>
-                            ${item.errorDetail ? `
-                                <code dir="ltr" class="text-[10px] font-mono text-red-600 bg-white/90 px-2.5 py-1.5 rounded-lg border border-red-200 max-w-full break-all">
-                                    ${item.errorDetail}
-                                </code>
-                            ` : ''}
-                            <button type="button" data-action="retry" data-id="${item.id}"
-                                class="mt-1 px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold shadow-sm transition cursor-pointer">
-                                تلاش مجدد
-                            </button>
-                        </div>
-                    ` : ''}
+                        `}
 
-                    <!-- Top Overlay Badges -->
-                    <div class="absolute top-3 right-3 left-3 flex items-start justify-between gap-2 pointer-events-none">
-                        <div class="flex flex-col gap-1">
-                            <span class="px-2.5 py-1 rounded-full text-[11px] font-bold shadow-sm ${item.showBefore ? 'bg-gray-800/85 text-white' : 'bg-studio-pink text-white'}">
-                                ${item.showBefore ? 'تصویر اصلی (قبل)' : 'خروجی ۱۰۰۰×۱۰۰۰ (بعد)'}
+                        <div class="absolute top-2.5 right-2.5 flex flex-col gap-1 pointer-events-none">
+                            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-studio-primary text-white shadow-sm w-fit">
+                                بعد (1000×1000)
                             </span>
-                            ${item.isUpscaled && !item.showBefore && isReady ? `
-                                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-600/90 text-white shadow-sm w-fit">
-                                    ارتقا به 1000×1000
+                            ${item.isUpscaled && isReady ? `
+                                <span class="px-2 py-0.5 rounded-full text-[9px] font-bold bg-indigo-600/90 text-white shadow-sm w-fit">
+                                    ارتقا یافته به 1000×1000
                                 </span>
                             ` : ''}
                         </div>
-
-                        ${isReady ? `
-                            <button type="button" data-action="toggle-compare" data-id="${item.id}"
-                                class="pointer-events-auto px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/95 hover:bg-white text-gray-700 shadow border border-gray-200 transition cursor-pointer">
-                                ${item.showBefore ? 'نمایش بعد' : 'مقایسه با قبل'}
-                            </button>
-                        ` : ''}
                     </div>
                 </div>
 
-                <!-- Card Metadata & Download Actions -->
+                <!-- Metadata & Actions -->
                 <div class="p-4 space-y-3 bg-white">
                     <div class="flex items-center justify-between gap-2">
                         <h4 class="text-xs sm:text-sm font-bold text-gray-800 truncate" dir="ltr" title="${item.name}_1000x1000.webp">
@@ -862,36 +1029,34 @@
                         </h4>
                         ${isReady ? `
                             <span class="shrink-0 text-[11px] font-extrabold px-2 py-0.5 rounded-lg border ${under500 ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-amber-50 text-amber-700 border-amber-200'}">
-                                ${formatKB(item.outputSize)} ${under500 ? '✓ < 500KB' : ''}
+                                ${formatKB(item.outputSize)} ${under500 ? '✓' : ''}
                             </span>
                         ` : ''}
                     </div>
 
-                    <!-- Dimensions & Quality Metadata -->
-                    <div class="grid grid-cols-2 gap-2 text-[11px] bg-studio-soft/70 p-2.5 rounded-2xl border border-studio-border">
-                        <div>
-                            <span class="text-gray-400 block">ابعاد و حجم اصلی:</span>
-                            <span class="font-bold text-gray-700" dir="ltr">${item.originalWidth}×${item.originalHeight} • ${formatKB(item.originalSize)}</span>
-                        </div>
-                        <div>
-                            <span class="text-gray-400 block">خروجی نهایی:</span>
-                            <span class="font-bold text-studio-pinkDark" dir="ltr">
-                                ${isReady ? `1000×1000 WebP • Q${item.finalQuality}%` : '...'}
-                            </span>
-                        </div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] bg-studio-bg px-3 py-2 rounded-xl border border-studio-accent">
+                        <span class="text-gray-600 font-medium" dir="ltr">
+                            ${item.originalWidth}×${item.originalHeight} → <strong class="text-studio-primary">1000×1000</strong>
+                        </span>
+                        <span class="text-gray-600 font-semibold" dir="ltr">
+                            ${isReady ? `WebP Quality: ${item.finalQuality}%` : 'در انتظار تکمیل...'}
+                        </span>
                     </div>
 
-                    <!-- Action Buttons -->
                     <div class="flex items-center gap-2 pt-1">
-                        <button type="button" data-action="adjust" data-id="${item.id}" ${!isReady ? 'disabled' : ''}
-                            class="flex-1 py-2.5 px-3 rounded-xl text-xs font-bold bg-studio-soft hover:bg-pink-100 disabled:opacity-40 disabled:cursor-not-allowed text-studio-pinkDark border border-studio-border transition flex items-center justify-center gap-1.5 cursor-pointer">
-                            <i data-lucide="crop" class="w-3.5 h-3.5"></i>
-                            <span>تنظیم دستی کادر</span>
-                        </button>
                         <button type="button" data-action="download" data-id="${item.id}" ${!isReady ? 'disabled' : ''}
-                            class="flex-1 py-2.5 px-3 rounded-xl text-xs font-bold bg-studio-pink hover:bg-studio-pinkDark disabled:bg-gray-200 disabled:text-gray-400 disabled:cursor-not-allowed text-white shadow-sm transition flex items-center justify-center gap-1.5 cursor-pointer">
+                            class="flex-1 py-2.5 px-3 rounded-xl text-xs font-bold bg-studio-primary hover:bg-studio-primaryHover disabled:bg-gray-200 disabled:text-gray-400 disabled:cursor-not-allowed text-white shadow-sm transition flex items-center justify-center gap-1.5 cursor-pointer">
                             <i data-lucide="download" class="w-3.5 h-3.5"></i>
                             <span>دانلود WebP</span>
+                        </button>
+                        <button type="button" data-action="adjust" data-id="${item.id}" ${!isReady ? 'disabled' : ''}
+                            class="py-2.5 px-3 rounded-xl text-xs font-bold bg-studio-soft hover:bg-studio-accent disabled:opacity-40 disabled:cursor-not-allowed text-studio-primary border border-pink-200 transition flex items-center justify-center gap-1.5 cursor-pointer">
+                            <i data-lucide="crop" class="w-3.5 h-3.5"></i>
+                            <span>تنظیم کادر</span>
+                        </button>
+                        <button type="button" data-action="delete" data-id="${item.id}"
+                            class="py-2.5 px-2.5 rounded-xl text-xs font-bold bg-gray-50 hover:bg-red-50 text-gray-500 hover:text-red-600 border border-gray-200 transition flex items-center justify-center cursor-pointer" title="حذف">
+                            <i data-lucide="trash-2" class="w-4 h-4"></i>
                         </button>
                     </div>
                 </div>
@@ -900,7 +1065,7 @@
             lucide.createIcons({ root: card });
         }
 
-        // --- Reliable Individual & Batch Downloads ---
+        // --- Reliable Downloads (Revoke Blob URL after 60s so Chrome never aborts) ---
         function downloadSingleWebP(item) {
             if (!item || !item.outputBlob) {
                 showToast('فایل هنوز آماده دانلود نیست.', 'error');
@@ -913,20 +1078,17 @@
             a.download = `${item.name || 'product'}_1000x1000.webp`;
             document.body.appendChild(a);
             a.click();
-            setTimeout(() => {
-                document.body.removeChild(a);
-                URL.revokeObjectURL(url);
-            }, 1500);
+            setTimeout(() => document.body.removeChild(a), 100);
+            setTimeout(() => URL.revokeObjectURL(url), 60000);
         }
 
         function updateGlobalButtons() {
-            const readyItems = state.items.filter(i => i.status === 'done' && Boolean(i.outputBlob));
+            const ready = state.items.filter(i => i.status === 'done' && Boolean(i.outputBlob));
             const btn = document.getElementById('downloadAllBtn');
             const badge = document.getElementById('readyCountBadge');
-
-            btn.disabled = readyItems.length === 0;
-            if (readyItems.length > 0) {
-                badge.textContent = readyItems.length;
+            btn.disabled = ready.length === 0;
+            if (ready.length > 0) {
+                badge.textContent = ready.length;
                 badge.classList.remove('hidden');
             } else {
                 badge.classList.add('hidden');
@@ -934,24 +1096,23 @@
         }
 
         document.getElementById('downloadAllBtn').addEventListener('click', async () => {
-            const readyItems = state.items.filter(i => i.status === 'done' && Boolean(i.outputBlob));
-            if (readyItems.length === 0) return;
+            const ready = state.items.filter(i => i.status === 'done' && Boolean(i.outputBlob));
+            if (ready.length === 0) return;
 
             if (typeof window.JSZip !== 'undefined') {
                 try {
                     const zip = new window.JSZip();
-                    const usedNames = new Set();
-
-                    readyItems.forEach((item, index) => {
-                        let base = item.name || `product_${index + 1}`;
-                        let fileName = `${base}_1000x1000.webp`;
-                        let counter = 2;
-                        while (usedNames.has(fileName)) {
-                            fileName = `${base}_${counter}_1000x1000.webp`;
-                            counter++;
+                    const used = new Set();
+                    ready.forEach((item, idx) => {
+                        let base = item.name || `product_${idx + 1}`;
+                        let name = `${base}_1000x1000.webp`;
+                        let c = 2;
+                        while (used.has(name)) {
+                            name = `${base}_${c}_1000x1000.webp`;
+                            c++;
                         }
-                        usedNames.add(fileName);
-                        zip.file(fileName, item.outputBlob);
+                        used.add(name);
+                        zip.file(name, item.outputBlob);
                     });
 
                     const zipBlob = await zip.generateAsync({ type: 'blob' });
@@ -962,30 +1123,26 @@
                     a.download = 'NAFAS_Studio_1000x1000_WebP.zip';
                     document.body.appendChild(a);
                     a.click();
-                    setTimeout(() => {
-                        document.body.removeChild(a);
-                        URL.revokeObjectURL(url);
-                    }, 1500);
-
-                    showToast(`فایل ZIP شامل ${readyItems.length} تصویر با موفقیت دانلود شد.`, 'success');
+                    setTimeout(() => document.body.removeChild(a), 100);
+                    setTimeout(() => URL.revokeObjectURL(url), 60000);
+                    showToast(`فایل ZIP شامل ${ready.length} تصویر دانلود شد.`, 'success');
                     return;
                 } catch (err) {
-                    console.warn('JSZip failed, falling back to sequential downloads:', err);
+                    console.warn('JSZip error, falling back to sequential downloads:', err);
                 }
             }
 
-            // Automatic fallback: sequential individual downloads if JSZip is unavailable
-            readyItems.forEach((item, idx) => {
+            ready.forEach((item, idx) => {
                 setTimeout(() => downloadSingleWebP(item), idx * 350);
             });
-            showToast('دانلود تکی تصاویر آماده آغاز شد.', 'info');
+            showToast('دانلود تکی تصاویر آغاز شد.', 'info');
         });
 
-        // --- Settings Event Listeners (Instant Re-render, No AI Re-run) ---
+        // --- Settings Listeners (Instant Re-render, No AI Re-run) ---
         async function reRenderAllProcessed() {
             const processed = state.items.filter(i => i.cutoutCanvas && i.bbox);
             for (const item of processed) {
-                item.transform.zoom = state.globalZoom;
+                item.transform.zoom = state.globalScale;
                 await renderFinalWebP(item);
             }
         }
@@ -993,12 +1150,11 @@
         document.querySelectorAll('.bg-pill').forEach(btn => {
             btn.addEventListener('click', async () => {
                 document.querySelectorAll('.bg-pill').forEach(b => {
-                    b.classList.remove('active', 'ring-2', 'ring-studio-pink', 'text-studio-pinkDark', 'border-pink-200', 'font-bold');
+                    b.classList.remove('active', 'ring-2', 'ring-studio-primary', 'text-studio-primary', 'border-pink-200', 'font-bold');
                     b.classList.add('text-gray-700', 'border-gray-200', 'font-semibold');
                 });
-                btn.classList.add('active', 'ring-2', 'ring-studio-pink', 'text-studio-pinkDark', 'border-pink-200', 'font-bold');
+                btn.classList.add('active', 'ring-2', 'ring-studio-primary', 'text-studio-primary', 'border-pink-200', 'font-bold');
                 btn.classList.remove('text-gray-700', 'border-gray-200', 'font-semibold');
-
                 state.bgColor = btn.dataset.bg;
                 await reRenderAllProcessed();
             });
@@ -1007,25 +1163,24 @@
         document.querySelectorAll('.fit-pill').forEach(btn => {
             btn.addEventListener('click', async () => {
                 document.querySelectorAll('.fit-pill').forEach(b => {
-                    b.classList.remove('active', 'ring-2', 'ring-studio-pink', 'border-pink-200');
+                    b.classList.remove('active', 'ring-2', 'ring-studio-primary', 'border-pink-200');
                     b.classList.add('border-gray-200');
                 });
-                btn.classList.add('active', 'ring-2', 'ring-studio-pink', 'border-pink-200');
+                btn.classList.add('active', 'ring-2', 'ring-studio-primary', 'border-pink-200');
                 btn.classList.remove('border-gray-200');
-
                 state.fitMode = btn.dataset.fit;
                 await reRenderAllProcessed();
             });
         });
 
-        const zoomSlider = document.getElementById('zoomSlider');
-        const zoomValueBadge = document.getElementById('zoomValueBadge');
-        zoomSlider.addEventListener('input', (e) => {
+        const scaleSlider = document.getElementById('scaleSlider');
+        const scaleValueBadge = document.getElementById('scaleValueBadge');
+        scaleSlider.addEventListener('input', (e) => {
             const val = parseInt(e.target.value, 10);
-            zoomValueBadge.textContent = `${val}%`;
-            state.globalZoom = val / 100;
+            scaleValueBadge.textContent = `${val}%`;
+            state.globalScale = val / 100;
         });
-        zoomSlider.addEventListener('change', async () => {
+        scaleSlider.addEventListener('change', async () => {
             await reRenderAllProcessed();
         });
 
@@ -1036,6 +1191,7 @@
                 if (item.outputUrl) URL.revokeObjectURL(item.outputUrl);
             });
             state.items = [];
+            state.queue = [];
             renderAllCards();
             updateGlobalButtons();
         });
@@ -1043,21 +1199,18 @@
         // Dropzone & File Input
         const dropZone = document.getElementById('dropZone');
         const fileInput = document.getElementById('fileInput');
-
         dropZone.addEventListener('click', () => fileInput.click());
         dropZone.addEventListener('dragover', (e) => {
             e.preventDefault();
-            dropZone.classList.add('border-studio-pink', 'bg-studio-soft');
+            dropZone.classList.add('border-studio-primary', 'bg-studio-soft');
         });
         dropZone.addEventListener('dragleave', () => {
-            dropZone.classList.remove('border-studio-pink', 'bg-studio-soft');
+            dropZone.classList.remove('border-studio-primary', 'bg-studio-soft');
         });
         dropZone.addEventListener('drop', (e) => {
             e.preventDefault();
-            dropZone.classList.remove('border-studio-pink', 'bg-studio-soft');
-            if (e.dataTransfer.files?.length) {
-                handleFiles(e.dataTransfer.files);
-            }
+            dropZone.classList.remove('border-studio-primary', 'bg-studio-soft');
+            if (e.dataTransfer.files?.length) handleFiles(e.dataTransfer.files);
         });
         fileInput.addEventListener('change', (e) => {
             if (e.target.files?.length) {
@@ -1070,24 +1223,28 @@
         document.getElementById('cardsGrid').addEventListener('click', (e) => {
             const btn = e.target.closest('button[data-action]');
             if (!btn || btn.disabled) return;
-
             const action = btn.dataset.action;
             const item = state.items.find(i => i.id === btn.dataset.id);
             if (!item) return;
 
-            if (action === 'toggle-compare') {
-                item.showBefore = !item.showBefore;
-                updateCardUI(item);
-            } else if (action === 'download') {
+            if (action === 'download') {
                 downloadSingleWebP(item);
             } else if (action === 'adjust') {
                 openAdjustModal(item);
             } else if (action === 'retry') {
-                processItemWithAI(item);
+                state.queue.push(item.id);
+                processQueue();
+            } else if (action === 'delete') {
+                if (item.originalUrl) URL.revokeObjectURL(item.originalUrl);
+                if (item.outputUrl) URL.revokeObjectURL(item.outputUrl);
+                state.items = state.items.filter(i => i.id !== item.id);
+                state.queue = state.queue.filter(id => id !== item.id);
+                renderAllCards();
+                updateGlobalButtons();
             }
         });
 
-        // --- Interactive Manual Crop / Pan / Zoom Modal ---
+        // --- Manual Framing Modal ---
         const adjustModal = document.getElementById('adjustModal');
         const modalCanvas = document.getElementById('modalPreviewCanvas');
         const modalCtx = modalCanvas.getContext('2d');
@@ -1125,10 +1282,7 @@
             renderModalPreview();
         });
 
-        const startDrag = (x, y) => {
-            isDragging = true;
-            dragStart = { x, y };
-        };
+        const startDrag = (x, y) => { isDragging = true; dragStart = { x, y }; };
         const moveDrag = (x, y) => {
             if (!isDragging) return;
             const rect = modalCanvas.getBoundingClientRect();
@@ -1156,9 +1310,9 @@
         modalCanvas.addEventListener('touchend', endDrag);
 
         document.getElementById('resetAdjustBtn').addEventListener('click', () => {
-            state.tempTransform = { zoom: 0.85, offsetX: 0, offsetY: 0 };
-            modalZoomSlider.value = 85;
-            modalZoomLabel.textContent = '85%';
+            state.tempTransform = { zoom: 0.86, offsetX: 0, offsetY: 0 };
+            modalZoomSlider.value = 86;
+            modalZoomLabel.textContent = '86%';
             renderModalPreview();
         });
 
