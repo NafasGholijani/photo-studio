@@ -3,19 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>استودیو هوشمند تصاویر محصولات | NAFAS</title>
-    
+    <title>NAFAS Studio - استودیو هوشمند تصاویر محصولات</title>
+
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- Vazirmatn Font for clean Persian typography + Inter for English -->
+
+    <!-- Vazirmatn & Inter Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
     <!-- JSZip for Batch ZIP Downloads -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
-    
+    <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
 
@@ -24,397 +24,329 @@
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Vazirmatn', 'Inter', 'sans-serif'],
+                        sans: ['Vazirmatn', 'Inter', 'system-ui', 'sans-serif'],
                     },
                     colors: {
-                        pastel: {
-                            50: '#FFF5F8',
-                            100: '#FFEBF1',
-                            200: '#FFD6E3',
-                            300: '#FFB3CC',
-                            400: '#FF80AB',
-                            500: '#F4538A',
-                            600: '#D93870',
+                        studio: {
+                            bg: '#FFF9FB',
+                            border: '#FCE7F3',
+                            soft: '#FDF2F8',
+                            pink: '#EC4899',
+                            pinkDark: '#DB2777',
                         }
                     }
                 }
             }
-        }
+        };
     </script>
 
     <style>
-        /* Custom Scrollbar & Subtle Utilities */
         body {
-            background-color: #FFF5F8;
-            color: #2D2428;
-            font-family: 'Vazirmatn', 'Inter', sans-serif;
+            background-color: #FFF9FB;
+            color: #1F2937;
+            font-family: 'Vazirmatn', 'Inter', system-ui, sans-serif;
         }
-        
-        /* Checkered transparency grid background */
+
+        /* Clean checkerboard background for transparent PNG/WebP preview */
         .checkerboard {
-            background-image: 
-                linear-gradient(45deg, #f0e6ea 25%, transparent 25%), 
-                linear-gradient(-45deg, #f0e6ea 25%, transparent 25%), 
-                linear-gradient(45deg, transparent 75%, #f0e6ea 75%), 
-                linear-gradient(-45deg, transparent 75%, #f0e6ea 75%);
+            background-color: #ffffff;
+            background-image:
+                linear-gradient(45deg, #f3e8ee 25%, transparent 25%),
+                linear-gradient(-45deg, #f3e8ee 25%, transparent 25%),
+                linear-gradient(45deg, transparent 75%, #f3e8ee 75%),
+                linear-gradient(-45deg, transparent 75%, #f3e8ee 75%);
             background-size: 16px 16px;
             background-position: 0 0, 0 8px, 8px -8px, -8px 0px;
-            background-color: #ffffff;
         }
 
-        /* Smooth transitions */
-        .glass-card {
-            background: rgba(255, 255, 255, 0.85);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 179, 204, 0.45);
+        .studio-card {
+            background: #FFFFFF;
+            border: 1px solid #FCE7F3;
+            box-shadow: 0 4px 20px -4px rgba(236, 72, 153, 0.06);
         }
 
-        /* Custom Range Input */
         input[type="range"] {
-            accent-color: #F4538A;
+            accent-color: #EC4899;
         }
     </style>
 </head>
-<body class="min-h-screen flex flex-col justify-between selection:bg-pastel-200 selection:text-pastel-600">
+<body class="min-h-screen flex flex-col justify-between selection:bg-pink-100 selection:text-pink-700">
 
-    <!-- Top Header -->
-    <header class="sticky top-0 z-30 glass-card border-b border-pastel-200/70 px-4 sm:px-8 py-4 shadow-sm">
+    <!-- Header -->
+    <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-studio-border px-4 sm:px-8 py-4">
         <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
             <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-pastel-500 to-pastel-300 flex items-center justify-center text-white shadow-md shadow-pastel-300/40">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-studio-pinkDark to-studio-pink flex items-center justify-center text-white shadow-md shadow-pink-500/25 shrink-0">
                     <i data-lucide="sparkles" class="w-5 h-5"></i>
                 </div>
                 <div>
-                    <h1 class="text-lg sm:text-xl font-bold text-gray-800 tracking-tight flex items-center gap-2">
-                        <span>استودیو هوشمند تصاویر محصولات</span>
-                        <span class="hidden sm:inline-block text-xs font-medium bg-pastel-100 text-pastel-600 px-2.5 py-0.5 rounded-full border border-pastel-200">1000×1000 WebP</span>
+                    <h1 class="text-base sm:text-xl font-extrabold text-gray-800 tracking-tight flex flex-wrap items-center gap-2">
+                        <span>NAFAS Studio</span>
+                        <span class="text-gray-300 font-normal hidden sm:inline">|</span>
+                        <span class="text-sm sm:text-base font-bold text-gray-700">استودیو هوشمند تصاویر محصولات</span>
+                        <span class="text-[11px] font-semibold bg-studio-soft text-studio-pinkDark px-2.5 py-0.5 rounded-full border border-studio-border">
+                            1000×1000 WebP &lt; 500KB
+                        </span>
                     </h1>
-                    <p class="text-xs text-gray-500">حذف پس‌زمینه هوش مصنوعی • برش ۱۰۰۰×۱۰۰۰ پیکسل • فشرده‌سازی زیر ۵۰۰ کیلوبایت</p>
+                    <p class="text-xs text-gray-500 mt-0.5">
+                        حذف واقعی پس‌زمینه با هوش مصنوعی • ارتقای تصاویر کوچک به ۱۰۰۰×۱۰۰۰ پیکسل • فشرده‌سازی هوشمند WebP
+                    </p>
                 </div>
             </div>
 
-            <!-- Language Switcher & Global Actions -->
             <div class="flex items-center gap-2 sm:gap-3">
-                <button id="langToggleBtn" class="px-3 py-2 rounded-xl text-xs font-medium bg-white hover:bg-pastel-50 text-gray-700 border border-pastel-200 transition flex items-center gap-1.5 shadow-sm">
-                    <i data-lucide="languages" class="w-4 h-4 text-pastel-500"></i>
-                    <span id="langLabel">English</span>
-                </button>
-                
-                <button id="downloadAllBtn" disabled class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-pastel-500 hover:bg-pastel-600 disabled:bg-gray-300 disabled:cursor-not-allowed text-white transition flex items-center gap-2 shadow-md shadow-pastel-500/20">
+                <!-- AI Model Status Pill -->
+                <div id="aiPill" class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-studio-soft text-gray-600 border border-studio-border">
+                    <span id="aiPillDot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+                    <span id="aiPillText">مدل هوش مصنوعی آماده بارگذاری</span>
+                </div>
+
+                <!-- Batch Download ZIP Button -->
+                <button id="downloadAllBtn" type="button" disabled
+                    class="px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold bg-studio-pink hover:bg-studio-pinkDark disabled:bg-gray-200 disabled:text-gray-400 disabled:cursor-not-allowed text-white transition flex items-center gap-2 shadow-md shadow-pink-500/20 cursor-pointer">
                     <i data-lucide="archive" class="w-4 h-4"></i>
-                    <span data-i18n="downloadAll">دانلود همه (ZIP)</span>
+                    <span>دانلود همه (ZIP)</span>
+                    <span id="readyCountBadge" class="hidden bg-white/25 px-1.5 py-0.5 rounded-md text-[11px]">0</span>
                 </button>
             </div>
         </div>
     </header>
 
-    <!-- Notification Toast Container -->
-    <div id="toastContainer" class="fixed bottom-5 left-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none"></div>
+    <!-- Toast Notifications -->
+    <div id="toastContainer" class="fixed bottom-5 left-5 z-50 flex flex-col gap-2 max-w-sm w-[calc(100%-2.5rem)] pointer-events-none"></div>
 
     <!-- Main Workspace -->
     <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-8 py-6 space-y-6">
-        
-        <!-- Control Panel (Settings) -->
-        <section class="glass-card rounded-3xl p-5 sm:p-6 shadow-sm">
-            <div class="flex items-center justify-between mb-4">
-                <h2 class="text-sm sm:text-base font-bold text-gray-800 flex items-center gap-2">
-                    <i data-lucide="sliders-horizontal" class="w-4 h-4 text-pastel-500"></i>
-                    <span data-i18n="settingsTitle">تنظیمات پردازش خودکار</span>
-                </h2>
-                <span class="text-xs text-gray-500 bg-pastel-50 px-3 py-1 rounded-full border border-pastel-200" data-i18n="targetSpec">
-                    خروجی استاندارد: 1000×1000px | WebP &lt; 500KB
-                </span>
-            </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
-                <!-- 1. AI Background Removal Toggle & Color -->
-                <div class="bg-white/90 rounded-2xl p-4 border border-pastel-100 flex flex-col justify-between gap-3">
-                    <div class="flex items-center justify-between">
-                        <label for="bgRemoveToggle" class="text-sm font-semibold text-gray-700 flex items-center gap-2 cursor-pointer">
-                            <i data-lucide="eraser" class="w-4 h-4 text-pastel-500"></i>
-                            <span data-i18n="removeBgLabel">حذف پس‌زمینه (AI)</span>
-                        </label>
-                        <input type="checkbox" id="bgRemoveToggle" checked class="w-5 h-5 rounded accent-pastel-500 cursor-pointer">
-                    </div>
-                    
-                    <div id="bgColorOptions" class="space-y-1.5 pt-2 border-t border-gray-100">
-                        <span class="text-xs text-gray-500 block" data-i18n="bgColorLabel">رنگ پس‌زمینه جایگزین:</span>
-                        <div class="grid grid-cols-3 gap-2">
-                            <button type="button" data-bg="transparent" class="bg-choice-btn active ring-2 ring-pastel-500 rounded-xl py-1.5 px-2 text-xs font-medium border border-gray-200 flex items-center justify-center gap-1.5 bg-gray-50">
-                                <span class="w-3.5 h-3.5 rounded-full checkerboard border border-gray-300 inline-block"></span>
-                                <span data-i18n="bgTransparent">شفاف</span>
-                            </button>
-                            <button type="button" data-bg="#FFFFFF" class="bg-choice-btn rounded-xl py-1.5 px-2 text-xs font-medium border border-gray-200 flex items-center justify-center gap-1.5 bg-white">
-                                <span class="w-3.5 h-3.5 rounded-full bg-white border border-gray-300 inline-block"></span>
-                                <span data-i18n="bgWhite">سفید</span>
-                            </button>
-                            <button type="button" data-bg="#FFF5F8" class="bg-choice-btn rounded-xl py-1.5 px-2 text-xs font-medium border border-gray-200 flex items-center justify-center gap-1.5 bg-pastel-50">
-                                <span class="w-3.5 h-3.5 rounded-full bg-[#FFF5F8] border border-pastel-300 inline-block"></span>
-                                <span data-i18n="bgPink">صورتی</span>
-                            </button>
-                        </div>
-                    </div>
+        <!-- AI Model Loading / Ready Banner -->
+        <div id="aiBanner" class="hidden studio-card rounded-3xl p-4 sm:p-5 border-pink-200 bg-white">
+            <div class="flex items-center justify-between gap-3 mb-2">
+                <div class="flex items-center gap-2.5">
+                    <div id="aiSpinner" class="w-5 h-5 border-2 border-studio-pink border-t-transparent rounded-full animate-spin shrink-0"></div>
+                    <span id="aiBannerTitle" class="text-xs sm:text-sm font-bold text-gray-800">
+                        در حال بارگذاری مدل هوش مصنوعی حذف پس‌زمینه (فقط بار اول)...
+                    </span>
                 </div>
-
-                <!-- 2. 1000x1000 Framing Mode -->
-                <div class="bg-white/90 rounded-2xl p-4 border border-pastel-100 flex flex-col justify-between gap-3">
-                    <div class="flex items-center justify-between">
-                        <span class="text-sm font-semibold text-gray-700 flex items-center gap-2">
-                            <i data-lucide="crop" class="w-4 h-4 text-pastel-500"></i>
-                            <span data-i18n="cropModeLabel">نحوه کادربندی ۱۰۰۰×۱۰۰۰</span>
-                        </span>
-                    </div>
-                    <div class="grid grid-cols-2 gap-2 pt-1">
-                        <button type="button" data-fit="cover" class="fit-choice-btn active ring-2 ring-pastel-500 bg-pastel-50/70 rounded-xl p-2.5 text-right border border-pastel-200 transition">
-                            <div class="text-xs font-bold text-gray-800" data-i18n="fitCoverTitle">برش مرکزی (پر کردن)</div>
-                            <div class="text-[11px] text-gray-500 mt-0.5" data-i18n="fitCoverDesc">پر کردن کامل کادر مربعی</div>
-                        </button>
-                        <button type="button" data-fit="contain" class="fit-choice-btn bg-white hover:bg-gray-50 rounded-xl p-2.5 text-right border border-gray-200 transition">
-                            <div class="text-xs font-bold text-gray-800" data-i18n="fitContainTitle">جاگذاری کامل (حاشیه)</div>
-                            <div class="text-[11px] text-gray-500 mt-0.5" data-i18n="fitContainDesc">نمایش کل محصول بدون برش</div>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- 3. Zoom / Padding Fine-tune & Re-process -->
-                <div class="bg-white/90 rounded-2xl p-4 border border-pastel-100 flex flex-col justify-between gap-3">
-                    <div>
-                        <div class="flex items-center justify-between mb-1">
-                            <label for="zoomSlider" class="text-sm font-semibold text-gray-700 flex items-center gap-2">
-                                <i data-lucide="zoom-in" class="w-4 h-4 text-pastel-500"></i>
-                                <span data-i18n="zoomLabel">مقیاس محصول در کادر</span>
-                            </label>
-                            <span id="zoomValueDisplay" class="text-xs font-bold text-pastel-600 bg-pastel-100 px-2 py-0.5 rounded-md">100%</span>
-                        </div>
-                        <input type="range" id="zoomSlider" min="60" max="150" value="100" class="w-full cursor-pointer mt-2">
-                        <div class="flex justify-between text-[10px] text-gray-400 mt-1">
-                            <span>60% (حاشیه بیشتر)</span>
-                            <span>100%</span>
-                            <span>150% (زوم)</span>
-                        </div>
-                    </div>
-                    <button id="reprocessAllBtn" class="w-full py-2 px-3 rounded-xl text-xs font-semibold bg-pastel-100 hover:bg-pastel-200 text-pastel-600 transition flex items-center justify-center gap-1.5">
-                        <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-                        <span data-i18n="applyChangesBtn">اعمال تغییرات روی تصاویر</span>
-                    </button>
-                </div>
+                <span id="aiBannerPct" class="text-xs font-extrabold text-studio-pinkDark bg-studio-soft px-2.5 py-1 rounded-full">0%</span>
             </div>
-        </section>
-
-        <!-- Upload Dropzone -->
-        <section id="dropZone" class="relative group cursor-pointer rounded-3xl border-2 border-dashed border-pastel-300 hover:border-pastel-500 bg-white/75 hover:bg-white transition-all p-8 sm:p-12 text-center shadow-sm">
-            <input type="file" id="fileInput" multiple accept="image/*" class="hidden">
-            
-            <div class="max-w-md mx-auto flex flex-col items-center">
-                <div class="w-16 h-16 rounded-2xl bg-pastel-100 group-hover:bg-pastel-200 text-pastel-500 flex items-center justify-center mb-4 transition-transform group-hover:scale-105">
-                    <i data-lucide="upload-cloud" class="w-8 h-8"></i>
-                </div>
-                <h3 class="text-base sm:text-lg font-bold text-gray-800 mb-1" data-i18n="dropTitle">
-                    تصاویر محصولات را اینجا رها کنید یا کلیک نمایید
-                </h3>
-                <p class="text-xs sm:text-sm text-gray-500 mb-4" data-i18n="dropSubtitle">
-                    پشتیبانی از JPG, PNG, WEBP, BMP (پردازش تکی یا گروهی مستقیم در مرورگر)
-                </p>
-                <span class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-pastel-500 text-white text-xs sm:text-sm font-semibold shadow-md shadow-pastel-500/20 group-hover:bg-pastel-600 transition">
-                    <i data-lucide="image-plus" class="w-4 h-4"></i>
-                    <span data-i18n="selectFilesBtn">انتخاب تصاویر از سیستم</span>
-                </span>
+            <div class="w-full h-2.5 bg-studio-soft rounded-full overflow-hidden border border-studio-border">
+                <div id="aiProgressBar" class="h-full bg-gradient-to-l from-studio-pinkDark to-studio-pink rounded-full transition-all duration-200" style="width: 0%"></div>
             </div>
-        </section>
-
-        <!-- AI Model Initialization Banner (Shown on first AI run) -->
-        <div id="aiStatusBanner" class="hidden glass-card rounded-2xl p-4 border border-pastel-300 bg-pastel-50/90 flex items-center gap-3">
-            <div class="w-6 h-6 border-2 border-pastel-500 border-t-transparent rounded-full animate-spin shrink-0"></div>
-            <div class="text-xs sm:text-sm text-gray-700">
-                <span class="font-bold text-pastel-600" data-i18n="aiLoadingTitle">در حال آماده‌سازی موتور هوش مصنوعی حذف پس‌زمینه...</span>
-                <span class="block text-xs text-gray-500 mt-0.5" data-i18n="aiLoadingDesc">بار اول ممکن است چند ثانیه طول بکشد؛ پردازش کاملاً آفلاین و روی سیستم شما انجام می‌شود.</span>
-            </div>
+            <p id="aiBannerSub" class="text-[11px] text-gray-500 mt-2">
+                مدل حرفه‌ای RMBG-1.4 برای جداسازی دقیق محصول از پس‌زمینه در حال دریافت است.
+            </p>
         </div>
 
-        <!-- Results Grid -->
+        <!-- Settings Panel -->
+        <section class="studio-card rounded-3xl p-5 sm:p-6 space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <h2 class="text-sm sm:text-base font-bold text-gray-800 flex items-center gap-2">
+                    <i data-lucide="sliders-horizontal" class="w-4 h-4 text-studio-pink"></i>
+                    <span>تنظیمات خروجی استاندارد</span>
+                </h2>
+                <span class="text-xs text-gray-500 bg-studio-soft px-3 py-1 rounded-full border border-studio-border">
+                    تغییر این تنظیمات بلافاصله بدون اجرای مجدد هوش مصنوعی اعمال می‌شود
+                </span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-5">
+                <!-- 1. Background Color Pill Selector -->
+                <div class="bg-studio-bg/70 rounded-2xl p-4 border border-studio-border flex flex-col justify-between gap-3">
+                    <span class="text-xs sm:text-sm font-bold text-gray-700 flex items-center gap-2">
+                        <i data-lucide="palette" class="w-4 h-4 text-studio-pink"></i>
+                        <span>پس‌زمینه خروجی پس از حذف</span>
+                    </span>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3 gap-2">
+                        <button type="button" data-bg="transparent"
+                            class="bg-pill active ring-2 ring-studio-pink bg-white text-studio-pinkDark rounded-xl px-2.5 py-2 text-[11px] font-bold border border-pink-200 flex items-center justify-center gap-1.5 transition cursor-pointer">
+                            <span class="w-3.5 h-3.5 rounded-full checkerboard border border-gray-300 shrink-0"></span>
+                            <span>شفاف (حذف کامل)</span>
+                        </button>
+                        <button type="button" data-bg="#FFFFFF"
+                            class="bg-pill bg-white hover:bg-gray-50 text-gray-700 rounded-xl px-2.5 py-2 text-[11px] font-semibold border border-gray-200 flex items-center justify-center gap-1.5 transition cursor-pointer">
+                            <span class="w-3.5 h-3.5 rounded-full bg-white border border-gray-300 shrink-0"></span>
+                            <span>سفید خالص</span>
+                        </button>
+                        <button type="button" data-bg="#FDF2F8"
+                            class="bg-pill bg-white hover:bg-pink-50/50 text-gray-700 rounded-xl px-2.5 py-2 text-[11px] font-semibold border border-gray-200 flex items-center justify-center gap-1.5 transition cursor-pointer">
+                            <span class="w-3.5 h-3.5 rounded-full bg-[#FDF2F8] border border-pink-200 shrink-0"></span>
+                            <span>صورتی پاستلی</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 2. Framing Mode -->
+                <div class="bg-studio-bg/70 rounded-2xl p-4 border border-studio-border flex flex-col justify-between gap-3">
+                    <span class="text-xs sm:text-sm font-bold text-gray-700 flex items-center gap-2">
+                        <i data-lucide="crop" class="w-4 h-4 text-studio-pink"></i>
+                        <span>حالت کادربندی ۱۰۰۰×۱۰۰۰</span>
+                    </span>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button type="button" data-fit="contain"
+                            class="fit-pill active ring-2 ring-studio-pink bg-white rounded-xl p-2.5 text-right border border-pink-200 transition cursor-pointer">
+                            <div class="text-xs font-bold text-gray-800">جاگذاری کامل در کادر</div>
+                            <div class="text-[10px] text-studio-pinkDark mt-0.5 font-medium">توصیه‌شده (بدون برش)</div>
+                        </button>
+                        <button type="button" data-fit="cover"
+                            class="fit-pill bg-white hover:bg-gray-50 rounded-xl p-2.5 text-right border border-gray-200 transition cursor-pointer">
+                            <div class="text-xs font-bold text-gray-800">پر کردن کادر</div>
+                            <div class="text-[10px] text-gray-500 mt-0.5">برش مرکزی مربع</div>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 3. Product Scale in Frame -->
+                <div class="bg-studio-bg/70 rounded-2xl p-4 border border-studio-border flex flex-col justify-between gap-2">
+                    <div class="flex items-center justify-between">
+                        <label for="zoomSlider" class="text-xs sm:text-sm font-bold text-gray-700 flex items-center gap-2">
+                            <i data-lucide="zoom-in" class="w-4 h-4 text-studio-pink"></i>
+                            <span>مقیاس محصول در کادر</span>
+                        </label>
+                        <span id="zoomValueBadge" class="text-xs font-extrabold text-studio-pinkDark bg-white px-2.5 py-0.5 rounded-lg border border-studio-border">85%</span>
+                    </div>
+                    <input id="zoomSlider" type="range" min="50" max="100" value="85" class="w-full cursor-pointer mt-1">
+                    <div class="flex justify-between text-[10px] text-gray-400">
+                        <span>50% (حاشیه زیاد)</span>
+                        <span>85% (استاندارد)</span>
+                        <span>100% (حداکثر کادر)</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Drag & Drop Upload Zone -->
+        <section id="dropZone" class="group cursor-pointer rounded-3xl border-2 border-dashed border-pink-300 hover:border-studio-pink bg-white hover:bg-studio-soft/40 transition-all p-8 sm:p-12 text-center shadow-sm">
+            <input id="fileInput" type="file" multiple accept="image/*" class="hidden">
+            <div class="max-w-lg mx-auto flex flex-col items-center">
+                <div class="w-16 h-16 rounded-2xl bg-studio-soft group-hover:bg-pink-100 text-studio-pink flex items-center justify-center mb-4 transition-transform group-hover:scale-105">
+                    <i data-lucide="upload-cloud" class="w-8 h-8"></i>
+                </div>
+                <h3 class="text-base sm:text-lg font-extrabold text-gray-800 mb-1.5">
+                    تصاویر محصولات را اینجا رها کنید یا کلیک کنید
+                </h3>
+                <p class="text-xs sm:text-sm text-gray-500 mb-5 leading-relaxed">
+                    پشتیبانی از JPG، PNG، WebP، AVIF، BMP و GIF • انتخاب هم‌زمان چند عکس
+                    <br>
+                    عکس‌های کوچک‌تر (مثل ۷۰۰×۴۰۰) به‌صورت خودکار به <strong class="text-studio-pinkDark">۱۰۰۰×۱۰۰۰ پیکسل</strong> ارتقا می‌یابند
+                </p>
+                <span class="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-studio-pink group-hover:bg-studio-pinkDark text-white text-xs sm:text-sm font-bold shadow-md shadow-pink-500/20 transition">
+                    <i data-lucide="image-plus" class="w-4 h-4"></i>
+                    <span>انتخاب تصاویر از سیستم</span>
+                </span>
+            </div>
+        </section>
+
+        <!-- Results Gallery -->
         <section id="resultsSection" class="hidden space-y-4">
             <div class="flex items-center justify-between">
-                <h3 class="text-base font-bold text-gray-800 flex items-center gap-2">
-                    <i data-lucide="images" class="w-5 h-5 text-pastel-500"></i>
-                    <span data-i18n="processedGallery">تصاویر پردازش‌شده</span>
-                    <span id="itemCountBadge" class="text-xs bg-pastel-200 text-pastel-600 px-2.5 py-0.5 rounded-full font-bold">0</span>
+                <h3 class="text-base font-extrabold text-gray-800 flex items-center gap-2">
+                    <i data-lucide="images" class="w-5 h-5 text-studio-pink"></i>
+                    <span>تصاویر پردازش‌شده</span>
+                    <span id="itemCountBadge" class="text-xs bg-pink-100 text-studio-pinkDark px-2.5 py-0.5 rounded-full font-extrabold">0</span>
                 </h3>
-                <button id="clearAllBtn" class="text-xs text-gray-500 hover:text-red-500 flex items-center gap-1 transition px-2 py-1 rounded-lg hover:bg-red-50">
+                <button id="clearAllBtn" type="button"
+                    class="text-xs font-semibold text-gray-500 hover:text-red-600 flex items-center gap-1.5 px-3 py-1.5 rounded-xl hover:bg-red-50 transition cursor-pointer">
                     <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-                    <span data-i18n="clearAll">پاک کردن لیست</span>
+                    <span>پاک کردن لیست</span>
                 </button>
             </div>
 
             <div id="cardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <!-- Dynamic Cards Will Be Injected Here -->
+                <!-- Image cards injected here -->
             </div>
         </section>
 
     </main>
 
     <!-- Footer -->
-    <footer class="mt-12 border-t border-pastel-200/60 bg-white/60 py-5 px-4 text-center">
+    <footer class="mt-12 border-t border-studio-border bg-white/80 py-5 px-4 text-center">
         <p class="text-xs sm:text-sm font-medium text-gray-500 tracking-wide">
-            Designed by <span class="font-bold text-pastel-600">NAFAS</span> • 1000×1000 WebP Studio (&lt;500KB)
+            Designed by <span class="font-extrabold text-studio-pinkDark">NAFAS</span>
         </p>
     </footer>
 
-    <!-- Interactive Crop/Position Modal -->
+    <!-- Manual Crop / Pan / Zoom Modal -->
     <div id="adjustModal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-pastel-200 space-y-5">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-studio-border space-y-5">
             <div class="flex items-center justify-between border-b border-gray-100 pb-3">
-                <h3 class="text-base font-bold text-gray-800 flex items-center gap-2">
-                    <i data-lucide="move" class="w-4 h-4 text-pastel-500"></i>
-                    <span data-i18n="adjustModalTitle">تنظیم دقیق کادر و بزرگ‌نمایی (1000×1000)</span>
+                <h3 class="text-base font-extrabold text-gray-800 flex items-center gap-2">
+                    <i data-lucide="move" class="w-4 h-4 text-studio-pink"></i>
+                    <span>تنظیم دستی کادر ۱۰۰۰×۱۰۰۰</span>
                 </h3>
-                <button id="closeModalBtn" class="p-1.5 rounded-xl hover:bg-gray-100 text-gray-500">
+                <button id="closeModalBtn" type="button" class="p-1.5 rounded-xl hover:bg-gray-100 text-gray-500 cursor-pointer">
                     <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
             </div>
 
-            <p class="text-xs text-gray-500" data-i18n="adjustHint">
-                تصویر را با ماوس یا لمس جابه‌جا کنید و میزان زوم را تنظیم نمایید.
+            <p class="text-xs text-gray-500">
+                محصول را با ماوس یا لمس داخل کادر جابه‌جا کنید و میزان زوم را تنظیم نمایید.
             </p>
 
-            <!-- Interactive 1:1 Preview Box -->
-            <div class="relative w-full aspect-square max-w-[320px] mx-auto rounded-2xl overflow-hidden border-2 border-pastel-400 checkerboard cursor-grab active:cursor-grabbing shadow-inner" id="modalCanvasWrapper">
+            <div class="relative w-full aspect-square max-w-[320px] mx-auto rounded-2xl overflow-hidden border-2 border-studio-pink checkerboard cursor-grab active:cursor-grabbing shadow-inner">
                 <canvas id="modalPreviewCanvas" width="500" height="500" class="w-full h-full block"></canvas>
             </div>
 
             <div class="space-y-2">
-                <div class="flex justify-between text-xs font-medium text-gray-700">
-                    <span data-i18n="modalZoom">بزرگ‌نمایی (Zoom)</span>
-                    <span id="modalZoomLabel" class="text-pastel-600 font-bold">100%</span>
+                <div class="flex justify-between text-xs font-bold text-gray-700">
+                    <span>بزرگ‌نمایی (Zoom)</span>
+                    <span id="modalZoomLabel" class="text-studio-pinkDark">85%</span>
                 </div>
-                <input type="range" id="modalZoomSlider" min="50" max="200" value="100" class="w-full">
+                <input id="modalZoomSlider" type="range" min="40" max="200" value="85" class="w-full cursor-pointer">
             </div>
 
             <div class="flex items-center justify-end gap-3 pt-2">
-                <button id="resetAdjustBtn" class="px-4 py-2 rounded-xl text-xs font-semibold bg-gray-100 hover:bg-gray-200 text-gray-700 transition" data-i18n="resetBtn">
+                <button id="resetAdjustBtn" type="button"
+                    class="px-4 py-2.5 rounded-xl text-xs font-bold bg-gray-100 hover:bg-gray-200 text-gray-700 transition cursor-pointer">
                     بازنشانی
                 </button>
-                <button id="saveAdjustBtn" class="px-5 py-2 rounded-xl text-xs font-semibold bg-pastel-500 hover:bg-pastel-600 text-white shadow-md shadow-pastel-500/20 transition" data-i18n="saveApplyBtn">
-                    ذخیره و ساخت خروجی WebP
+                <button id="saveAdjustBtn" type="button"
+                    class="px-5 py-2.5 rounded-xl text-xs font-bold bg-studio-pink hover:bg-studio-pinkDark text-white shadow-md shadow-pink-500/20 transition cursor-pointer">
+                    ذخیره و بروزرسانی WebP
                 </button>
             </div>
         </div>
     </div>
 
-    <!-- Main Application Logic (ES Module for @imgly/background-removal) -->
+    <!-- Main Application Module -->
     <script type="module">
-        import { removeBackground } from 'https://esm.sh/@imgly/background-removal@1.4.5';
+        import { AutoModel, AutoProcessor, env, RawImage } from 'https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2';
 
-        // Initialize Lucide Icons
+        // CRITICAL configuration for reliable execution on BOTH HTTPS (GitHub Pages) AND local file://
+        env.allowLocalModels = false;
+        env.useBrowserCache = (window.location.protocol === 'http:' || window.location.protocol === 'https:');
+        env.backends.onnx.wasm.proxy = false;
+        env.backends.onnx.wasm.numThreads = 1;
+
+        // Render initial Lucide icons
         lucide.createIcons();
 
-        // --- App State ---
+        // --- Application State ---
         const state = {
-            lang: 'fa',
-            removeBg: true,
-            bgColor: 'transparent', // 'transparent' | '#FFFFFF' | '#FFF5F8'
-            fitMode: 'cover',       // 'cover' | 'contain'
-            globalZoom: 1.0,
-            items: [],              // Array of photo objects
-            aiLoaded: false,
+            bgColor: 'transparent', // 'transparent' | '#FFFFFF' | '#FDF2F8'
+            fitMode: 'contain',     // 'contain' | 'cover'
+            globalZoom: 0.85,
+            items: [],
+            aiPromise: null,
+            aiReady: false,
+            model: null,
+            processor: null,
             editingItemId: null,
-            tempTransform: { zoom: 1.0, offsetX: 0, offsetY: 0 }
+            tempTransform: { zoom: 0.85, offsetX: 0, offsetY: 0 }
         };
 
-        // --- Localization Dictionary ---
-        const i18n = {
-            fa: {
-                downloadAll: 'دانلود همه (ZIP)',
-                settingsTitle: 'تنظیمات پردازش خودکار',
-                targetSpec: 'خروجی استاندارد: 1000×1000px | WebP < 500KB',
-                removeBgLabel: 'حذف پس‌زمینه (AI)',
-                bgColorLabel: 'رنگ پس‌زمینه جایگزین:',
-                bgTransparent: 'شفاف',
-                bgWhite: 'سفید',
-                bgPink: 'صورتی',
-                cropModeLabel: 'نحوه کادربندی ۱۰۰۰×۱۰۰۰',
-                fitCoverTitle: 'برش مرکزی (پر کردن)',
-                fitCoverDesc: 'پر کردن کامل کادر مربعی',
-                fitContainTitle: 'جاگذاری کامل (حاشیه)',
-                fitContainDesc: 'نمایش کل محصول بدون برش',
-                zoomLabel: 'مقیاس محصول در کادر',
-                applyChangesBtn: 'اعمال تغییرات روی تصاویر',
-                dropTitle: 'تصاویر محصولات را اینجا رها کنید یا کلیک نمایید',
-                dropSubtitle: 'پشتیبانی از JPG, PNG, WEBP, BMP (پردازش تکی یا گروهی مستقیم در مرورگر)',
-                selectFilesBtn: 'انتخاب تصاویر از سیستم',
-                aiLoadingTitle: 'در حال آماده‌سازی موتور هوش مصنوعی حذف پس‌زمینه...',
-                aiLoadingDesc: 'بار اول ممکن است چند ثانیه طول بکشد؛ پردازش کاملاً آفلاین و روی سیستم شما انجام می‌شود.',
-                processedGallery: 'تصاویر پردازش‌شده',
-                clearAll: 'پاک کردن لیست',
-                adjustModalTitle: 'تنظیم دقیق کادر و بزرگ‌نمایی (1000×1000)',
-                adjustHint: 'تصویر را با ماوس یا لمس جابه‌جا کنید و میزان زوم را تنظیم نمایید.',
-                modalZoom: 'بزرگ‌نمایی (Zoom)',
-                resetBtn: 'بازنشانی',
-                saveApplyBtn: 'ذخیره و ساخت خروجی WebP',
-                statusRemovingBg: 'در حال حذف پس‌زمینه...',
-                statusCompressing: 'تبدیل به WebP زیر ۵۰۰KB...',
-                statusDone: 'آماده دانلود',
-                statusError: 'خطا در پردازش',
-                originalLabel: 'اصلی',
-                outputLabel: 'خروجی WebP',
-                downloadBtn: 'دانلود WebP',
-                adjustBtn: 'تنظیم کادر',
-                beforeTag: 'قبل',
-                afterTag: 'بعد (1000×1000)'
-            },
-            en: {
-                downloadAll: 'Download All (ZIP)',
-                settingsTitle: 'Auto-Processing Settings',
-                targetSpec: 'Target: 1000×1000px | WebP < 500KB',
-                removeBgLabel: 'AI Background Removal',
-                bgColorLabel: 'Background Fill:',
-                bgTransparent: 'Transparent',
-                bgWhite: 'White',
-                bgPink: 'Pastel Pink',
-                cropModeLabel: '1000×1000 Framing Mode',
-                fitCoverTitle: 'Center Crop (Fill)',
-                fitCoverDesc: 'Fill full 1000×1000 square',
-                fitContainTitle: 'Fit with Padding',
-                fitContainDesc: 'Keep entire product visible',
-                zoomLabel: 'Product Scale in Frame',
-                applyChangesBtn: 'Apply Settings to All',
-                dropTitle: 'Drag & drop product photos here, or click to browse',
-                dropSubtitle: 'Supports JPG, PNG, WEBP, BMP (Single or Batch, 100% in-browser)',
-                selectFilesBtn: 'Select Images',
-                aiLoadingTitle: 'Initializing AI Background Removal Engine...',
-                aiLoadingDesc: 'First run downloads the AI model (~15MB) into your browser cache.',
-                processedGallery: 'Processed Images',
-                clearAll: 'Clear All',
-                adjustModalTitle: 'Fine-Tune Crop & Zoom (1000×1000)',
-                adjustHint: 'Drag image to reposition and use slider to adjust zoom.',
-                modalZoom: 'Zoom Level',
-                resetBtn: 'Reset',
-                saveApplyBtn: 'Save & Render WebP',
-                statusRemovingBg: 'Removing background...',
-                statusCompressing: 'Optimizing WebP < 500KB...',
-                statusDone: 'Ready',
-                statusError: 'Processing Error',
-                originalLabel: 'Original',
-                outputLabel: 'Output WebP',
-                downloadBtn: 'Download WebP',
-                adjustBtn: 'Adjust Crop',
-                beforeTag: 'Before',
-                afterTag: 'After (1000×1000)'
-            }
-        };
-
-        // --- Toast Notification Helper (Replaces alert) ---
+        // --- Toast Helper (No alert() ever) ---
         function showToast(message, type = 'info') {
             const container = document.getElementById('toastContainer');
             const toast = document.createElement('div');
-            const colors = {
-                info: 'bg-white border-pastel-300 text-gray-800',
-                success: 'bg-emerald-50 border-emerald-300 text-emerald-800',
-                error: 'bg-red-50 border-red-300 text-red-800'
+            const styles = {
+                info: 'bg-white border-pink-200 text-gray-800',
+                success: 'bg-emerald-50 border-emerald-200 text-emerald-800',
+                error: 'bg-red-50 border-red-200 text-red-800'
             };
-            toast.className = `pointer-events-auto p-3.5 rounded-2xl border shadow-lg text-xs font-medium flex items-center justify-between gap-3 transition-all transform translate-y-2 opacity-0 ${colors[type]}`;
-            toast.innerHTML = `<span>${message}</span>`;
+            toast.className = `pointer-events-auto p-3.5 rounded-2xl border shadow-lg text-xs font-semibold transition-all duration-300 translate-y-2 opacity-0 ${styles[type] || styles.info}`;
+            toast.textContent = message;
             container.appendChild(toast);
-            
+
             requestAnimationFrame(() => {
                 toast.classList.remove('translate-y-2', 'opacity-0');
             });
@@ -422,75 +354,682 @@
             setTimeout(() => {
                 toast.classList.add('opacity-0', 'translate-y-2');
                 setTimeout(() => toast.remove(), 300);
-            }, 4000);
+            }, 4500);
         }
 
-        // --- Language Switcher ---
-        function applyTranslations() {
-            const dict = i18n[state.lang];
-            document.documentElement.lang = state.lang;
-            document.documentElement.dir = state.lang === 'fa' ? 'rtl' : 'ltr';
-            document.getElementById('langLabel').textContent = state.lang === 'fa' ? 'English' : 'فارسی';
+        // --- Singleton AI Model Loader (briaai/RMBG-1.4) ---
+        function updateAiPill(status, text) {
+            const pill = document.getElementById('aiPill');
+            const dot = document.getElementById('aiPillDot');
+            const label = document.getElementById('aiPillText');
+            if (!pill) return;
 
-            document.querySelectorAll('[data-i18n]').forEach(el => {
-                const key = el.getAttribute('data-i18n');
-                if (dict[key]) el.textContent = dict[key];
+            pill.classList.remove('hidden');
+            pill.classList.add('flex');
+            label.textContent = text;
+
+            dot.className = 'w-2 h-2 rounded-full ' + (
+                status === 'ready' ? 'bg-emerald-500' :
+                status === 'loading' ? 'bg-studio-pink animate-pulse' :
+                status === 'error' ? 'bg-red-500' : 'bg-amber-400'
+            );
+        }
+
+        async function loadAiEngine() {
+            if (state.aiReady && state.model && state.processor) {
+                return { model: state.model, processor: state.processor };
+            }
+            if (state.aiPromise) return state.aiPromise;
+
+            const banner = document.getElementById('aiBanner');
+            const bannerTitle = document.getElementById('aiBannerTitle');
+            const bannerPct = document.getElementById('aiBannerPct');
+            const bannerBar = document.getElementById('aiProgressBar');
+            const bannerSub = document.getElementById('aiBannerSub');
+            const spinner = document.getElementById('aiSpinner');
+
+            banner.classList.remove('hidden');
+            spinner.classList.remove('hidden');
+            updateAiPill('loading', 'در حال بارگذاری مدل...');
+
+            // Track file download progress across chunks
+            const fileProgress = new Map();
+
+            state.aiPromise = (async () => {
+                try {
+                    const model = await AutoModel.from_pretrained('briaai/RMBG-1.4', {
+                        config: { model_type: 'custom' },
+                        progress_callback: (info) => {
+                            if (!info) return;
+                            if (info.status === 'progress' && info.file) {
+                                fileProgress.set(info.file, {
+                                    loaded: info.loaded || 0,
+                                    total: info.total || 0,
+                                    progress: info.progress || 0
+                                });
+
+                                let totalLoaded = 0;
+                                let totalSize = 0;
+                                for (const entry of fileProgress.values()) {
+                                    totalLoaded += entry.loaded;
+                                    totalSize += entry.total;
+                                }
+
+                                const pct = totalSize > 0
+                                    ? Math.min(99, Math.round((totalLoaded / totalSize) * 100))
+                                    : Math.min(99, Math.round(info.progress || 0));
+
+                                const loadedMB = (totalLoaded / (1024 * 1024)).toFixed(1);
+                                const totalMB = totalSize > 0 ? (totalSize / (1024 * 1024)).toFixed(1) : '?';
+
+                                bannerTitle.textContent = `در حال بارگذاری مدل هوش مصنوعی حذف پس‌زمینه (فقط بار اول)... ${pct}٪`;
+                                bannerPct.textContent = `${pct}%`;
+                                bannerBar.style.width = `${pct}%`;
+                                bannerSub.textContent = totalSize > 0
+                                    ? `دریافت شده: ${loadedMB} مگابایت از ${totalMB} مگابایت`
+                                    : 'در حال آماده‌سازی فایل‌های مدل RMBG-1.4...';
+                            } else if (info.status === 'ready') {
+                                bannerPct.textContent = '100%';
+                                bannerBar.style.width = '100%';
+                            }
+                        }
+                    });
+
+                    const processor = await AutoProcessor.from_pretrained('briaai/RMBG-1.4', {
+                        config: {
+                            do_normalize: true,
+                            do_pad: false,
+                            do_rescale: true,
+                            do_resize: true,
+                            image_mean: [0.5, 0.5, 0.5],
+                            feature_extractor_type: 'ImageFeatureExtractor',
+                            image_std: [1, 1, 1],
+                            resample: 2,
+                            rescale_factor: 0.00392156862745098,
+                            size: { width: 1024, height: 1024 }
+                        }
+                    });
+
+                    state.model = model;
+                    state.processor = processor;
+                    state.aiReady = true;
+
+                    spinner.classList.add('hidden');
+                    bannerTitle.textContent = 'مدل هوش مصنوعی آماده است ✓';
+                    bannerPct.textContent = 'آماده';
+                    bannerBar.style.width = '100%';
+                    bannerSub.textContent = 'تمام پردازش‌ها به‌صورت مستقیم و با دقت استودیویی روی سیستم شما انجام می‌شود.';
+                    updateAiPill('ready', 'مدل هوش مصنوعی آماده است');
+
+                    setTimeout(() => {
+                        banner.classList.add('hidden');
+                    }, 3500);
+
+                    return { model, processor };
+                } catch (err) {
+                    state.aiPromise = null;
+                    state.aiReady = false;
+                    banner.classList.add('hidden');
+                    updateAiPill('error', 'خطا در بارگذاری مدل');
+                    throw err;
+                }
+            })();
+
+            return state.aiPromise;
+        }
+
+        // --- Tight Bounding Box Detection on Cutout Canvas (alpha > 15) ---
+        function computeTightBoundingBox(canvas) {
+            const w = canvas.width;
+            const h = canvas.height;
+            const ctx = canvas.getContext('2d');
+            const data = ctx.getImageData(0, 0, w, h).data;
+
+            let minX = w, minY = h, maxX = -1, maxY = -1;
+
+            for (let y = 0; y < h; y++) {
+                const rowOffset = y * w * 4;
+                for (let x = 0; x < w; x++) {
+                    if (data[rowOffset + x * 4 + 3] > 15) {
+                        if (x < minX) minX = x;
+                        if (x > maxX) maxX = x;
+                        if (y < minY) minY = y;
+                        if (y > maxY) maxY = y;
+                    }
+                }
+            }
+
+            // If mask was completely empty, fall back to full canvas bounds
+            if (maxX < minX || maxY < minY) {
+                return { x: 0, y: 0, width: w, height: h };
+            }
+
+            return {
+                x: minX,
+                y: minY,
+                width: maxX - minX + 1,
+                height: maxY - minY + 1
+            };
+        }
+
+        // --- Draw Cutout onto Exact 1000x1000 Square Canvas (Auto-Upscales Small Images) ---
+        function drawCutoutToSquare(ctx, cutoutCanvas, bbox, size, opts) {
+            ctx.clearRect(0, 0, size, size);
+
+            // Fill selected background color (or leave transparent)
+            if (opts.bgColor && opts.bgColor !== 'transparent') {
+                ctx.fillStyle = opts.bgColor;
+                ctx.fillRect(0, 0, size, size);
+            }
+
+            const sx = bbox.x;
+            const sy = bbox.y;
+            const sw = bbox.width;
+            const sh = bbox.height;
+
+            // Compute scale so even small images (e.g. 700x400) upscale cleanly to 1000x1000
+            const baseScale = opts.fitMode === 'cover'
+                ? Math.max(size / sw, size / sh)
+                : Math.min(size / sw, size / sh);
+
+            const finalScale = baseScale * opts.zoom;
+            const drawW = sw * finalScale;
+            const drawH = sh * finalScale;
+
+            const scaleRatio = size / 1000;
+            const dx = (size - drawW) / 2 + (opts.offsetX * scaleRatio);
+            const dy = (size - drawH) / 2 + (opts.offsetY * scaleRatio);
+
+            ctx.imageSmoothingEnabled = true;
+            ctx.imageSmoothingQuality = 'high';
+            ctx.drawImage(cutoutCanvas, sx, sy, sw, sh, dx, dy, drawW, drawH);
+        }
+
+        function canvasToWebP(canvas, quality) {
+            return new Promise((resolve) => {
+                canvas.toBlob((blob) => resolve(blob), 'image/webp', quality);
             });
+        }
+
+        // --- Smart WebP Compression Under 500 KB (Binary Search for Maximum Sharpness) ---
+        async function encodeWebPUnder500KB(canvas) {
+            const MAX_BYTES = 495 * 1024; // 495 KB safety ceiling (< 500 KB guaranteed)
+
+            let bestQuality = 0.96;
+            let bestBlob = await canvasToWebP(canvas, bestQuality);
+
+            if (!bestBlob) {
+                throw new Error('مرورگر نتوانست خروجی WebP تولید کند.');
+            }
+
+            if (bestBlob.size <= MAX_BYTES) {
+                return { blob: bestBlob, quality: bestQuality };
+            }
+
+            // Binary search between 0.15 and 0.95 for 7 iterations
+            let low = 0.15;
+            let high = 0.95;
+            let validBlob = null;
+            let validQuality = low;
+
+            for (let i = 0; i < 7; i++) {
+                const mid = (low + high) / 2;
+                const candidate = await canvasToWebP(canvas, mid);
+                if (candidate && candidate.size <= MAX_BYTES) {
+                    validBlob = candidate;
+                    validQuality = mid;
+                    low = mid;
+                } else {
+                    high = mid;
+                }
+            }
+
+            if (validBlob) {
+                return { blob: validBlob, quality: validQuality };
+            }
+
+            // Fallback at minimum quality if still above limit
+            const minBlob = await canvasToWebP(canvas, 0.15);
+            return { blob: minBlob, quality: 0.15 };
+        }
+
+        // --- Render Final 1000x1000 WebP for an Item (Instant, No AI Re-run) ---
+        async function renderFinalWebP(item) {
+            if (!item.cutoutCanvas || !item.bbox) return;
+
+            item.status = 'rendering';
+            item.statusText = 'در حال ساخت خروجی ۱۰۰۰×۱۰۰۰ WebP زیر ۵۰۰ کیلوبایت...';
+            updateCardUI(item);
+
+            try {
+                const canvas = document.createElement('canvas');
+                canvas.width = 1000;
+                canvas.height = 1000;
+                const ctx = canvas.getContext('2d');
+
+                drawCutoutToSquare(ctx, item.cutoutCanvas, item.bbox, 1000, {
+                    bgColor: state.bgColor,
+                    fitMode: state.fitMode,
+                    zoom: item.transform.zoom,
+                    offsetX: item.transform.offsetX,
+                    offsetY: item.transform.offsetY
+                });
+
+                const { blob, quality } = await encodeWebPUnder500KB(canvas);
+
+                if (item.outputUrl) URL.revokeObjectURL(item.outputUrl);
+
+                item.outputBlob = blob;
+                item.outputUrl = URL.createObjectURL(blob);
+                item.outputSize = blob.size;
+                item.finalQuality = Math.round(quality * 100);
+                item.status = 'done';
+                item.statusText = 'آماده دانلود';
+                item.errorDetail = '';
+            } catch (err) {
+                console.error('Render WebP error:', err);
+                item.status = 'error';
+                item.statusText = 'خطا در تولید فایل WebP';
+                item.errorDetail = err?.message || String(err);
+            }
+
+            updateCardUI(item);
+            updateGlobalButtons();
+        }
+
+        // --- Full AI Pipeline for Each Uploaded Image ---
+        async function processItemWithAI(item) {
+            item.status = 'processing';
+            item.statusText = 'در حال بارگذاری و اجرای هوش مصنوعی حذف پس‌زمینه...';
+            item.errorDetail = '';
+            updateCardUI(item);
+
+            try {
+                const { model, processor } = await loadAiEngine();
+
+                item.statusText = 'در حال حذف پس‌زمینه با مدل RMBG-1.4...';
+                updateCardUI(item);
+
+                // Read image into RawImage via Object URL
+                const rawImage = await RawImage.fromURL(item.originalUrl);
+
+                // Run RMBG-1.4 inference
+                const { pixel_values } = await processor(rawImage);
+                const { output } = await model({ input: pixel_values });
+
+                // Extract and resize alpha matte mask back to original dimensions
+                const mask = await RawImage.fromTensor(output[0].mul(255).to('uint8'))
+                    .resize(rawImage.width, rawImage.height);
+
+                // Apply mask to original image on offscreen cutoutCanvas
+                const cutoutCanvas = document.createElement('canvas');
+                cutoutCanvas.width = rawImage.width;
+                cutoutCanvas.height = rawImage.height;
+                const cutoutCtx = cutoutCanvas.getContext('2d');
+                cutoutCtx.drawImage(item.originalImage, 0, 0, rawImage.width, rawImage.height);
+
+                const imgData = cutoutCtx.getImageData(0, 0, rawImage.width, rawImage.height);
+                const pixels = imgData.data;
+                const maskData = mask.data;
+                const totalPixels = rawImage.width * rawImage.height;
+
+                for (let i = 0; i < totalPixels; i++) {
+                    pixels[4 * i + 3] = maskData[i];
+                }
+                cutoutCtx.putImageData(imgData, 0, 0);
+
+                // Store cutoutCanvas & tight bounding box for instant re-renders
+                item.cutoutCanvas = cutoutCanvas;
+                item.bbox = computeTightBoundingBox(cutoutCanvas);
+
+                // Render final 1000x1000 WebP < 500KB
+                await renderFinalWebP(item);
+            } catch (err) {
+                console.error('AI processing failed:', err);
+                item.status = 'error';
+                item.statusText = 'خطا در حذف پس‌زمینه. لطفاً اتصال اینترنت (یا فیلترشکن) را بررسی کرده و دوباره تلاش کنید.';
+                item.errorDetail = err?.message || String(err);
+                updateCardUI(item);
+                updateGlobalButtons();
+                showToast(`خطا در پردازش "${item.name}"`, 'error');
+            }
+        }
+
+        // --- File Upload Handling ---
+        function loadImageElement(url) {
+            return new Promise((resolve, reject) => {
+                const img = new Image();
+                img.onload = () => resolve(img);
+                img.onerror = (e) => reject(new Error('فرمت تصویر قابل خواندن نیست.'));
+                img.src = url;
+            });
+        }
+
+        async function handleFiles(fileList) {
+            const files = Array.from(fileList).filter(f =>
+                f.type.startsWith('image/') || /\.(jpg|jpeg|png|webp|avif|bmp|gif)$/i.test(f.name)
+            );
+
+            if (files.length === 0) {
+                showToast('لطفاً فایل تصویری معتبر انتخاب کنید.', 'error');
+                return;
+            }
+
+            document.getElementById('resultsSection').classList.remove('hidden');
+
+            const newItems = [];
+            for (const file of files) {
+                const originalUrl = URL.createObjectURL(file);
+                try {
+                    const img = await loadImageElement(originalUrl);
+                    const id = 'item_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+                    const cleanName = file.name.replace(/\.[^/.]+$/, '');
+                    const isSmall = img.naturalWidth < 1000 || img.naturalHeight < 1000;
+
+                    const item = {
+                        id,
+                        file,
+                        name: cleanName,
+                        originalUrl,
+                        originalImage: img,
+                        originalSize: file.size,
+                        originalWidth: img.naturalWidth,
+                        originalHeight: img.naturalHeight,
+                        isUpscaled: isSmall,
+                        cutoutCanvas: null,
+                        bbox: null,
+                        outputBlob: null,
+                        outputUrl: null,
+                        outputSize: 0,
+                        finalQuality: 96,
+                        status: 'queued',
+                        statusText: 'در صف پردازش...',
+                        errorDetail: '',
+                        showBefore: false,
+                        transform: { zoom: state.globalZoom, offsetX: 0, offsetY: 0 }
+                    };
+
+                    state.items.unshift(item);
+                    newItems.push(item);
+                } catch (err) {
+                    URL.revokeObjectURL(originalUrl);
+                    showToast(`خطا در خواندن فایل ${file.name}`, 'error');
+                }
+            }
 
             renderAllCards();
+            updateGlobalButtons();
+
+            // Process sequentially to keep memory usage smooth in Chrome
+            for (const item of newItems) {
+                await processItemWithAI(item);
+            }
         }
 
-        document.getElementById('langToggleBtn').addEventListener('click', () => {
-            state.lang = state.lang === 'fa' ? 'en' : 'fa';
-            applyTranslations();
+        // --- UI Formatting & Rendering ---
+        function formatKB(bytes) {
+            if (!bytes) return '0 KB';
+            return (bytes / 1024).toFixed(1) + ' KB';
+        }
+
+        function renderAllCards() {
+            const grid = document.getElementById('cardsGrid');
+            const countBadge = document.getElementById('itemCountBadge');
+            countBadge.textContent = state.items.length;
+
+            if (state.items.length === 0) {
+                document.getElementById('resultsSection').classList.add('hidden');
+                grid.innerHTML = '';
+                return;
+            }
+
+            grid.innerHTML = '';
+            for (const item of state.items) {
+                const card = document.createElement('div');
+                card.id = `card_${item.id}`;
+                card.className = 'studio-card rounded-3xl overflow-hidden flex flex-col justify-between transition hover:shadow-lg';
+                grid.appendChild(card);
+                updateCardUI(item);
+            }
+        }
+
+        function updateCardUI(item) {
+            const card = document.getElementById(`card_${item.id}`);
+            if (!card) return;
+
+            const isReady = item.status === 'done' && Boolean(item.outputBlob);
+            const isBusy = item.status === 'processing' || item.status === 'rendering' || item.status === 'queued';
+            const displayUrl = (item.showBefore || !item.outputUrl) ? item.originalUrl : item.outputUrl;
+            const under500 = item.outputSize > 0 && item.outputSize <= 500 * 1024;
+
+            card.innerHTML = `
+                <!-- Visual Preview Area -->
+                <div class="relative aspect-square w-full checkerboard overflow-hidden">
+                    <img src="${displayUrl}" alt="${item.name}" class="w-full h-full object-contain">
+
+                    ${isBusy ? `
+                        <div class="absolute inset-0 bg-white/85 backdrop-blur-sm flex flex-col items-center justify-center p-5 text-center gap-3">
+                            <div class="w-10 h-10 border-4 border-pink-200 border-t-studio-pink rounded-full animate-spin"></div>
+                            <span class="text-xs font-bold text-studio-pinkDark leading-relaxed">${item.statusText}</span>
+                        </div>
+                    ` : ''}
+
+                    ${item.status === 'error' ? `
+                        <div class="absolute inset-0 bg-red-50/95 backdrop-blur-sm flex flex-col items-center justify-center p-5 text-center gap-2.5">
+                            <div class="w-10 h-10 rounded-full bg-red-100 text-red-600 flex items-center justify-center">
+                                <i data-lucide="alert-circle" class="w-5 h-5"></i>
+                            </div>
+                            <p class="text-xs font-bold text-red-700 leading-relaxed">${item.statusText}</p>
+                            ${item.errorDetail ? `
+                                <code dir="ltr" class="text-[10px] font-mono text-red-600 bg-white/90 px-2.5 py-1.5 rounded-lg border border-red-200 max-w-full break-all">
+                                    ${item.errorDetail}
+                                </code>
+                            ` : ''}
+                            <button type="button" data-action="retry" data-id="${item.id}"
+                                class="mt-1 px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold shadow-sm transition cursor-pointer">
+                                تلاش مجدد
+                            </button>
+                        </div>
+                    ` : ''}
+
+                    <!-- Top Overlay Badges -->
+                    <div class="absolute top-3 right-3 left-3 flex items-start justify-between gap-2 pointer-events-none">
+                        <div class="flex flex-col gap-1">
+                            <span class="px-2.5 py-1 rounded-full text-[11px] font-bold shadow-sm ${item.showBefore ? 'bg-gray-800/85 text-white' : 'bg-studio-pink text-white'}">
+                                ${item.showBefore ? 'تصویر اصلی (قبل)' : 'خروجی ۱۰۰۰×۱۰۰۰ (بعد)'}
+                            </span>
+                            ${item.isUpscaled && !item.showBefore && isReady ? `
+                                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-600/90 text-white shadow-sm w-fit">
+                                    ارتقا به 1000×1000
+                                </span>
+                            ` : ''}
+                        </div>
+
+                        ${isReady ? `
+                            <button type="button" data-action="toggle-compare" data-id="${item.id}"
+                                class="pointer-events-auto px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/95 hover:bg-white text-gray-700 shadow border border-gray-200 transition cursor-pointer">
+                                ${item.showBefore ? 'نمایش بعد' : 'مقایسه با قبل'}
+                            </button>
+                        ` : ''}
+                    </div>
+                </div>
+
+                <!-- Card Metadata & Download Actions -->
+                <div class="p-4 space-y-3 bg-white">
+                    <div class="flex items-center justify-between gap-2">
+                        <h4 class="text-xs sm:text-sm font-bold text-gray-800 truncate" dir="ltr" title="${item.name}_1000x1000.webp">
+                            ${item.name}_1000x1000.webp
+                        </h4>
+                        ${isReady ? `
+                            <span class="shrink-0 text-[11px] font-extrabold px-2 py-0.5 rounded-lg border ${under500 ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-amber-50 text-amber-700 border-amber-200'}">
+                                ${formatKB(item.outputSize)} ${under500 ? '✓ < 500KB' : ''}
+                            </span>
+                        ` : ''}
+                    </div>
+
+                    <!-- Dimensions & Quality Metadata -->
+                    <div class="grid grid-cols-2 gap-2 text-[11px] bg-studio-soft/70 p-2.5 rounded-2xl border border-studio-border">
+                        <div>
+                            <span class="text-gray-400 block">ابعاد و حجم اصلی:</span>
+                            <span class="font-bold text-gray-700" dir="ltr">${item.originalWidth}×${item.originalHeight} • ${formatKB(item.originalSize)}</span>
+                        </div>
+                        <div>
+                            <span class="text-gray-400 block">خروجی نهایی:</span>
+                            <span class="font-bold text-studio-pinkDark" dir="ltr">
+                                ${isReady ? `1000×1000 WebP • Q${item.finalQuality}%` : '...'}
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="flex items-center gap-2 pt-1">
+                        <button type="button" data-action="adjust" data-id="${item.id}" ${!isReady ? 'disabled' : ''}
+                            class="flex-1 py-2.5 px-3 rounded-xl text-xs font-bold bg-studio-soft hover:bg-pink-100 disabled:opacity-40 disabled:cursor-not-allowed text-studio-pinkDark border border-studio-border transition flex items-center justify-center gap-1.5 cursor-pointer">
+                            <i data-lucide="crop" class="w-3.5 h-3.5"></i>
+                            <span>تنظیم دستی کادر</span>
+                        </button>
+                        <button type="button" data-action="download" data-id="${item.id}" ${!isReady ? 'disabled' : ''}
+                            class="flex-1 py-2.5 px-3 rounded-xl text-xs font-bold bg-studio-pink hover:bg-studio-pinkDark disabled:bg-gray-200 disabled:text-gray-400 disabled:cursor-not-allowed text-white shadow-sm transition flex items-center justify-center gap-1.5 cursor-pointer">
+                            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                            <span>دانلود WebP</span>
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            lucide.createIcons({ root: card });
+        }
+
+        // --- Reliable Individual & Batch Downloads ---
+        function downloadSingleWebP(item) {
+            if (!item || !item.outputBlob) {
+                showToast('فایل هنوز آماده دانلود نیست.', 'error');
+                return;
+            }
+            const url = URL.createObjectURL(item.outputBlob);
+            const a = document.createElement('a');
+            a.style.display = 'none';
+            a.href = url;
+            a.download = `${item.name || 'product'}_1000x1000.webp`;
+            document.body.appendChild(a);
+            a.click();
+            setTimeout(() => {
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            }, 1500);
+        }
+
+        function updateGlobalButtons() {
+            const readyItems = state.items.filter(i => i.status === 'done' && Boolean(i.outputBlob));
+            const btn = document.getElementById('downloadAllBtn');
+            const badge = document.getElementById('readyCountBadge');
+
+            btn.disabled = readyItems.length === 0;
+            if (readyItems.length > 0) {
+                badge.textContent = readyItems.length;
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+        }
+
+        document.getElementById('downloadAllBtn').addEventListener('click', async () => {
+            const readyItems = state.items.filter(i => i.status === 'done' && Boolean(i.outputBlob));
+            if (readyItems.length === 0) return;
+
+            if (typeof window.JSZip !== 'undefined') {
+                try {
+                    const zip = new window.JSZip();
+                    const usedNames = new Set();
+
+                    readyItems.forEach((item, index) => {
+                        let base = item.name || `product_${index + 1}`;
+                        let fileName = `${base}_1000x1000.webp`;
+                        let counter = 2;
+                        while (usedNames.has(fileName)) {
+                            fileName = `${base}_${counter}_1000x1000.webp`;
+                            counter++;
+                        }
+                        usedNames.add(fileName);
+                        zip.file(fileName, item.outputBlob);
+                    });
+
+                    const zipBlob = await zip.generateAsync({ type: 'blob' });
+                    const url = URL.createObjectURL(zipBlob);
+                    const a = document.createElement('a');
+                    a.style.display = 'none';
+                    a.href = url;
+                    a.download = 'NAFAS_Studio_1000x1000_WebP.zip';
+                    document.body.appendChild(a);
+                    a.click();
+                    setTimeout(() => {
+                        document.body.removeChild(a);
+                        URL.revokeObjectURL(url);
+                    }, 1500);
+
+                    showToast(`فایل ZIP شامل ${readyItems.length} تصویر با موفقیت دانلود شد.`, 'success');
+                    return;
+                } catch (err) {
+                    console.warn('JSZip failed, falling back to sequential downloads:', err);
+                }
+            }
+
+            // Automatic fallback: sequential individual downloads if JSZip is unavailable
+            readyItems.forEach((item, idx) => {
+                setTimeout(() => downloadSingleWebP(item), idx * 350);
+            });
+            showToast('دانلود تکی تصاویر آماده آغاز شد.', 'info');
         });
 
-        // --- Controls Event Listeners ---
-        const bgRemoveToggle = document.getElementById('bgRemoveToggle');
-        const bgColorOptions = document.getElementById('bgColorOptions');
-        bgRemoveToggle.addEventListener('change', (e) => {
-            state.removeBg = e.target.checked;
-            bgColorOptions.style.opacity = state.removeBg ? '1' : '0.4';
-            bgColorOptions.style.pointerEvents = state.removeBg ? 'auto' : 'none';
-        });
+        // --- Settings Event Listeners (Instant Re-render, No AI Re-run) ---
+        async function reRenderAllProcessed() {
+            const processed = state.items.filter(i => i.cutoutCanvas && i.bbox);
+            for (const item of processed) {
+                item.transform.zoom = state.globalZoom;
+                await renderFinalWebP(item);
+            }
+        }
 
-        document.querySelectorAll('.bg-choice-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                document.querySelectorAll('.bg-choice-btn').forEach(b => b.classList.remove('active', 'ring-2', 'ring-pastel-500'));
-                btn.classList.add('active', 'ring-2', 'ring-pastel-500');
+        document.querySelectorAll('.bg-pill').forEach(btn => {
+            btn.addEventListener('click', async () => {
+                document.querySelectorAll('.bg-pill').forEach(b => {
+                    b.classList.remove('active', 'ring-2', 'ring-studio-pink', 'text-studio-pinkDark', 'border-pink-200', 'font-bold');
+                    b.classList.add('text-gray-700', 'border-gray-200', 'font-semibold');
+                });
+                btn.classList.add('active', 'ring-2', 'ring-studio-pink', 'text-studio-pinkDark', 'border-pink-200', 'font-bold');
+                btn.classList.remove('text-gray-700', 'border-gray-200', 'font-semibold');
+
                 state.bgColor = btn.dataset.bg;
+                await reRenderAllProcessed();
             });
         });
 
-        document.querySelectorAll('.fit-choice-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                document.querySelectorAll('.fit-choice-btn').forEach(b => {
-                    b.classList.remove('active', 'ring-2', 'ring-pastel-500', 'bg-pastel-50/70');
-                    b.classList.add('bg-white');
+        document.querySelectorAll('.fit-pill').forEach(btn => {
+            btn.addEventListener('click', async () => {
+                document.querySelectorAll('.fit-pill').forEach(b => {
+                    b.classList.remove('active', 'ring-2', 'ring-studio-pink', 'border-pink-200');
+                    b.classList.add('border-gray-200');
                 });
-                btn.classList.add('active', 'ring-2', 'ring-pastel-500', 'bg-pastel-50/70');
-                btn.classList.remove('bg-white');
+                btn.classList.add('active', 'ring-2', 'ring-studio-pink', 'border-pink-200');
+                btn.classList.remove('border-gray-200');
+
                 state.fitMode = btn.dataset.fit;
+                await reRenderAllProcessed();
             });
         });
 
         const zoomSlider = document.getElementById('zoomSlider');
-        const zoomValueDisplay = document.getElementById('zoomValueDisplay');
+        const zoomValueBadge = document.getElementById('zoomValueBadge');
         zoomSlider.addEventListener('input', (e) => {
             const val = parseInt(e.target.value, 10);
-            zoomValueDisplay.textContent = `${val}%`;
+            zoomValueBadge.textContent = `${val}%`;
             state.globalZoom = val / 100;
         });
-
-        document.getElementById('reprocessAllBtn').addEventListener('click', async () => {
-            if (state.items.length === 0) return;
-            for (const item of state.items) {
-                item.transform = { zoom: state.globalZoom, offsetX: 0, offsetY: 0 };
-                await processSingleItem(item);
-            }
-            showToast(state.lang === 'fa' ? 'تغییرات روی تمام تصاویر اعمال شد.' : 'Settings applied to all images.', 'success');
+        zoomSlider.addEventListener('change', async () => {
+            await reRenderAllProcessed();
         });
 
+        // Clear All
         document.getElementById('clearAllBtn').addEventListener('click', () => {
             state.items.forEach(item => {
                 if (item.originalUrl) URL.revokeObjectURL(item.originalUrl);
@@ -501,21 +1040,21 @@
             updateGlobalButtons();
         });
 
-        // --- File Upload Handling (Drag & Drop + Input) ---
+        // Dropzone & File Input
         const dropZone = document.getElementById('dropZone');
         const fileInput = document.getElementById('fileInput');
 
         dropZone.addEventListener('click', () => fileInput.click());
         dropZone.addEventListener('dragover', (e) => {
             e.preventDefault();
-            dropZone.classList.add('border-pastel-500', 'bg-pastel-50');
+            dropZone.classList.add('border-studio-pink', 'bg-studio-soft');
         });
         dropZone.addEventListener('dragleave', () => {
-            dropZone.classList.remove('border-pastel-500', 'bg-pastel-50');
+            dropZone.classList.remove('border-studio-pink', 'bg-studio-soft');
         });
         dropZone.addEventListener('drop', (e) => {
             e.preventDefault();
-            dropZone.classList.remove('border-pastel-500', 'bg-pastel-50');
+            dropZone.classList.remove('border-studio-pink', 'bg-studio-soft');
             if (e.dataTransfer.files?.length) {
                 handleFiles(e.dataTransfer.files);
             }
@@ -527,352 +1066,28 @@
             }
         });
 
-        async function handleFiles(fileList) {
-            const validFiles = Array.from(fileList).filter(f => f.type.startsWith('image/'));
-            if (validFiles.length === 0) {
-                showToast(state.lang === 'fa' ? 'لطفاً فایل تصویری معتبر انتخاب کنید.' : 'Please select valid image files.', 'error');
-                return;
-            }
-
-            document.getElementById('resultsSection').classList.remove('hidden');
-
-            for (const file of validFiles) {
-                const id = 'img_' + Date.now() + '_' + Math.random().toString(36).substring(2, 7);
-                const originalUrl = URL.createObjectURL(file);
-                
-                // Load image dimensions
-                const imgObj = await loadImage(originalUrl);
-                
-                const item = {
-                    id,
-                    file,
-                    name: file.name.replace(/\.[^/.]+$/, ''),
-                    originalSize: file.size,
-                    originalWidth: imgObj.naturalWidth,
-                    originalHeight: imgObj.naturalHeight,
-                    originalUrl,
-                    originalImage: imgObj,
-                    bgRemovedImage: null, // Cached cutout HTMLImageElement
-                    outputBlob: null,
-                    outputUrl: null,
-                    outputSize: 0,
-                    finalQuality: 0.95,
-                    status: 'processing', // 'processing' | 'done' | 'error'
-                    statusText: '',
-                    showBefore: false,
-                    transform: { zoom: state.globalZoom, offsetX: 0, offsetY: 0 }
-                };
-
-                state.items.unshift(item);
-                renderAllCards();
-                updateGlobalButtons();
-
-                // Process sequentially to prevent browser memory spike on large batches
-                await processSingleItem(item);
-            }
-        }
-
-        function loadImage(src) {
-            return new Promise((resolve, reject) => {
-                const img = new Image();
-                img.crossOrigin = 'anonymous';
-                img.onload = () => resolve(img);
-                img.onerror = (e) => reject(e);
-                img.src = src;
-            });
-        }
-
-        // --- Core Image Processing Pipeline ---
-        async function processSingleItem(item) {
-            const dict = i18n[state.lang];
-            item.status = 'processing';
-            updateCardUI(item);
-
-            try {
-                let sourceImg = item.originalImage;
-
-                // Step 1: AI Background Removal (if enabled)
-                if (state.removeBg) {
-                    if (!item.bgRemovedImage) {
-                        item.statusText = dict.statusRemovingBg;
-                        updateCardUI(item);
-
-                        if (!state.aiLoaded) {
-                            document.getElementById('aiStatusBanner').classList.remove('hidden');
-                        }
-
-                        // Run @imgly/background-removal
-                        const cutoutBlob = await removeBackground(item.file, {
-                            output: { format: 'image/png', quality: 0.9 }
-                        });
-                        
-                        state.aiLoaded = true;
-                        document.getElementById('aiStatusBanner').classList.add('hidden');
-
-                        const cutoutUrl = URL.createObjectURL(cutoutBlob);
-                        item.bgRemovedImage = await loadImage(cutoutUrl);
-                    }
-                    sourceImg = item.bgRemovedImage;
-                }
-
-                // Step 2: Render 1000x1000 Canvas & Iterative WebP Compression < 500KB
-                item.statusText = dict.statusCompressing;
-                updateCardUI(item);
-
-                const canvas = document.createElement('canvas');
-                canvas.width = 1000;
-                canvas.height = 1000;
-                const ctx = canvas.getContext('2d');
-
-                drawToSquareCanvas(ctx, sourceImg, 1000, {
-                    bgColor: state.removeBg ? state.bgColor : '#FFFFFF',
-                    fitMode: state.fitMode,
-                    zoom: item.transform.zoom,
-                    offsetX: item.transform.offsetX,
-                    offsetY: item.transform.offsetY
-                });
-
-                // Iterative Quality Search to strictly stay under 500 KB (512,000 bytes)
-                const MAX_BYTES = 500 * 1024; // 500 KB
-                let quality = 0.95;
-                let blob = await canvasToWebPBlob(canvas, quality);
-
-                while (blob.size > MAX_BYTES && quality > 0.30) {
-                    quality = Math.max(0.30, +(quality - 0.06).toFixed(2));
-                    blob = await canvasToWebPBlob(canvas, quality);
-                }
-
-                // Clean up previous output URL if re-processing
-                if (item.outputUrl) URL.revokeObjectURL(item.outputUrl);
-
-                item.outputBlob = blob;
-                item.outputUrl = URL.createObjectURL(blob);
-                item.outputSize = blob.size;
-                item.finalQuality = Math.round(quality * 100);
-                item.status = 'done';
-                item.statusText = dict.statusDone;
-
-            } catch (err) {
-                console.error('Processing error:', err);
-                document.getElementById('aiStatusBanner').classList.add('hidden');
-                item.status = 'error';
-                item.statusText = dict.statusError;
-                showToast(
-                    state.lang === 'fa' 
-                        ? `خطا در پردازش تصویر "${item.name}". از اتصال اینترنت برای بار اول مدل هوش مصنوعی مطمئن شوید.` 
-                        : `Error processing "${item.name}". Ensure internet access for initial AI model download.`,
-                    'error'
-                );
-            }
-
-            updateCardUI(item);
-            updateGlobalButtons();
-        }
-
-        // Helper: Draw image onto 1000x1000 (or preview) square canvas
-        function drawToSquareCanvas(ctx, img, size, opts) {
-            ctx.clearRect(0, 0, size, size);
-
-            // Fill background color if not transparent
-            if (opts.bgColor && opts.bgColor !== 'transparent') {
-                ctx.fillStyle = opts.bgColor;
-                ctx.fillRect(0, 0, size, size);
-            }
-
-            const iw = img.naturalWidth || img.width;
-            const ih = img.naturalHeight || img.height;
-
-            // Calculate base scale for Cover vs Contain
-            const baseScale = opts.fitMode === 'cover'
-                ? Math.max(size / iw, size / ih)
-                : Math.min(size / iw, size / ih);
-
-            const finalScale = baseScale * opts.zoom;
-            const drawW = iw * finalScale;
-            const drawH = ih * finalScale;
-
-            // Center + user pan offsets (scaled relative to canvas size)
-            const scaleRatio = size / 1000;
-            const dx = (size - drawW) / 2 + (opts.offsetX * scaleRatio);
-            const dy = (size - drawH) / 2 + (opts.offsetY * scaleRatio);
-
-            ctx.imageSmoothingEnabled = true;
-            ctx.imageSmoothingQuality = 'high';
-            ctx.drawImage(img, dx, dy, drawW, drawH);
-        }
-
-        function canvasToWebPBlob(canvas, quality) {
-            return new Promise((resolve) => {
-                canvas.toBlob((blob) => resolve(blob), 'image/webp', quality);
-            });
-        }
-
-        function formatBytes(bytes) {
-            if (!bytes) return '0 KB';
-            const kb = bytes / 1024;
-            return kb >= 1024 ? (kb / 1024).toFixed(2) + ' MB' : kb.toFixed(1) + ' KB';
-        }
-
-        // --- UI Rendering ---
-        function renderAllCards() {
-            const grid = document.getElementById('cardsGrid');
-            const badge = document.getElementById('itemCountBadge');
-            badge.textContent = state.items.length;
-
-            if (state.items.length === 0) {
-                document.getElementById('resultsSection').classList.add('hidden');
-                grid.innerHTML = '';
-                return;
-            }
-
-            grid.innerHTML = '';
-            state.items.forEach(item => {
-                const card = document.createElement('div');
-                card.id = `card_${item.id}`;
-                card.className = 'glass-card rounded-3xl overflow-hidden shadow-sm hover:shadow-md transition flex flex-col justify-between';
-                grid.appendChild(card);
-                updateCardUI(item);
-            });
-        }
-
-        function updateCardUI(item) {
-            const card = document.getElementById(`card_${item.id}`);
-            if (!card) return;
-
-            const dict = i18n[state.lang];
-            const displayUrl = (item.showBefore || !item.outputUrl) ? item.originalUrl : item.outputUrl;
-            const isUnderLimit = item.outputSize > 0 && item.outputSize <= 500 * 1024;
-
-            card.innerHTML = `
-                <!-- Preview Image Area -->
-                <div class="relative aspect-square w-full checkerboard overflow-hidden group">
-                    <img src="${displayUrl}" alt="${item.name}" class="w-full h-full object-contain transition-opacity duration-200">
-                    
-                    <!-- Loading Overlay -->
-                    ${item.status === 'processing' ? `
-                        <div class="absolute inset-0 bg-white/80 backdrop-blur-sm flex flex-col items-center justify-center p-4 text-center">
-                            <div class="w-9 h-9 border-3 border-pastel-500 border-t-transparent rounded-full animate-spin mb-2"></div>
-                            <span class="text-xs font-bold text-pastel-600">${item.statusText}</span>
-                        </div>
-                    ` : ''}
-
-                    <!-- Top Badges -->
-                    <div class="absolute top-3 right-3 left-3 flex items-center justify-between pointer-events-none">
-                        <span class="px-2.5 py-1 rounded-full text-[11px] font-bold shadow-sm ${item.showBefore ? 'bg-gray-800/80 text-white' : 'bg-pastel-500/90 text-white'}">
-                            ${item.showBefore ? dict.beforeTag : dict.afterTag}
-                        </span>
-                        
-                        ${item.status === 'done' ? `
-                            <button data-action="toggle-compare" data-id="${item.id}" class="pointer-events-auto px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white/95 hover:bg-white text-gray-700 shadow border border-gray-200 transition">
-                                ${item.showBefore ? '👁️ ' + dict.afterTag : '👁️ ' + dict.beforeTag}
-                            </button>
-                        ` : ''}
-                    </div>
-                </div>
-
-                <!-- Metadata & Actions -->
-                <div class="p-4 space-y-3 bg-white/95">
-                    <div class="flex items-center justify-between gap-2">
-                        <h4 class="text-xs sm:text-sm font-bold text-gray-800 truncate" title="${item.name}.webp">${item.name}.webp</h4>
-                        ${item.status === 'done' ? `
-                            <span class="shrink-0 text-[11px] font-bold px-2 py-0.5 rounded-md ${isUnderLimit ? 'bg-emerald-50 text-emerald-600 border border-emerald-200' : 'bg-amber-50 text-amber-600'}">
-                                ${formatBytes(item.outputSize)}
-                            </span>
-                        ` : ''}
-                    </div>
-
-                    <!-- Stats Comparison -->
-                    <div class="grid grid-cols-2 gap-2 text-[11px] bg-pastel-50/60 p-2.5 rounded-xl border border-pastel-100">
-                        <div>
-                            <span class="text-gray-400 block">${dict.originalLabel}:</span>
-                            <span class="font-semibold text-gray-700">${item.originalWidth}×${item.originalHeight} • ${formatBytes(item.originalSize)}</span>
-                        </div>
-                        <div>
-                            <span class="text-gray-400 block">${dict.outputLabel}:</span>
-                            <span class="font-semibold text-pastel-600">
-                                ${item.status === 'done' ? `1000×1000 • Q${item.finalQuality}%` : '...'}
-                            </span>
-                        </div>
-                    </div>
-
-                    <!-- Action Buttons -->
-                    <div class="flex items-center gap-2 pt-1">
-                        <button data-action="adjust" data-id="${item.id}" ${item.status !== 'done' ? 'disabled' : ''} class="flex-1 py-2 px-3 rounded-xl text-xs font-semibold bg-pastel-50 hover:bg-pastel-100 disabled:opacity-50 text-pastel-600 border border-pastel-200 transition flex items-center justify-center gap-1.5">
-                            <i data-lucide="crop" class="w-3.5 h-3.5"></i>
-                            <span>${dict.adjustBtn}</span>
-                        </button>
-                        <button data-action="download" data-id="${item.id}" ${item.status !== 'done' ? 'disabled' : ''} class="flex-1 py-2 px-3 rounded-xl text-xs font-semibold bg-pastel-500 hover:bg-pastel-600 disabled:opacity-50 text-white shadow-sm transition flex items-center justify-center gap-1.5">
-                            <i data-lucide="download" class="w-3.5 h-3.5"></i>
-                            <span>${dict.downloadBtn}</span>
-                        </button>
-                    </div>
-                </div>
-            `;
-
-            lucide.createIcons({ root: card });
-        }
-
-        // Delegate Card Button Clicks
+        // Card Action Delegation
         document.getElementById('cardsGrid').addEventListener('click', (e) => {
             const btn = e.target.closest('button[data-action]');
-            if (!btn) return;
+            if (!btn || btn.disabled) return;
 
             const action = btn.dataset.action;
-            const id = btn.dataset.id;
-            const item = state.items.find(i => i.id === id);
+            const item = state.items.find(i => i.id === btn.dataset.id);
             if (!item) return;
 
             if (action === 'toggle-compare') {
                 item.showBefore = !item.showBefore;
                 updateCardUI(item);
             } else if (action === 'download') {
-                downloadSingleItem(item);
+                downloadSingleWebP(item);
             } else if (action === 'adjust') {
                 openAdjustModal(item);
+            } else if (action === 'retry') {
+                processItemWithAI(item);
             }
         });
 
-        function downloadSingleItem(item) {
-            if (!item.outputUrl) return;
-            const a = document.createElement('a');
-            a.href = item.outputUrl;
-            a.download = `${item.name}_1000x1000.webp`;
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-        }
-
-        function updateGlobalButtons() {
-            const readyItems = state.items.filter(i => i.status === 'done');
-            const downloadAllBtn = document.getElementById('downloadAllBtn');
-            downloadAllBtn.disabled = readyItems.length === 0;
-        }
-
-        // --- Batch ZIP Download ---
-        document.getElementById('downloadAllBtn').addEventListener('click', async () => {
-            const readyItems = state.items.filter(i => i.status === 'done' && i.outputBlob);
-            if (readyItems.length === 0) return;
-
-            const zip = new JSZip();
-            readyItems.forEach((item, idx) => {
-                const fileName = `${item.name || 'product_' + (idx + 1)}_1000x1000.webp`;
-                zip.file(fileName, item.outputBlob);
-            });
-
-            const zipBlob = await zip.generateAsync({ type: 'blob' });
-            const url = URL.createObjectURL(zipBlob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = `NAFAS_WebP_1000x1000_${Date.now()}.zip`;
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            URL.revokeObjectURL(url);
-
-            showToast(state.lang === 'fa' ? 'فایل ZIP با موفقیت دانلود شد.' : 'ZIP archive downloaded successfully.', 'success');
-        });
-
-        // --- Interactive Crop & Pan Modal ---
+        // --- Interactive Manual Crop / Pan / Zoom Modal ---
         const adjustModal = document.getElementById('adjustModal');
         const modalCanvas = document.getElementById('modalPreviewCanvas');
         const modalCtx = modalCanvas.getContext('2d');
@@ -893,10 +1108,9 @@
 
         function renderModalPreview() {
             const item = state.items.find(i => i.id === state.editingItemId);
-            if (!item) return;
-            const sourceImg = (state.removeBg && item.bgRemovedImage) ? item.bgRemovedImage : item.originalImage;
-            drawToSquareCanvas(modalCtx, sourceImg, 500, {
-                bgColor: state.removeBg ? state.bgColor : '#FFFFFF',
+            if (!item || !item.cutoutCanvas || !item.bbox) return;
+            drawCutoutToSquare(modalCtx, item.cutoutCanvas, item.bbox, 500, {
+                bgColor: state.bgColor,
                 fitMode: state.fitMode,
                 zoom: state.tempTransform.zoom,
                 offsetX: state.tempTransform.offsetX,
@@ -911,18 +1125,17 @@
             renderModalPreview();
         });
 
-        // Mouse & Touch Dragging inside Modal Preview
-        const startDrag = (clientX, clientY) => {
+        const startDrag = (x, y) => {
             isDragging = true;
-            dragStart = { x: clientX, y: clientY };
+            dragStart = { x, y };
         };
-        const moveDrag = (clientX, clientY) => {
+        const moveDrag = (x, y) => {
             if (!isDragging) return;
             const rect = modalCanvas.getBoundingClientRect();
             const scaleFactor = 1000 / rect.width;
-            state.tempTransform.offsetX += (clientX - dragStart.x) * scaleFactor;
-            state.tempTransform.offsetY += (clientY - dragStart.y) * scaleFactor;
-            dragStart = { x: clientX, y: clientY };
+            state.tempTransform.offsetX += (x - dragStart.x) * scaleFactor;
+            state.tempTransform.offsetY += (y - dragStart.y) * scaleFactor;
+            dragStart = { x, y };
             renderModalPreview();
         };
         const endDrag = () => { isDragging = false; };
@@ -943,9 +1156,9 @@
         modalCanvas.addEventListener('touchend', endDrag);
 
         document.getElementById('resetAdjustBtn').addEventListener('click', () => {
-            state.tempTransform = { zoom: 1.0, offsetX: 0, offsetY: 0 };
-            modalZoomSlider.value = 100;
-            modalZoomLabel.textContent = '100%';
+            state.tempTransform = { zoom: 0.85, offsetX: 0, offsetY: 0 };
+            modalZoomSlider.value = 85;
+            modalZoomLabel.textContent = '85%';
             renderModalPreview();
         });
 
@@ -959,7 +1172,7 @@
             adjustModal.classList.add('hidden');
             if (item) {
                 item.transform = { ...state.tempTransform };
-                await processSingleItem(item);
+                await renderFinalWebP(item);
             }
             state.editingItemId = null;
         });
