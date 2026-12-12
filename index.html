@@ -1,0 +1,2042 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Financial Management for Nafas</title>
+
+  <!-- بهینه‌سازی برای Safari iOS و قابلیت Add to Home Screen -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Nafas Finance" />
+  <meta name="theme-color" content="#FDF8F9" />
+
+  <!-- آیکون پیش‌فرض برای صفحه اصلی آیفون (SVG Data URI سبک و بدون وابستگی خارجی) -->
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%23E8A5B8'/%3E%3Ccircle cx='90' cy='90' r='55' fill='%23FFF5F7'/%3E%3Cpath d='M70 95 L85 110 L115 75' stroke='%239E4763' stroke-width='10' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+
+  <!-- فونت وزیرمتن (Vazirmatn) با فالبک سیستمی برای حالت کاملاً آفلاین -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- بارگذاری Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Vazirmatn', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Tahoma', 'sans-serif'],
+          },
+          colors: {
+            pastel: {
+              bg: '#FDF8F9',
+              card: '#FFFFFF',
+              soft: '#F9ECEF',
+              border: '#F2D5DD',
+              rose: '#D97B96',
+              roseDark: '#B85774',
+              rosegold: '#C88A9B',
+              charcoal: '#2D2A32',
+              muted: '#7A7280',
+            }
+          },
+          boxShadow: {
+            'soft': '0 6px 24px -4px rgba(217, 123, 150, 0.12)',
+            'card': '0 2px 12px rgba(45, 42, 50, 0.04)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* استایل‌های پایه و بهینه‌سازی لمس در iOS */
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Vazirmatn', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #FDF8F9;
+      color: #2D2A32;
+      padding-bottom: env(safe-area-inset-bottom, 20px);
+      overflow-x: hidden;
+    }
+
+    /* اسکرول‌بار ظریف */
+    ::-webkit-scrollbar {
+      width: 4px;
+      height: 4px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #E8C5CF;
+      border-radius: 999px;
+    }
+
+    /* انیمیشن نرم برای تغییر تب‌ها و مودال‌ها */
+    .fade-in {
+      animation: fadeIn 0.22s ease-out forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* اعداد فارسی خوانا */
+    .num-fa {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* فضای امن پایین صفحه برای نوار ناوبری آیفون */
+    .bottom-nav-safe {
+      padding-bottom: max(12px, env(safe-area-inset-bottom));
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col items-center selection:bg-pastel-soft selection:text-pastel-roseDark">
+
+  <!-- کانتینر اصلی بهینه‌شده برای استفاده تک‌دست در موبایل و نمایش تمیز در دسکتاپ -->
+  <div class="w-full max-w-lg min-h-screen flex flex-col relative pb-28">
+
+    <!-- هدر بالای صفحه -->
+    <header class="sticky top-0 z-30 bg-[#FDF8F9]/90 backdrop-blur-md px-4 pt-4 pb-3 border-b border-pastel-border/60 flex items-center justify-between gap-2">
+      <div class="min-w-0">
+        <h1 class="text-sm sm:text-base font-extrabold text-pastel-charcoal tracking-tight flex items-center gap-2 truncate" dir="ltr">
+          <span class="w-2.5 h-2.5 rounded-full bg-pastel-rose inline-block shrink-0"></span>
+          <span class="truncate">Financial Management for Nafas</span>
+        </h1>
+        <p id="header-today-date" class="text-xs text-pastel-muted mt-0.5 font-medium">در حال بارگذاری تاریخ...</p>
+      </div>
+
+      <!-- انتخابگر ماه شمسی -->
+      <div class="flex items-center gap-1.5 bg-white border border-pastel-border rounded-2xl px-2.5 py-1.5 shadow-card">
+        <button id="prev-month-btn" type="button" aria-label="ماه قبل" class="p-1 text-pastel-roseDark hover:bg-pastel-soft rounded-xl transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+        </button>
+        <span id="selected-month-label" class="text-xs font-bold text-pastel-charcoal min-w-[84px] text-center">آذر ۱۴۰۵</span>
+        <button id="next-month-btn" type="button" aria-label="ماه بعد" class="p-1 text-pastel-roseDark hover:bg-pastel-soft rounded-xl transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- بنر هوشمند هشدار تعهدات در راه (چک‌ها، حقوق فروشنده، قبوض نزدیک) -->
+    <div id="upcoming-alert-banner" class="hidden mx-4 mt-3 bg-gradient-to-l from-[#FFF0F3] to-[#FFE4EA] border border-[#F3B8C8] rounded-2xl p-3.5 shadow-soft fade-in">
+      <div class="flex items-start justify-between gap-2">
+        <div class="flex items-start gap-2.5">
+          <div class="w-8 h-8 rounded-xl bg-pastel-rose text-white flex items-center justify-center shrink-0 mt-0.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+          </div>
+          <div>
+            <h3 class="text-xs font-bold text-pastel-roseDark">یادآور تعهدات در راه</h3>
+            <p id="upcoming-alert-text" class="text-xs text-pastel-charcoal/90 mt-1 leading-relaxed"></p>
+          </div>
+        </div>
+        <button onclick="switchTab('fixed')" class="text-[11px] font-bold bg-white text-pastel-roseDark px-2.5 py-1.5 rounded-xl border border-pastel-border shrink-0 hover:bg-pastel-soft transition">
+          مشاهده
+        </button>
+      </div>
+    </div>
+
+    <!-- بدنه اصلی محتوا (تب‌ها) -->
+    <main class="flex-1 px-4 pt-3 space-y-4">
+
+      <!-- ========================================================= -->
+      <!-- تب ۱: ثبت سریع و داشبورد خلاصه ماهانه (Dashboard)         -->
+      <!-- ========================================================= -->
+      <section id="tab-dashboard" class="space-y-4 fade-in">
+
+        <!-- ۳ کارت کلیدی خلاصه مالی ماه -->
+        <div class="grid grid-cols-3 gap-2.5">
+          <!-- کارت درآمد -->
+          <div class="bg-white border border-pastel-border/80 rounded-2xl p-3 shadow-card">
+            <div class="flex items-center gap-1 text-[11px] font-medium text-emerald-700">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+              درآمد ماه
+            </div>
+            <div id="stat-income" class="text-sm sm:text-base font-extrabold text-pastel-charcoal mt-1.5 num-fa truncate">۰</div>
+            <div class="text-[10px] text-pastel-muted mt-0.5">تومان</div>
+          </div>
+
+          <!-- کارت هزینه -->
+          <div class="bg-white border border-pastel-border/80 rounded-2xl p-3 shadow-card">
+            <div class="flex items-center gap-1 text-[11px] font-medium text-rose-600">
+              <span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>
+              هزینه ماه
+            </div>
+            <div id="stat-expense" class="text-sm sm:text-base font-extrabold text-pastel-charcoal mt-1.5 num-fa truncate">۰</div>
+            <div class="text-[10px] text-pastel-muted mt-0.5">تومان</div>
+          </div>
+
+          <!-- کارت پس‌انداز / مانده خالص -->
+          <div class="bg-gradient-to-br from-pastel-rose to-pastel-roseDark text-white rounded-2xl p-3 shadow-soft">
+            <div class="flex items-center gap-1 text-[11px] font-medium text-white/90">
+              <span>پس‌انداز / مانده</span>
+            </div>
+            <div id="stat-balance" class="text-sm sm:text-base font-extrabold mt-1.5 num-fa truncate" dir="ltr">۰</div>
+            <div class="text-[10px] text-white/80 mt-0.5 text-right">تومان</div>
+          </div>
+        </div>
+
+        <!-- فرم ثبت سریع تراکنش (طراحی‌شده برای ثبت زیر ۵ ثانیه) -->
+        <div class="bg-white border border-pastel-border rounded-3xl p-4 shadow-soft">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-sm font-bold text-pastel-charcoal flex items-center gap-1.5">
+              <span class="text-pastel-rose text-base">✦</span>
+              ثبت سریع تراکنش
+            </h2>
+
+            <!-- سوئیچ هزینه / درآمد -->
+            <div class="flex bg-pastel-soft p-1 rounded-2xl border border-pastel-border/60">
+              <button type="button" id="type-expense-btn" onclick="setTxType('expense')" class="px-3 py-1 rounded-xl text-xs font-bold transition bg-pastel-rose text-white shadow-sm">
+                هزینه (-)
+              </button>
+              <button type="button" id="type-income-btn" onclick="setTxType('income')" class="px-3 py-1 rounded-xl text-xs font-bold transition text-pastel-muted hover:text-pastel-charcoal">
+                درآمد (+)
+              </button>
+            </div>
+          </div>
+
+          <form id="quick-tx-form" class="space-y-3">
+            <!-- ورودی مبلغ با جداکننده سه‌رقمی -->
+            <div class="relative">
+              <input
+                type="text"
+                inputmode="numeric"
+                id="tx-amount"
+                placeholder="مبلغ را وارد کنید (مثلاً ۲۵۰,۰۰۰)"
+                class="w-full bg-[#FDF8F9] border border-pastel-border focus:border-pastel-rose focus:ring-2 focus:ring-pastel-rose/20 rounded-2xl px-4 py-3 text-base font-bold text-pastel-charcoal placeholder:font-normal placeholder:text-pastel-muted/70 outline-none transition num-fa"
+                required
+              />
+              <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-xs font-semibold text-pastel-muted bg-white px-2 py-0.5 rounded-lg border border-pastel-border/50">
+                تومان
+              </span>
+            </div>
+
+            <!-- ورودی شرح + تشخیص خودکار دسته‌بندی -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <div class="sm:col-span-2 relative">
+                <input
+                  type="text"
+                  id="tx-note"
+                  placeholder="بابت چه چیزی؟ (مثلاً: ناهار، اسنپ، خرید جنس...)"
+                  class="w-full bg-[#FDF8F9] border border-pastel-border focus:border-pastel-rose focus:ring-2 focus:ring-pastel-rose/20 rounded-2xl px-3.5 py-2.5 text-sm text-pastel-charcoal placeholder:text-pastel-muted/70 outline-none transition"
+                />
+                <span id="auto-cat-badge" class="hidden absolute left-2.5 top-1/2 -translate-y-1/2 text-[10px] font-bold bg-pastel-soft text-pastel-roseDark px-2 py-0.5 rounded-lg border border-pastel-border">
+                  تشخیص خودکار ✨
+                </span>
+              </div>
+
+              <!-- تاریخ شمسی قابل تغییر سریع -->
+              <div>
+                <input
+                  type="text"
+                  id="tx-date"
+                  placeholder="۱۴۰۵/۰۹/۲۱"
+                  class="w-full bg-[#FDF8F9] border border-pastel-border focus:border-pastel-rose rounded-2xl px-3 py-2.5 text-xs font-bold text-center text-pastel-charcoal outline-none transition num-fa"
+                  title="تاریخ شمسی (سال/ماه/روز)"
+                />
+              </div>
+            </div>
+
+            <!-- دکمه‌های انتخاب سریع دسته‌بندی -->
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <span id="category-selector-label" class="text-[11px] font-semibold text-pastel-muted">دسته‌بندی هزینه (خودکار یا انتخاب دستی):</span>
+                <button type="button" onclick="openAddCategoryModal()" class="text-[11px] font-bold text-pastel-roseDark hover:underline">
+                  + دسته جدید
+                </button>
+              </div>
+              <div id="category-chips" class="flex flex-wrap gap-1.5">
+                <!-- چیپ‌های دسته‌بندی با جاوااسکریپت رندر می‌شوند -->
+              </div>
+            </div>
+
+            <!-- دکمه ثبت نهایی -->
+            <button
+              type="submit"
+              id="tx-submit-btn"
+              class="w-full bg-pastel-charcoal hover:bg-black active:scale-[0.99] text-white font-bold text-sm py-3.5 rounded-2xl shadow-card transition flex items-center justify-center gap-2"
+            >
+              <span>ثبت هزینه در دفترچه</span>
+              <svg class="w-4 h-4 text-pastel-rose" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+            </button>
+          </form>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- بخش مجزای ۱: تفکیک درآمدهای ماه (کارت‌خوان، کارت‌به‌کارت، نقدی) -->
+        <!-- ========================================================= -->
+        <div class="bg-white border border-emerald-200/80 rounded-3xl p-4 shadow-card space-y-3.5">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-pastel-charcoal flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+              تفکیک درآمدهای این ماه
+            </h3>
+            <span id="total-income-badge" class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-xl num-fa border border-emerald-100">
+              ۰ تومان
+            </span>
+          </div>
+
+          <!-- نمودار میله‌ای انباشته اختصاصی درآمدها -->
+          <div id="income-stacked-bar" class="w-full h-3.5 bg-emerald-50/80 rounded-full overflow-hidden flex gap-0.5 p-0.5">
+            <!-- بخش‌های رنگی درآمد با JS پر می‌شوند -->
+          </div>
+
+          <!-- لیست تفکیکی هر دسته‌بندی درآمد با درصد و مبلغ دقیق -->
+          <div id="income-breakdown-list" class="space-y-2.5 pt-1">
+            <!-- آیتم‌های دسته‌بندی درآمد با JS رندر می‌شوند -->
+          </div>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- بخش مجزای ۲: تفکیک هزینه‌های ماه به تفکیک دسته‌بندی        -->
+        <!-- ========================================================= -->
+        <div class="bg-white border border-pastel-border rounded-3xl p-4 shadow-card space-y-3.5">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-pastel-charcoal flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-pastel-rose"></span>
+              تفکیک خرج‌های این ماه
+            </h3>
+            <span id="total-expense-badge" class="text-[11px] font-bold text-pastel-roseDark bg-pastel-soft px-2.5 py-1 rounded-xl num-fa">
+              ۰ تومان
+            </span>
+          </div>
+
+          <!-- نمودار میله‌ای انباشته اختصاصی هزینه‌ها -->
+          <div id="expense-stacked-bar" class="w-full h-3.5 bg-pastel-soft rounded-full overflow-hidden flex gap-0.5 p-0.5">
+            <!-- بخش‌های رنگی هزینه با JS پر می‌شوند -->
+          </div>
+
+          <!-- لیست تفکیکی هر دسته‌بندی هزینه با درصد و مبلغ دقیق -->
+          <div id="category-breakdown-list" class="space-y-2.5 pt-1">
+            <!-- آیتم‌های دسته‌بندی هزینه با JS رندر می‌شوند -->
+          </div>
+        </div>
+
+        <!-- کارت مشاوره و پیشنهاد هوشمند پس‌انداز آخر ماه -->
+        <div class="bg-gradient-to-l from-[#FFF6F8] to-[#F9ECEF] border border-pastel-border rounded-3xl p-4 shadow-card">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="w-7 h-7 rounded-xl bg-white text-pastel-roseDark flex items-center justify-center shadow-sm text-sm">💡</span>
+            <h3 class="text-sm font-bold text-pastel-charcoal">تحلیل و پیشنهاد پس‌انداز ماهانه</h3>
+          </div>
+          <p id="savings-advice-text" class="text-xs text-pastel-charcoal/90 leading-relaxed">
+            با ثبت اولین درآمد و هزینه‌های این ماه، وضعیت پس‌انداز و پیشنهاد شخصی‌سازی‌شده اینجا نمایش داده می‌شود.
+          </p>
+        </div>
+
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- تب ۲: هزینه‌های ثابت، چک‌ها و تعهدات در راه                 -->
+      <!-- ========================================================= -->
+      <section id="tab-fixed" class="hidden space-y-4 fade-in">
+
+        <!-- خلاصه وضعیت تعهدات ماه -->
+        <div class="bg-white border border-pastel-border rounded-3xl p-4 shadow-soft flex items-center justify-between">
+          <div>
+            <span class="text-xs text-pastel-muted font-medium">مانده تعهدات و چک‌های در راه</span>
+            <div id="fixed-unpaid-total" class="text-lg font-extrabold text-pastel-roseDark mt-0.5 num-fa">۰ تومان</div>
+          </div>
+          <button
+            type="button"
+            onclick="openAddFixedModal()"
+            class="bg-pastel-rose hover:bg-pastel-roseDark text-white text-xs font-bold px-3.5 py-2.5 rounded-2xl shadow-sm transition flex items-center gap-1.5"
+          >
+            <span>+ افزودن تعهد / چک</span>
+          </button>
+        </div>
+
+        <!-- بخش مجوز نوتیفیکیشن مرورگر / Safari -->
+        <div class="bg-pastel-soft/70 border border-pastel-border rounded-2xl p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div class="text-xs text-pastel-charcoal">
+              <span class="font-bold flex items-center gap-1.5">
+                🔔 یادآور نوتیفیکیشن بالای گوشی
+              </span>
+              <span id="notif-status-text" class="text-pastel-muted block text-[11px] mt-0.5 leading-relaxed">
+                در حال بررسی وضعیت اعلان گوشی...
+              </span>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button
+                type="button"
+                id="test-notif-btn"
+                onclick="sendTestNotification()"
+                class="hidden bg-white text-pastel-charcoal border border-pastel-border text-[11px] font-bold px-2.5 py-2 rounded-xl hover:bg-pastel-soft transition"
+              >
+                تست اعلان
+              </button>
+              <button
+                type="button"
+                id="enable-notif-btn"
+                onclick="requestNotificationPermission()"
+                class="bg-pastel-rose text-white text-[11px] font-bold px-3 py-2 rounded-xl shadow-xs hover:bg-pastel-roseDark transition"
+              >
+                فعال‌سازی اعلان
+              </button>
+            </div>
+          </div>
+
+          <!-- راهنمای مخصوص آیفون (Safari Add to Home Screen) در صورت نبود پشتیبانی مستقیم -->
+          <div id="ios-notif-guide" class="hidden text-[11px] text-pastel-roseDark bg-white/80 border border-pastel-border/80 rounded-xl p-2.5 leading-relaxed">
+            <strong>نکته برای آیفون:</strong> در iOS برای اینکه نوتیفیکیشن بالای صفحه گوشی بیاید، ابتدا برنامه را با دکمه <strong>Share ⬆️</strong> و گزینه <strong>Add to Home Screen</strong> به صفحه اصلی اضافه کنید و از آنجا باز کنید.
+          </div>
+        </div>
+
+        <!-- لیست تعهدات پرداخت‌نشده / در راه -->
+        <div class="space-y-2.5">
+          <h3 class="text-xs font-bold text-pastel-charcoal px-1">در انتظار پرداخت (چک‌ها و هزینه‌های در راه)</h3>
+          <div id="fixed-unpaid-list" class="space-y-2">
+            <!-- کارت‌های پرداخت‌نشده با جاوااسکریپت رندر می‌شوند -->
+          </div>
+        </div>
+
+        <!-- لیست تعهدات تیک‌خورده / پرداخت‌شده این ماه -->
+        <div class="space-y-2.5 pt-2">
+          <h3 class="text-xs font-bold text-pastel-muted px-1">تیک‌خورده و پرداخت‌شده</h3>
+          <div id="fixed-paid-list" class="space-y-2">
+            <!-- کارت‌های پرداخت‌شده -->
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- تب ۳: لیست تراکنش‌ها، دسته‌بندی‌ها و پشتیبان‌گیری         -->
+      <!-- ========================================================= -->
+      <section id="tab-history" class="hidden space-y-4 fade-in">
+
+        <!-- فیلتر و جستجوی سریع در تراکنش‌های ماه -->
+        <div class="bg-white border border-pastel-border rounded-3xl p-3.5 shadow-card space-y-2.5">
+          <!-- تب‌های فیلتر سریع نوع تراکنش -->
+          <div class="grid grid-cols-3 gap-1.5 bg-[#FDF8F9] p-1 rounded-2xl border border-pastel-border/60">
+            <button type="button" id="hist-tab-all" onclick="setHistoryFilterType('all')" class="py-1.5 rounded-xl text-xs font-bold bg-pastel-charcoal text-white transition">
+              همه
+            </button>
+            <button type="button" id="hist-tab-income" onclick="setHistoryFilterType('income')" class="py-1.5 rounded-xl text-xs font-bold text-pastel-muted hover:text-emerald-700 transition">
+              فقط درآمدها
+            </button>
+            <button type="button" id="hist-tab-expense" onclick="setHistoryFilterType('expense')" class="py-1.5 rounded-xl text-xs font-bold text-pastel-muted hover:text-pastel-roseDark transition">
+              فقط هزینه‌ها
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <input
+              type="text"
+              id="search-tx-input"
+              oninput="renderHistoryList()"
+              placeholder="جستجو در شرح یا دسته‌بندی..."
+              class="w-full bg-[#FDF8F9] border border-pastel-border rounded-2xl px-3.5 py-2 text-xs text-pastel-charcoal outline-none focus:border-pastel-rose"
+            />
+            <select
+              id="filter-tx-category"
+              onchange="renderHistoryList()"
+              class="w-full bg-[#FDF8F9] border border-pastel-border rounded-2xl px-3 py-2 text-xs font-bold text-pastel-charcoal outline-none focus:border-pastel-rose"
+            >
+              <option value="all">همه دسته‌بندی‌ها</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- لیست کامل تراکنش‌های ماه انتخاب‌شده -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between px-1">
+            <h3 class="text-xs font-bold text-pastel-muted">گردش حساب این ماه</h3>
+            <span id="history-count-label" class="text-[11px] text-pastel-muted num-fa">۰ مورد</span>
+          </div>
+          <div id="transactions-history-list" class="space-y-2">
+            <!-- لیست تراکنش‌ها -->
+          </div>
+        </div>
+
+        <!-- بخش مدیریت دسته‌بندی‌ها (تفکیک‌شده برای درآمد و هزینه) -->
+        <div class="bg-white border border-pastel-border rounded-3xl p-4 shadow-card space-y-3.5">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-pastel-charcoal">مدیریت دسته‌بندی‌ها</h3>
+            <button type="button" onclick="openAddCategoryModal()" class="text-xs font-bold text-pastel-roseDark bg-pastel-soft px-3 py-1.5 rounded-xl">
+              + دسته‌بندی جدید
+            </button>
+          </div>
+          <p class="text-[11px] text-pastel-muted leading-relaxed">
+            برنامه با توجه به کلمات کلیدی هر دسته، هنگام تایپ شرح تراکنش به صورت خودکار دسته‌بندی مناسب درآمد یا هزینه را انتخاب می‌کند.
+          </p>
+
+          <!-- دسته‌بندی‌های درآمد -->
+          <div class="space-y-1.5">
+            <span class="text-[11px] font-bold text-emerald-700 block">دسته‌بندی‌های درآمد:</span>
+            <div id="manage-income-categories-list" class="flex flex-wrap gap-2"></div>
+          </div>
+
+          <!-- دسته‌بندی‌های هزینه -->
+          <div class="space-y-1.5 pt-1 border-t border-pastel-border/50">
+            <span class="text-[11px] font-bold text-pastel-roseDark block">دسته‌بندی‌های هزینه:</span>
+            <div id="manage-expense-categories-list" class="flex flex-wrap gap-2"></div>
+          </div>
+        </div>
+
+        <!-- بخش پشتیبان‌گیری آفلاین (Export / Import JSON) و داده‌های نمونه -->
+        <div class="bg-white border border-pastel-border rounded-3xl p-4 shadow-card space-y-3">
+          <h3 class="text-sm font-bold text-pastel-charcoal">پشتیبان‌گیری و مدیریت داده‌ها</h3>
+          <p class="text-[11px] text-pastel-muted leading-relaxed">
+            تمام اطلاعات شما به صورت کاملاً آفلاین روی حافظه همین دستگاه ذخیره می‌شود. برای اطمینان، هر از گاهی فایل پشتیبان بگیرید.
+          </p>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <button
+              type="button"
+              onclick="exportBackupJSON()"
+              class="bg-pastel-soft hover:bg-pastel-border/60 text-pastel-charcoal font-bold text-xs py-3 rounded-2xl border border-pastel-border transition flex items-center justify-center gap-1.5"
+            >
+              <span>⬇️ ذخیره پشتیبان</span>
+            </button>
+
+            <label class="bg-pastel-soft hover:bg-pastel-border/60 text-pastel-charcoal font-bold text-xs py-3 rounded-2xl border border-pastel-border transition flex items-center justify-center gap-1.5 cursor-pointer">
+              <span>⬆️ بازگردانی فایل</span>
+              <input type="file" id="import-json-input" accept=".json" class="hidden" onchange="importBackupJSON(event)" />
+            </label>
+          </div>
+
+          <div class="pt-2 border-t border-pastel-border/60 flex items-center justify-between gap-2">
+            <button
+              type="button"
+              onclick="loadSampleData()"
+              class="text-[11px] font-bold text-pastel-roseDark hover:underline"
+            >
+              بارگذاری داده‌های نمونه برای تست
+            </button>
+
+            <button
+              type="button"
+              onclick="confirmClearAllData()"
+              class="text-[11px] font-bold text-rose-600 hover:underline"
+            >
+              پاک کردن کل اطلاعات
+            </button>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- فوتر و امضای ظریف -->
+      <footer class="pt-4 pb-6 text-center">
+        <p class="text-[11px] tracking-widest text-pastel-rosegold/80 font-medium uppercase">
+          Designed by NAFAS
+        </p>
+      </footer>
+
+    </main>
+
+    <!-- ========================================================= -->
+    <!-- نوار ناوبری ثابت پایین صفحه (مناسب استفاده تک‌دست iPhone)  -->
+    <!-- ========================================================= -->
+    <nav class="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-pastel-border/80 bottom-nav-safe">
+      <div class="max-w-lg mx-auto grid grid-cols-3 px-2 pt-2">
+        <button
+          type="button"
+          id="nav-btn-dashboard"
+          onclick="switchTab('dashboard')"
+          class="flex flex-col items-center justify-center py-1.5 rounded-2xl text-pastel-roseDark font-bold transition"
+        >
+          <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+          <span class="text-[11px]">ثبت و خلاصه</span>
+        </button>
+
+        <button
+          type="button"
+          id="nav-btn-fixed"
+          onclick="switchTab('fixed')"
+          class="relative flex flex-col items-center justify-center py-1.5 rounded-2xl text-pastel-muted font-medium transition"
+        >
+          <span id="nav-fixed-badge" class="hidden absolute top-1 right-1/3 w-2 h-2 rounded-full bg-rose-500"></span>
+          <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+          <span class="text-[11px]">ثابت و چک‌ها</span>
+        </button>
+
+        <button
+          type="button"
+          id="nav-btn-history"
+          onclick="switchTab('history')"
+          class="flex flex-col items-center justify-center py-1.5 rounded-2xl text-pastel-muted font-medium transition"
+        >
+          <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+          <span class="text-[11px]">تراکنش‌ها و تنظیمات</span>
+        </button>
+      </div>
+    </nav>
+
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- مودال افزودن تعهد ثابت / چک / حقوق فروشنده               -->
+  <!-- ========================================================= -->
+  <div id="fixed-modal" class="hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-end sm:items-center justify-center p-4">
+    <div class="bg-white w-full max-w-md rounded-3xl p-5 shadow-xl space-y-4 fade-in">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold text-pastel-charcoal">تعریف هزینه ثابت / چک در راه</h3>
+        <button type="button" onclick="closeFixedModal()" class="p-1.5 rounded-xl bg-pastel-soft text-pastel-muted hover:text-pastel-charcoal">✕</button>
+      </div>
+
+      <form id="fixed-form" class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-pastel-charcoal mb-1">عنوان تعهد (مثلاً: چک عمده‌فروش، حقوق فروشنده، اجاره)</label>
+          <input type="text" id="fixed-title" required placeholder="مثلاً: چک خرید جنس" class="w-full bg-[#FDF8F9] border border-pastel-border rounded-2xl px-3.5 py-2.5 text-sm outline-none focus:border-pastel-rose" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-xs font-bold text-pastel-charcoal mb-1">مبلغ (تومان)</label>
+            <input type="text" inputmode="numeric" id="fixed-amount" required placeholder="۵,۰۰۰,۰۰۰" class="w-full bg-[#FDF8F9] border border-pastel-border rounded-2xl px-3.5 py-2.5 text-sm font-bold outline-none focus:border-pastel-rose num-fa" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-pastel-charcoal mb-1">نوع تعهد</label>
+            <select id="fixed-kind" class="w-full bg-[#FDF8F9] border border-pastel-border rounded-2xl px-3 py-2.5 text-xs font-bold outline-none focus:border-pastel-rose">
+              <option value="چک">🧾 چک</option>
+              <option value="حقوق">👩‍💼 حقوق پرسنل/فروشنده</option>
+              <option value="اجاره و ثابت">🏠 اجاره / هزینه ثابت</option>
+              <option value="قسط و قبض">💳 قسط / قبض</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-xs font-bold text-pastel-charcoal mb-1">تاریخ سررسید (شمسی)</label>
+            <input type="text" id="fixed-due-date" required placeholder="۱۴۰۵/۰۹/۲۸" class="w-full bg-[#FDF8F9] border border-pastel-border rounded-2xl px-3 py-2.5 text-xs font-bold text-center outline-none focus:border-pastel-rose num-fa" />
+          </div>
+
+          <div class="flex items-end">
+            <label class="flex items-center gap-2 bg-pastel-soft/70 border border-pastel-border rounded-2xl px-3 py-2.5 w-full cursor-pointer">
+              <input type="checkbox" id="fixed-recurring" checked class="accent-pastel-rose w-4 h-4 rounded" />
+              <span class="text-xs font-medium text-pastel-charcoal">تکرار ماهانه</span>
+            </label>
+          </div>
+        </div>
+
+        <button type="submit" class="w-full bg-pastel-rose hover:bg-pastel-roseDark text-white font-bold text-sm py-3 rounded-2xl shadow-soft transition">
+          ذخیره در لیست تعهدات
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- مودال افزودن دسته‌بندی سفارشی جدید                        -->
+  <!-- ========================================================= -->
+  <div id="category-modal" class="hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-end sm:items-center justify-center p-4">
+    <div class="bg-white w-full max-w-md rounded-3xl p-5 shadow-xl space-y-4 fade-in">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold text-pastel-charcoal">افزودن دسته‌بندی جدید</h3>
+        <button type="button" onclick="closeCategoryModal()" class="p-1.5 rounded-xl bg-pastel-soft text-pastel-muted hover:text-pastel-charcoal">✕</button>
+      </div>
+
+      <form id="category-form" class="space-y-3">
+        <!-- انتخاب نوع دسته‌بندی (درآمد یا هزینه) -->
+        <div>
+          <label class="block text-xs font-bold text-pastel-charcoal mb-1">این دسته‌بندی برای کدام بخش است؟</label>
+          <div class="grid grid-cols-2 gap-2 bg-[#FDF8F9] p-1 rounded-2xl border border-pastel-border">
+            <button type="button" id="cat-modal-type-expense" onclick="setNewCatModalType('expense')" class="py-2 rounded-xl text-xs font-bold bg-pastel-rose text-white transition">
+              هزینه (-)
+            </button>
+            <button type="button" id="cat-modal-type-income" onclick="setNewCatModalType('income')" class="py-2 rounded-xl text-xs font-bold text-pastel-muted transition">
+              درآمد (+)
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-4 gap-2">
+          <div>
+            <label class="block text-xs font-bold text-pastel-charcoal mb-1">آیکون</label>
+            <input type="text" id="cat-icon" value="✨" maxlength="2" class="w-full bg-[#FDF8F9] border border-pastel-border rounded-2xl px-2 py-2.5 text-center text-base outline-none" />
+          </div>
+          <div class="col-span-3">
+            <label class="block text-xs font-bold text-pastel-charcoal mb-1">نام دسته‌بندی</label>
+            <input type="text" id="cat-name" required placeholder="مثلاً: فروش اینستاگرام یا بسته‌بندی" class="w-full bg-[#FDF8F9] border border-pastel-border rounded-2xl px-3.5 py-2.5 text-sm outline-none focus:border-pastel-rose" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-pastel-charcoal mb-1">کلمات کلیدی برای تشخیص خودکار (با ویرگول جدا کنید)</label>
+          <input type="text" id="cat-keywords" placeholder="مثلاً: دایرکت، اینستا، سفارش آنلاین" class="w-full bg-[#FDF8F9] border border-pastel-border rounded-2xl px-3.5 py-2.5 text-xs outline-none focus:border-pastel-rose" />
+        </div>
+
+        <button type="submit" class="w-full bg-pastel-charcoal text-white font-bold text-sm py-3 rounded-2xl transition">
+          ایجاد دسته‌بندی
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- مودال تأیید اختصاصی (جایگزین confirm مرورگر برای iOS)     -->
+  <!-- ========================================================= -->
+  <div id="confirm-modal" class="hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-sm rounded-3xl p-5 shadow-xl space-y-4 fade-in text-center">
+      <h3 id="confirm-title" class="text-base font-bold text-pastel-charcoal">تأیید عملیات</h3>
+      <p id="confirm-message" class="text-xs text-pastel-muted leading-relaxed"></p>
+      <div class="grid grid-cols-2 gap-2.5 pt-1">
+        <button type="button" id="confirm-cancel-btn" class="bg-pastel-soft text-pastel-charcoal font-bold text-xs py-2.5 rounded-2xl">انصراف</button>
+        <button type="button" id="confirm-ok-btn" class="bg-pastel-rose text-white font-bold text-xs py-2.5 rounded-2xl">بله، انجام شود</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- نوتیفیکیشن پیام کوتاه (Toast) به جای alert -->
+  <div id="toast-box" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300">
+    <div id="toast-message" class="bg-pastel-charcoal text-white text-xs font-bold px-4 py-2.5 rounded-2xl shadow-lg flex items-center gap-2 whitespace-nowrap">
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- منطق کامل برنامه (جاوااسکریپت بدون وابستگی خارجی)        -->
+  <!-- ========================================================= -->
+  <script>
+    const STORAGE_KEY = 'nafas_finance_v2_data';
+
+    const JALALI_MONTHS = [
+      'فروردین', 'اردیبهشت', 'خرداد', 'تیر', 'مرداد', 'شهریور',
+      'مهر', 'آبان', 'آذر', 'دی', 'بهمن', 'اسفند'
+    ];
+
+    /**
+     * دسته‌بندی‌های پیش‌فرض تفکیک‌شده برای درآمد و هزینه همراه با کلمات کلیدی تشخیص خودکار
+     */
+    const DEFAULT_CATEGORIES = [
+      // دسته‌بندی‌های درآمد
+      { id: 'inc_pos', type: 'income', name: 'فروش کارت‌خوان', icon: '💳', color: '#10B981', keywords: ['کارتخوان', 'کارت خوان', 'پوز', 'pos', 'دستگاه'] },
+      { id: 'inc_transfer', type: 'income', name: 'فروش کارت به کارت', icon: '📲', color: '#0EA5E9', keywords: ['کارت به کارت', 'کارت‌به‌کارت', 'واریز', 'انتقال', 'حساب', 'شبا'] },
+      { id: 'inc_cash', type: 'income', name: 'فروش نقدی', icon: '💵', color: '#2E9E6B', keywords: ['نقد', 'نقدی', 'پول نقد', 'دخل'] },
+      { id: 'inc_online', type: 'income', name: 'فروش سایت / آنلاین', icon: '🛍️', color: '#8B5CF6', keywords: ['سایت', 'آنلاین', 'اینستا', 'دایرکت', 'سفارش'] },
+      { id: 'inc_other', type: 'income', name: 'سایر درآمدها', icon: '💰', color: '#14B8A6', keywords: ['درآمد', 'سود', 'حقوق', 'پورسانت'] },
+
+      // دسته‌بندی‌های هزینه
+      { id: 'food', type: 'expense', name: 'غذا و کافه', icon: '🍽️', color: '#D97B96', keywords: ['غذا', 'ناهار', 'شام', 'صبحانه', 'کافه', 'قهوه', 'رستوران', 'فست فود', 'پیتزا', 'میوه', 'سوپرمارکت'] },
+      { id: 'transport', type: 'expense', name: 'رفت‌وآمد و خودرو', icon: '🚕', color: '#8EA8C3', keywords: ['اسنپ', 'تپسی', 'تاکسی', 'بنزین', 'مترو', 'اتوبوس', 'پارکینگ', 'ماشین', 'آژانس'] },
+      { id: 'personal', type: 'expense', name: 'شخصی و خرید', icon: '💄', color: '#C98BB9', keywords: ['لباس', 'آرایش', 'پوست', 'مو', 'شخصی', 'دارو', 'دکتر', 'باشگاه', 'هدیه', 'کفش', 'کیف'] },
+      { id: 'shop', type: 'expense', name: 'خرید جنس و فروشگاه', icon: '📦', color: '#D49A6A', keywords: ['جنس', 'عمده', 'بسته بندی', 'بسته‌بندی', 'پست', 'تیپاکس', 'پیک', 'فروشگاه', 'مغازه', 'حقوق'] },
+      { id: 'bills', type: 'expense', name: 'قبوض، اجاره و قسط', icon: '🧾', color: '#9B89B3', keywords: ['قبض', 'برق', 'آب', 'گاز', 'اینترنت', 'شارژ', 'اجاره', 'قسط', 'چک', 'تلفن'] },
+      { id: 'other', type: 'expense', name: 'سایر هزینه‌ها', icon: '✨', color: '#7FB3A8', keywords: [] }
+    ];
+
+    /**
+     * وضعیت مرکزی برنامه (State)
+     */
+    const appState = {
+      categories: [...DEFAULT_CATEGORIES],
+      transactions: [],
+      fixedCommitments: [],
+      selectedYear: 1405,
+      selectedMonth: 9,
+      currentTxType: 'expense',
+      selectedCategoryId: 'food',
+      manualCategoryLocked: false,
+      historyFilterType: 'all',
+      newCatModalType: 'expense'
+    };
+
+    /**
+     * تبدیل اعداد انگلیسی و عربی به فارسی و بالعکس
+     */
+    function toPersianDigits(val) {
+      if (val === null || val === undefined) return '';
+      const persian = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+      return String(val).replace(/\d/g, d => persian[Number(d)]);
+    }
+
+    function toEnglishDigits(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d))
+        .replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+    }
+
+    /**
+     * فرمت و پارس کردن مبالغ تومان با جداکننده سه‌رقمی
+     */
+    function formatCurrency(num) {
+      const n = Math.round(Number(num) || 0);
+      const isNeg = n < 0;
+      const formatted = Math.abs(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+      return (isNeg ? '-' : '') + toPersianDigits(formatted);
+    }
+
+    function parseCurrency(str) {
+      const cleaned = toEnglishDigits(str).replace(/[^\d]/g, '');
+      return cleaned ? parseInt(cleaned, 10) : 0;
+    }
+
+    /**
+     * تبدیل تاریخ میلادی به شمسی (الگوریتم دقیق بدون نیاز به کتابخانه خارجی)
+     */
+    function gregorianToJalali(gy, gm, gd) {
+      const g_d_m = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334];
+      let jy = gy <= 1600 ? 0 : 979;
+      gy -= gy <= 1600 ? 621 : 1600;
+      const gy2 = gm > 2 ? gy + 1 : gy;
+      let days = (365 * gy) + Math.floor((gy2 + 3) / 4) - Math.floor((gy2 + 99) / 100) +
+        Math.floor((gy2 + 399) / 400) - 80 + gd + g_d_m[gm - 1];
+      jy += 33 * Math.floor(days / 12053);
+      days %= 12053;
+      jy += 4 * Math.floor(days / 1461);
+      days %= 1461;
+      jy += Math.floor((days - 1) / 365);
+      if (days > 365) days = (days - 1) % 365;
+      const jm = days < 186 ? 1 + Math.floor(days / 31) : 7 + Math.floor((days - 186) / 30);
+      const jd = 1 + (days < 186 ? (days % 31) : ((days - 186) % 30));
+      return { jy, jm, jd };
+    }
+
+    /**
+     * تبدیل تاریخ شمسی به میلادی (برای محاسبه دقیق روزهای مانده تا سررسید چک‌ها)
+     */
+    function jalaliToGregorian(jy, jm, jd) {
+      jy += 1595;
+      let days = -355668 + (365 * jy) + (Math.floor(jy / 33) * 8) + Math.floor(((jy % 33) + 3) / 4) + jd + (jm < 7 ? (jm - 1) * 31 : ((jm - 7) * 30) + 186);
+      let gy = 400 * Math.floor(days / 146097);
+      days %= 146097;
+      if (days > 36524) {
+        days--;
+        gy += 100 * Math.floor(days / 36524);
+        days %= 36524;
+        if (days >= 365) days++;
+      }
+      gy += 4 * Math.floor(days / 1461);
+      days %= 1461;
+      if (days > 365) {
+        gy += Math.floor((days - 1) / 365);
+        days = (days - 1) % 365;
+      }
+      let gd = days + 1;
+      const sal_a = [0, 31, ((gy % 4 === 0 && gy % 100 !== 0) || (gy % 400 === 0)) ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+      let gm = 0;
+      for (gm = 1; gm <= 12 && gd > sal_a[gm]; gm++) gd -= sal_a[gm];
+      return new Date(gy, gm - 1, gd);
+    }
+
+    function getTodayJalali() {
+      const now = new Date();
+      const { jy, jm, jd } = gregorianToJalali(now.getFullYear(), now.getMonth() + 1, now.getDate());
+      const iso = `${jy}/${String(jm).padStart(2, '0')}/${String(jd).padStart(2, '0')}`;
+      return { jy, jm, jd, iso };
+    }
+
+    function normalizeJalaliDate(raw) {
+      if (!raw) return null;
+      const eng = toEnglishDigits(raw).trim();
+      const parts = eng.split(/[\/\-\.]/).map(p => parseInt(p, 10));
+      if (parts.length !== 3 || parts.some(isNaN)) return null;
+      const [y, m, d] = parts;
+      if (y < 1300 || y > 1500 || m < 1 || m > 12 || d < 1 || d > 31) return null;
+      return `${y}/${String(m).padStart(2, '0')}/${String(d).padStart(2, '0')}`;
+    }
+
+    function getDaysUntilJalali(jalaliIso) {
+      const norm = normalizeJalaliDate(jalaliIso);
+      if (!norm) return 999;
+      const [jy, jm, jd] = norm.split('/').map(Number);
+      const targetDate = jalaliToGregorian(jy, jm, jd);
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      targetDate.setHours(0, 0, 0, 0);
+      return Math.round((targetDate - today) / (1000 * 60 * 60 * 24));
+    }
+
+    /**
+     * ذخیره‌سازی و بارگذاری آفلاین اطلاعات از حافظه دستگاه (localStorage)
+     */
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          categories: appState.categories,
+          transactions: appState.transactions,
+          fixedCommitments: appState.fixedCommitments
+        }));
+      } catch (e) {
+        console.warn('خطا در ذخیره‌سازی محلی:', e);
+      }
+    }
+
+    function seedInitialDemoData() {
+      const today = getTodayJalali();
+      const ym = `${today.jy}/${String(today.jm).padStart(2, '0')}`;
+      const d1 = `${ym}/${String(Math.max(1, today.jd - 2)).padStart(2, '0')}`;
+      const d2 = `${ym}/${String(Math.max(1, today.jd - 1)).padStart(2, '0')}`;
+      const soonDay = Math.min(29, today.jd + 4);
+      const dueSoon = `${ym}/${String(soonDay).padStart(2, '0')}`;
+
+      appState.transactions.unshift(
+        { id: 'demo_1', type: 'income', amount: 18500000, note: 'تسویه کارت‌خوان فروشگاه', categoryId: 'inc_pos', date: d1 },
+        { id: 'demo_2', type: 'income', amount: 6400000, note: 'واریز کارت به کارت سفارش‌ها', categoryId: 'inc_transfer', date: d2 },
+        { id: 'demo_3', type: 'income', amount: 2300000, note: 'فروش نقدی امروز', categoryId: 'inc_cash', date: today.iso },
+        { id: 'demo_4', type: 'expense', amount: 420000, note: 'ناهار و قهوه کافه', categoryId: 'food', date: d2 },
+        { id: 'demo_5', type: 'expense', amount: 185000, note: 'اسنپ رفت‌وآمد', categoryId: 'transport', date: today.iso },
+        { id: 'demo_6', type: 'expense', amount: 1450000, note: 'خرید ملزومات شخصی', categoryId: 'personal', date: d1 }
+      );
+
+      appState.fixedCommitments.push(
+        { id: 'fix_demo_1', title: 'حقوق فروشنده', amount: 8500000, kind: 'حقوق', dueDate: dueSoon, recurring: true, paidMonths: [] },
+        { id: 'fix_demo_2', title: 'چک خرید عمده', amount: 6000000, kind: 'چک', dueDate: dueSoon, recurring: false, paidMonths: [] }
+      );
+
+      saveState();
+    }
+
+    function loadState() {
+      const today = getTodayJalali();
+      appState.selectedYear = today.jy;
+      appState.selectedMonth = today.jm;
+
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed.categories) && parsed.categories.length) {
+            appState.categories = parsed.categories;
+          }
+          appState.transactions = Array.isArray(parsed.transactions) ? parsed.transactions : [];
+          appState.fixedCommitments = Array.isArray(parsed.fixedCommitments) ? parsed.fixedCommitments : [];
+        } else {
+          seedInitialDemoData();
+        }
+      } catch (e) {
+        appState.categories = [...DEFAULT_CATEGORIES];
+        appState.transactions = [];
+        appState.fixedCommitments = [];
+      }
+    }
+
+    /**
+     * به‌روزرسانی ظاهر و وضعیت دکمه نوتیفیکیشن در تب ثابت و چک‌ها
+     */
+    function refreshNotificationUI() {
+      const statusText = document.getElementById('notif-status-text');
+      const enableBtn = document.getElementById('enable-notif-btn');
+      const testBtn = document.getElementById('test-notif-btn');
+      const iosGuide = document.getElementById('ios-notif-guide');
+      if (!statusText || !enableBtn) return;
+
+      const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+      const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+
+      if (!('Notification' in window)) {
+        statusText.textContent = 'در این حالت مرورگر، بنر یادآور بالای صفحه برنامه فعال است.';
+        enableBtn.textContent = 'راهنمای اعلان';
+        if (isIOS && !isStandalone && iosGuide) {
+          iosGuide.classList.remove('hidden');
+        }
+        return;
+      }
+
+      if (Notification.permission === 'granted') {
+        statusText.innerHTML = '<span class="text-emerald-700 font-bold">✓ نوتیفیکیشن بالای گوشی فعال است</span> (یادآوری خودکار هنگام باز کردن برنامه)';
+        enableBtn.textContent = 'فعال است ✓';
+        enableBtn.className = 'bg-emerald-600 text-white text-[11px] font-bold px-3 py-2 rounded-xl shrink-0 cursor-default';
+        if (testBtn) testBtn.classList.remove('hidden');
+        if (iosGuide) iosGuide.classList.add('hidden');
+      } else if (Notification.permission === 'denied') {
+        statusText.textContent = 'دسترسی نوتیفیکیشن در تنظیمات مرورگر بسته شده است. از تنظیمات سایت اجازه (Allow) بدهید.';
+        enableBtn.textContent = 'مسدود شده';
+        enableBtn.className = 'bg-rose-100 text-rose-700 border border-rose-200 text-[11px] font-bold px-3 py-2 rounded-xl shrink-0';
+        if (testBtn) testBtn.classList.add('hidden');
+      } else {
+        statusText.textContent = 'برای دریافت نوتیفیکیشن چک‌ها و حقوق بالای صفحه گوشی، دکمه روبرو را بزنید.';
+        enableBtn.textContent = 'فعال‌سازی اعلان';
+        enableBtn.className = 'bg-pastel-rose text-white text-[11px] font-bold px-3 py-2 rounded-xl shadow-xs hover:bg-pastel-roseDark transition shrink-0';
+        if (testBtn) testBtn.classList.add('hidden');
+        if (isIOS && !isStandalone && iosGuide) {
+          iosGuide.classList.remove('hidden');
+        }
+      }
+    }
+
+    /**
+     * ارسال نوتیفیکیشن بومی گوشی (پشتیبانی از ServiceWorker و Notification استاندارد)
+     */
+    async function dispatchNativeNotification(title, bodyText) {
+      if (!('Notification' in window) || Notification.permission !== 'granted') return false;
+
+      const options = {
+        body: bodyText,
+        tag: 'nafas-finance-reminder',
+        renotify: true,
+        dir: 'rtl',
+        lang: 'fa',
+        icon: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%23D97B96'/%3E%3Ccircle cx='90' cy='90' r='55' fill='%23FFF5F7'/%3E%3Cpath d='M70 95 L85 110 L115 75' stroke='%239E4763' stroke-width='10' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
+      };
+
+      try {
+        if ('serviceWorker' in navigator) {
+          const reg = await navigator.serviceWorker.getRegistration();
+          if (reg && reg.showNotification) {
+            await reg.showNotification(title, options);
+            return true;
+          }
+        }
+        new Notification(title, options);
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    /**
+     * ارسال یک نوتیفیکیشن آزمایشی تا کاربر مطمئن شود بالای گوشی نمایش داده می‌شود
+     */
+    async function sendTestNotification() {
+      const ok = await dispatchNativeNotification(
+        'Financial Management for Nafas 🔔',
+        'نوتیفیکیشن یادآور چک‌ها و حقوق فروشنده با موفقیت روی گوشی شما فعال شد!'
+      );
+      if (ok) {
+        showToast('🔔 نوتیفیکیشن آزمایشی ارسال شد');
+      } else {
+        showToast('ابتدا مجوز اعلان را در تنظیمات مرورگر تأیید کنید');
+      }
+    }
+
+    /**
+     * درخواست مجوز اعلان مرورگر / Safari
+     */
+    function requestNotificationPermission() {
+      const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+      const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+
+      if (!('Notification' in window)) {
+        if (isIOS && !isStandalone) {
+          const iosGuide = document.getElementById('ios-notif-guide');
+          if (iosGuide) iosGuide.classList.remove('hidden');
+          showToast('در آیفون ابتدا گزینه Add to Home Screen را بزنید');
+        } else {
+          showToast('مرورگر شما از نوتیفیکیشن سیستمی پشتیبانی نمی‌کند');
+        }
+        return;
+      }
+
+      if (Notification.permission === 'granted') {
+        sendTestNotification();
+        return;
+      }
+
+      Notification.requestPermission().then(permission => {
+        refreshNotificationUI();
+        if (permission === 'granted') {
+          showToast('🔔 اعلان بالای گوشی فعال شد');
+          sendTestNotification();
+          updateUpcomingAlerts(true);
+        } else if (permission === 'denied') {
+          showToast('دسترسی اعلان مسدود شد؛ از تنظیمات مرورگر باز کنید');
+        } else {
+          showToast('پنجره مجوز اعلان بسته شد');
+        }
+      });
+    }
+
+    /**
+     * بررسی تعهدات در راه (کمتر از ۷ روز مانده) و نمایش بنر یادآور + ارسال نوتیفیکیشن گوشی
+     */
+    function updateUpcomingAlerts(triggerSystemNotif = false) {
+      const monthKey = getSelectedMonthKey();
+      const upcoming = appState.fixedCommitments.filter(item => {
+        const isPaid = Array.isArray(item.paidMonths) && item.paidMonths.includes(monthKey);
+        if (isPaid) return false;
+        const daysLeft = getDaysUntilJalali(item.dueDate);
+        return daysLeft >= -3 && daysLeft <= 7;
+      });
+
+      const banner = document.getElementById('upcoming-alert-banner');
+      const badge = document.getElementById('nav-fixed-badge');
+      const alertText = document.getElementById('upcoming-alert-text');
+
+      if (upcoming.length === 0) {
+        banner.classList.add('hidden');
+        badge.classList.add('hidden');
+        return;
+      }
+
+      badge.classList.remove('hidden');
+      banner.classList.remove('hidden');
+
+      const summaryParts = upcoming.map(item => {
+        const days = getDaysUntilJalali(item.dueDate);
+        const dayLabel = days < 0
+          ? `${toPersianDigits(Math.abs(days))} روز گذشته`
+          : days === 0
+            ? 'امروز'
+            : `${toPersianDigits(days)} روز دیگر`;
+        return `«${item.title}» (${formatCurrency(item.amount)} تومان - ${dayLabel})`;
+      });
+
+      alertText.textContent = summaryParts.join(' • ');
+
+      if (triggerSystemNotif && 'Notification' in window && Notification.permission === 'granted') {
+        dispatchNativeNotification(
+          'یادآور چک و هزینه‌های در راه 🔔',
+          summaryParts.join('\n')
+        );
+      }
+    }
+
+    function getSelectedMonthKey() {
+      return `${appState.selectedYear}/${String(appState.selectedMonth).padStart(2, '0')}`;
+    }
+
+    function switchTab(tabName) {
+      const tabs = ['dashboard', 'fixed', 'history'];
+      tabs.forEach(t => {
+        const sec = document.getElementById(`tab-${t}`);
+        const btn = document.getElementById(`nav-btn-${t}`);
+        if (!sec || !btn) return;
+        if (t === tabName) {
+          sec.classList.remove('hidden');
+          btn.className = 'relative flex flex-col items-center justify-center py-1.5 rounded-2xl text-pastel-roseDark font-bold transition';
+        } else {
+          sec.classList.add('hidden');
+          btn.className = 'relative flex flex-col items-center justify-center py-1.5 rounded-2xl text-pastel-muted font-medium transition';
+        }
+      });
+
+      if (tabName === 'dashboard') renderDashboard();
+      if (tabName === 'fixed') renderFixedTab();
+      if (tabName === 'history') renderHistoryTab();
+    }
+
+    /**
+     * نمایش پیام کوتاه (Toast) به جای alert مرورگر
+     */
+    let toastTimer = null;
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      const text = document.getElementById('toast-message');
+      if (!box || !text) return;
+      text.textContent = msg;
+      box.classList.remove('opacity-0');
+      box.classList.add('opacity-100');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.remove('opacity-100');
+        box.classList.add('opacity-0');
+      }, 2800);
+    }
+
+    /**
+     * مودال تأیید اختصاصی به جای window.confirm
+     */
+    function customConfirm(title, message, onConfirm) {
+      const modal = document.getElementById('confirm-modal');
+      document.getElementById('confirm-title').textContent = title;
+      document.getElementById('confirm-message').textContent = message;
+      modal.classList.remove('hidden');
+
+      const okBtn = document.getElementById('confirm-ok-btn');
+      const cancelBtn = document.getElementById('confirm-cancel-btn');
+
+      const cleanup = () => {
+        modal.classList.add('hidden');
+        okBtn.onclick = null;
+        cancelBtn.onclick = null;
+      };
+
+      cancelBtn.onclick = cleanup;
+      okBtn.onclick = () => {
+        cleanup();
+        if (typeof onConfirm === 'function') onConfirm();
+      };
+    }
+
+    /**
+     * رندر تب ۲: هزینه‌های ثابت، چک‌ها و تعهدات در راه
+     */
+    function renderFixedTab() {
+      const monthKey = getSelectedMonthKey();
+      const unpaidList = document.getElementById('fixed-unpaid-list');
+      const paidList = document.getElementById('fixed-paid-list');
+      unpaidList.innerHTML = '';
+      paidList.innerHTML = '';
+
+      let unpaidTotal = 0;
+      let unpaidCount = 0;
+      let paidCount = 0;
+
+      // فیلتر تعهدات مرتبط با ماه انتخاب‌شده یا تعهدات تکرارشونده ماهانه
+      const relevantItems = appState.fixedCommitments.filter(item => {
+        if (item.recurring) return true;
+        return item.dueDate && item.dueDate.startsWith(monthKey);
+      });
+
+      relevantItems.forEach(item => {
+        const isPaid = Array.isArray(item.paidMonths) && item.paidMonths.includes(monthKey);
+        const daysLeft = getDaysUntilJalali(item.dueDate);
+
+        if (!isPaid) {
+          unpaidTotal += item.amount;
+          unpaidCount++;
+
+          const urgencyBadge = daysLeft < 0
+            ? `<span class="text-[10px] font-bold bg-rose-100 text-rose-700 px-2 py-0.5 rounded-lg">سررسید گذشته (${toPersianDigits(Math.abs(daysLeft))} روز)</span>`
+            : daysLeft <= 7
+              ? `<span class="text-[10px] font-bold bg-amber-100 text-amber-800 px-2 py-0.5 rounded-lg">${daysLeft === 0 ? 'سررسید امروز!' : toPersianDigits(daysLeft) + ' روز مانده'}</span>`
+              : `<span class="text-[10px] font-medium bg-pastel-soft text-pastel-muted px-2 py-0.5 rounded-lg num-fa">سررسید: ${toPersianDigits(item.dueDate)}</span>`;
+
+          const card = document.createElement('div');
+          card.className = 'bg-white border border-pastel-border rounded-2xl p-3.5 shadow-card flex items-center justify-between gap-2.5';
+          card.innerHTML = `
+            <div class="flex items-start gap-2.5 min-w-0">
+              <button type="button" onclick="toggleFixedPaid('${item.id}')" aria-label="تیک پرداخت" class="w-6 h-6 mt-0.5 rounded-xl border-2 border-pastel-rose hover:bg-pastel-soft flex items-center justify-center shrink-0 transition">
+              </button>
+              <div class="min-w-0">
+                <div class="text-xs font-bold text-pastel-charcoal truncate">${item.title}</div>
+                <div class="flex flex-wrap items-center gap-1.5 mt-1">
+                  <span class="text-[10px] font-bold text-pastel-roseDark bg-pastel-soft px-2 py-0.5 rounded-lg">${item.kind}</span>
+                  ${urgencyBadge}
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2 shrink-0">
+              <div class="text-left">
+                <div class="text-xs font-extrabold text-pastel-charcoal num-fa">${formatCurrency(item.amount)}</div>
+                <div class="text-[10px] text-pastel-muted">تومان</div>
+              </div>
+              <button type="button" onclick="deleteFixedCommitment('${item.id}')" aria-label="حذف تعهد" class="p-1.5 text-pastel-muted hover:text-rose-600 rounded-xl hover:bg-pastel-soft transition">
+                ✕
+              </button>
+            </div>
+          `;
+          unpaidList.appendChild(card);
+        } else {
+          paidCount++;
+          const card = document.createElement('div');
+          card.className = 'bg-white/70 border border-pastel-border/60 rounded-2xl p-3 flex items-center justify-between gap-2 opacity-80';
+          card.innerHTML = `
+            <div class="flex items-center gap-2.5 min-w-0">
+              <button type="button" onclick="toggleFixedPaid('${item.id}')" aria-label="لغو تیک پرداخت" class="w-6 h-6 rounded-xl bg-emerald-500 text-white flex items-center justify-center shrink-0 text-xs font-bold">
+                ✓
+              </button>
+              <div class="min-w-0">
+                <div class="text-xs font-bold text-pastel-muted line-through truncate">${item.title}</div>
+                <div class="text-[10px] text-emerald-700 font-medium mt-0.5">پرداخت‌شده در این ماه</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="text-xs font-bold text-pastel-muted num-fa">${formatCurrency(item.amount)} تومان</span>
+              <button type="button" onclick="deleteFixedCommitment('${item.id}')" class="p-1 text-pastel-muted hover:text-rose-600 text-xs">✕</button>
+            </div>
+          `;
+          paidList.appendChild(card);
+        }
+      });
+
+      document.getElementById('fixed-unpaid-total').textContent = `${formatCurrency(unpaidTotal)} تومان`;
+
+      if (unpaidCount === 0) {
+        unpaidList.innerHTML = `<div class="text-center py-5 text-xs text-pastel-muted bg-white rounded-2xl border border-dashed border-pastel-border">هیچ چک یا تعهد پرداخت‌نشده‌ای در این ماه ندارید 🎉</div>`;
+      }
+      if (paidCount === 0) {
+        paidList.innerHTML = `<div class="text-center py-4 text-[11px] text-pastel-muted">هنوز موردی تیک نخورده است.</div>`;
+      }
+    }
+
+    /**
+     * تیک زدن یا لغو پرداخت تعهد ثابت و ثبت خودکار آن به عنوان هزینه در دفترچه
+     */
+    function toggleFixedPaid(id) {
+      const monthKey = getSelectedMonthKey();
+      const item = appState.fixedCommitments.find(f => f.id === id);
+      if (!item) return;
+
+      if (!Array.isArray(item.paidMonths)) item.paidMonths = [];
+      const idx = item.paidMonths.indexOf(monthKey);
+
+      if (idx === -1) {
+        item.paidMonths.push(monthKey);
+        // ثبت خودکار در تراکنش‌های هزینه این ماه
+        const autoCatId = item.kind === 'قسط و قبض' || item.kind === 'اجاره و ثابت' ? 'bills' : 'shop';
+        appState.transactions.unshift({
+          id: `tx_fix_${item.id}_${monthKey}`,
+          type: 'expense',
+          amount: item.amount,
+          note: `پرداخت ${item.kind}: ${item.title}`,
+          categoryId: autoCatId,
+          date: getTodayJalali().iso
+        });
+        showToast('✅ تیک خورد و از موجودی این ماه کسر شد');
+      } else {
+        item.paidMonths.splice(idx, 1);
+        appState.transactions = appState.transactions.filter(t => t.id !== `tx_fix_${item.id}_${monthKey}`);
+        showToast('وضعیت پرداخت به حالت در انتظار برگشت');
+      }
+
+      saveState();
+      renderFixedTab();
+      renderDashboard();
+      updateUpcomingAlerts(false);
+    }
+
+    function deleteFixedCommitment(id) {
+      customConfirm('حذف تعهد', 'این مورد از لیست هزینه‌های ثابت و چک‌ها حذف شود؟', () => {
+        appState.fixedCommitments = appState.fixedCommitments.filter(f => f.id !== id);
+        saveState();
+        renderFixedTab();
+        updateUpcomingAlerts(false);
+        showToast('از لیست تعهدات حذف شد');
+      });
+    }
+
+    /**
+     * تغییر نوع تراکنش در فرم ثبت سریع (هزینه / درآمد) و نمایش دسته‌بندی‌های مختص همان بخش
+     */
+    function setTxType(type) {
+      appState.currentTxType = type;
+      appState.manualCategoryLocked = false;
+      document.getElementById('auto-cat-badge').classList.add('hidden');
+
+      const expBtn = document.getElementById('type-expense-btn');
+      const incBtn = document.getElementById('type-income-btn');
+      const noteInput = document.getElementById('tx-note');
+      const catLabel = document.getElementById('category-selector-label');
+      const submitBtn = document.getElementById('tx-submit-btn');
+
+      const typeCats = appState.categories.filter(c => (c.type || 'expense') === type);
+
+      if (type === 'expense') {
+        expBtn.className = 'px-3 py-1 rounded-xl text-xs font-bold transition bg-pastel-rose text-white shadow-sm';
+        incBtn.className = 'px-3 py-1 rounded-xl text-xs font-bold transition text-pastel-muted hover:text-pastel-charcoal';
+        noteInput.placeholder = 'بابت چه چیزی؟ (مثلاً: ناهار، اسنپ، خرید جنس...)';
+        catLabel.textContent = 'دسته‌بندی هزینه (خودکار یا انتخاب دستی):';
+        submitBtn.className = 'w-full bg-pastel-charcoal hover:bg-black active:scale-[0.99] text-white font-bold text-sm py-3.5 rounded-2xl shadow-card transition flex items-center justify-center gap-2';
+        submitBtn.querySelector('span').textContent = 'ثبت هزینه در دفترچه';
+        appState.selectedCategoryId = typeCats[0] ? typeCats[0].id : 'food';
+      } else {
+        incBtn.className = 'px-3 py-1 rounded-xl text-xs font-bold transition bg-emerald-600 text-white shadow-sm';
+        expBtn.className = 'px-3 py-1 rounded-xl text-xs font-bold transition text-pastel-muted hover:text-pastel-charcoal';
+        noteInput.placeholder = 'شرح درآمد (مثلاً: کارت‌خوان، کارت به کارت، فروش نقدی...)';
+        catLabel.textContent = 'نوع و روش دریافت درآمد (خودکار یا انتخاب دستی):';
+        submitBtn.className = 'w-full bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-bold text-sm py-3.5 rounded-2xl shadow-card transition flex items-center justify-center gap-2';
+        submitBtn.querySelector('span').textContent = 'ثبت درآمد در دفترچه';
+        appState.selectedCategoryId = typeCats[0] ? typeCats[0].id : 'inc_pos';
+      }
+
+      // بررسی مجدد متن واردشده فعلی در صورت وجود
+      const detected = detectCategoryFromNote(noteInput.value, type);
+      if (detected) {
+        appState.selectedCategoryId = detected.id;
+        document.getElementById('auto-cat-badge').classList.remove('hidden');
+      }
+
+      renderCategoryChips();
+    }
+
+    /**
+     * تشخیص هوشمند دسته‌بندی بر اساس کلمات کلیدی شرح تراکنش و نوع فعال (درآمد یا هزینه)
+     */
+    function detectCategoryFromNote(noteText, forceType = null) {
+      if (!noteText || noteText.trim().length < 2) return null;
+      const text = noteText.trim().toLowerCase();
+      const targetType = forceType || appState.currentTxType;
+
+      // اولویت اول: جستجو در دسته‌بندی‌های همان نوع فعال (درآمد یا هزینه)
+      const sameTypeCats = appState.categories.filter(c => (c.type || 'expense') === targetType);
+      for (const cat of sameTypeCats) {
+        if (!cat.keywords || !cat.keywords.length) continue;
+        for (const kw of cat.keywords) {
+          if (kw && text.includes(kw.toLowerCase())) {
+            return cat;
+          }
+        }
+      }
+
+      // اولویت دوم: اگر در نوع فعال پیدا نشد، بررسی کل دسته‌ها (مثلاً کاربر در حالت هزینه بنویسد «کارت به کارت مشتری»)
+      for (const cat of appState.categories) {
+        if (!cat.keywords || !cat.keywords.length) continue;
+        for (const kw of cat.keywords) {
+          if (kw && text.includes(kw.toLowerCase())) {
+            return cat;
+          }
+        }
+      }
+      return null;
+    }
+
+    /**
+     * رندر دکمه‌های انتخاب سریع دسته‌بندی زیر فرم (فقط دسته‌های مربوط به هزینه یا فقط درآمد)
+     */
+    function renderCategoryChips() {
+      const container = document.getElementById('category-chips');
+      container.innerHTML = '';
+
+      const filteredCats = appState.categories.filter(c => (c.type || 'expense') === appState.currentTxType);
+      const activeBgClass = appState.currentTxType === 'income' ? 'bg-emerald-600 text-white' : 'bg-pastel-rose text-white';
+
+      filteredCats.forEach(cat => {
+        const isSelected = appState.selectedCategoryId === cat.id;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = isSelected
+          ? `px-3 py-1.5 rounded-2xl text-xs font-bold ${activeBgClass} shadow-xs transition flex items-center gap-1`
+          : 'px-3 py-1.5 rounded-2xl text-xs font-medium bg-[#FDF8F9] text-pastel-charcoal border border-pastel-border hover:bg-pastel-soft transition flex items-center gap-1';
+
+        btn.innerHTML = `<span>${cat.icon}</span><span>${cat.name}</span>`;
+        btn.onclick = () => {
+          appState.selectedCategoryId = cat.id;
+          appState.manualCategoryLocked = true;
+          document.getElementById('auto-cat-badge').classList.add('hidden');
+          renderCategoryChips();
+        };
+        container.appendChild(btn);
+      });
+    }
+
+    /**
+     * رندر نمودار میله‌ای و لیست تفکیکی برای یک بخش (درآمدها یا هزینه‌ها)
+     */
+    function renderBreakdownSection(amountMap, totalAmount, barElId, listElId, emptyMessage, totalLabelText) {
+      const stackedBar = document.getElementById(barElId);
+      const breakdownList = document.getElementById(listElId);
+      stackedBar.innerHTML = '';
+      breakdownList.innerHTML = '';
+
+      const sortedCats = Object.entries(amountMap)
+        .map(([catId, amount]) => {
+          const catObj = appState.categories.find(c => c.id === catId) || { name: 'سایر', icon: '•', color: '#D97B96' };
+          return { ...catObj, amount };
+        })
+        .sort((a, b) => b.amount - a.amount);
+
+      if (sortedCats.length === 0) {
+        breakdownList.innerHTML = `
+          <div class="text-center py-5 text-xs text-pastel-muted bg-[#FDF8F9] rounded-2xl border border-dashed border-pastel-border">
+            ${emptyMessage}
+          </div>
+        `;
+        return sortedCats;
+      }
+
+      sortedCats.forEach(item => {
+        const percent = totalAmount > 0 ? Math.round((item.amount / totalAmount) * 100) : 0;
+
+        // قطعه نمودار میله‌ای بالا
+        const seg = document.createElement('div');
+        seg.style.width = `${Math.max(percent, 3)}%`;
+        seg.style.backgroundColor = item.color || '#D97B96';
+        seg.className = 'h-full first:rounded-r-full last:rounded-l-full transition-all duration-300';
+        stackedBar.appendChild(seg);
+
+        // ردیف تفکیکی دسته‌بندی
+        const row = document.createElement('div');
+        row.className = 'flex items-center justify-between text-xs py-1.5 border-b border-pastel-border/40 last:border-none';
+        row.innerHTML = `
+          <div class="flex items-center gap-2">
+            <span class="w-7 h-7 rounded-xl flex items-center justify-center text-sm" style="background-color: ${item.color}20;">
+              ${item.icon}
+            </span>
+            <div>
+              <div class="font-bold text-pastel-charcoal">${item.name}</div>
+              <div class="text-[10px] text-pastel-muted num-fa">${toPersianDigits(percent)}٪ از ${totalLabelText}</div>
+            </div>
+          </div>
+          <div class="text-left">
+            <div class="font-extrabold text-pastel-charcoal num-fa">${formatCurrency(item.amount)} <span class="text-[10px] font-normal text-pastel-muted">تومان</span></div>
+          </div>
+        `;
+        breakdownList.appendChild(row);
+      });
+
+      return sortedCats;
+    }
+
+    /**
+     * رندر کامل تب داشبورد و تحلیل ماهانه (با تفکیک کامل درآمدها و هزینه‌ها)
+     */
+    function renderDashboard() {
+      const monthKey = getSelectedMonthKey();
+      document.getElementById('selected-month-label').textContent = `${JALALI_MONTHS[appState.selectedMonth - 1]} ${toPersianDigits(appState.selectedYear)}`;
+
+      // فیلتر تراکنش‌های ماه انتخاب‌شده
+      const monthTxs = appState.transactions.filter(tx => tx.date && tx.date.startsWith(monthKey));
+
+      let totalIncome = 0;
+      let totalExpense = 0;
+      const incomeByCat = {};
+      const expenseByCat = {};
+
+      monthTxs.forEach(tx => {
+        if (tx.type === 'income') {
+          totalIncome += tx.amount;
+          const incCatId = tx.categoryId || 'inc_other';
+          incomeByCat[incCatId] = (incomeByCat[incCatId] || 0) + tx.amount;
+        } else {
+          totalExpense += tx.amount;
+          const expCatId = tx.categoryId || 'other';
+          expenseByCat[expCatId] = (expenseByCat[expCatId] || 0) + tx.amount;
+        }
+      });
+
+      const netBalance = totalIncome - totalExpense;
+
+      // به‌روزرسانی ۳ کارت کلیدی
+      document.getElementById('stat-income').textContent = formatCurrency(totalIncome);
+      document.getElementById('stat-expense').textContent = formatCurrency(totalExpense);
+      document.getElementById('stat-balance').textContent = formatCurrency(netBalance);
+      document.getElementById('total-income-badge').textContent = `${formatCurrency(totalIncome)} تومان`;
+      document.getElementById('total-expense-badge').textContent = `${formatCurrency(totalExpense)} تومان`;
+
+      // رندر بخش مجزای درآمدها
+      renderBreakdownSection(
+        incomeByCat,
+        totalIncome,
+        'income-stacked-bar',
+        'income-breakdown-list',
+        'هنوز درآمدی برای این ماه ثبت نشده است.',
+        'کل درآمد'
+      );
+
+      // رندر بخش مجزای هزینه‌ها
+      const sortedExpenseCats = renderBreakdownSection(
+        expenseByCat,
+        totalExpense,
+        'expense-stacked-bar',
+        'category-breakdown-list',
+        'هنوز هزینه‌ای برای این ماه ثبت نشده است.',
+        'کل مخارج'
+      );
+
+      // تولید پیشنهاد هوشمند پس‌انداز آخر ماه
+      renderSavingsAdvice(totalIncome, totalExpense, netBalance, sortedExpenseCats);
+    }
+
+    /**
+     * منطق تحلیل و پیشنهاد هوشمند پس‌انداز
+     */
+    function renderSavingsAdvice(income, expense, balance, sortedCats) {
+      const adviceEl = document.getElementById('savings-advice-text');
+
+      if (income === 0 && expense === 0) {
+        adviceEl.textContent = 'درآمدها و هزینه‌های روزانه‌ات را ثبت کن تا در پایان ماه دقیقاً ببینی چقدر پس‌انداز داری و کجاها می‌توانی مدیریت بهتری داشته باشی.';
+        return;
+      }
+
+      const topCat = sortedCats[0];
+      const topCatText = topCat ? `بیشترین هزینه این ماه مربوط به «${topCat.name}» (${formatCurrency(topCat.amount)} تومان) بوده است. ` : '';
+
+      if (income > 0) {
+        const saveRate = Math.round((balance / income) * 100);
+        if (balance > 0 && saveRate >= 25) {
+          adviceEl.innerHTML = `عالیه! تا این لحظه <strong class="text-emerald-700 num-fa">${toPersianDigits(saveRate)}٪</strong> از درآمدت (${formatCurrency(balance)} تومان) پس‌انداز مانده. ${topCatText}پیشنهاد می‌شود حداقل <strong class="text-pastel-roseDark num-fa">${formatCurrency(Math.round(balance * 0.7))} تومان</strong> را به حساب پس‌انداز جداگانه منتقل کنی.`;
+        } else if (balance > 0) {
+          adviceEl.innerHTML = `مانده فعلی شما <strong class="text-pastel-charcoal num-fa">${formatCurrency(balance)} تومان</strong> (${toPersianDigits(saveRate)}٪ درآمد) است. ${topCatText}اگر هزینه‌های غیرضروری در این دسته را ۱۵٪ کاهش دهی، پس‌انداز آخر ماهت به <strong class="text-pastel-roseDark num-fa">${formatCurrency(balance + (topCat ? topCat.amount * 0.15 : 0))} تومان</strong> می‌رسد.`;
+        } else {
+          adviceEl.innerHTML = `هزینه‌های این ماه <strong class="text-rose-600 num-fa">${formatCurrency(Math.abs(balance))} تومان</strong> بیشتر از درآمد ثبت‌شده است. ${topCatText}حتماً بخش «ثابت و چک‌ها» را هم بررسی کن تا برای تعهدات پیش‌رو غافلگیر نشوی.`;
+        }
+      } else {
+        adviceEl.innerHTML = `تا اینجا <strong class="text-pastel-charcoal num-fa">${formatCurrency(expense)} تومان</strong> هزینه ثبت شده است. ${topCatText}برای محاسبه دقیق درصد پس‌انداز، فروش‌ها یا درآمدهای این ماه را هم ثبت کن.`;
+      }
+    }
+
+    /**
+     * رندر تب ۳: لیست تراکنش‌ها، فیلترها و تنظیمات دسته‌بندی
+     */
+    function renderHistoryTab() {
+      updateHistoryCategoryFilterOptions();
+      renderHistoryList();
+      renderManageCategories();
+    }
+
+    function setHistoryFilterType(type) {
+      appState.historyFilterType = type;
+      const tabs = ['all', 'income', 'expense'];
+      tabs.forEach(t => {
+        const btn = document.getElementById(`hist-tab-${t}`);
+        if (!btn) return;
+        if (t === type) {
+          const activeColor = t === 'income' ? 'bg-emerald-600 text-white' : t === 'expense' ? 'bg-pastel-rose text-white' : 'bg-pastel-charcoal text-white';
+          btn.className = `py-1.5 rounded-xl text-xs font-bold ${activeColor} transition`;
+        } else {
+          btn.className = 'py-1.5 rounded-xl text-xs font-bold text-pastel-muted hover:text-pastel-charcoal transition';
+        }
+      });
+      updateHistoryCategoryFilterOptions();
+      renderHistoryList();
+    }
+
+    function updateHistoryCategoryFilterOptions() {
+      const select = document.getElementById('filter-tx-category');
+      if (!select) return;
+      const currentVal = select.value;
+      select.innerHTML = '<option value="all">همه دسته‌بندی‌ها</option>';
+
+      const visibleCats = appState.categories.filter(c => {
+        if (appState.historyFilterType === 'all') return true;
+        return (c.type || 'expense') === appState.historyFilterType;
+      });
+
+      visibleCats.forEach(cat => {
+        const opt = document.createElement('option');
+        opt.value = cat.id;
+        opt.textContent = `${cat.icon} ${cat.name}`;
+        select.appendChild(opt);
+      });
+
+      if ([...select.options].some(o => o.value === currentVal)) {
+        select.value = currentVal;
+      } else {
+        select.value = 'all';
+      }
+    }
+
+    function renderHistoryList() {
+      const monthKey = getSelectedMonthKey();
+      const search = (document.getElementById('search-tx-input').value || '').trim().toLowerCase();
+      const filterType = appState.historyFilterType || 'all';
+      const filterCat = document.getElementById('filter-tx-category') ? document.getElementById('filter-tx-category').value : 'all';
+      const listEl = document.getElementById('transactions-history-list');
+      listEl.innerHTML = '';
+
+      const filtered = appState.transactions.filter(tx => {
+        if (!tx.date || !tx.date.startsWith(monthKey)) return false;
+        if (filterType !== 'all' && tx.type !== filterType) return false;
+        if (filterCat !== 'all' && tx.categoryId !== filterCat) return false;
+        if (search) {
+          const cat = appState.categories.find(c => c.id === tx.categoryId);
+          const catName = cat ? cat.name.toLowerCase() : '';
+          const note = (tx.note || '').toLowerCase();
+          return note.includes(search) || catName.includes(search);
+        }
+        return true;
+      });
+
+      document.getElementById('history-count-label').textContent = `${toPersianDigits(filtered.length)} مورد`;
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="text-center py-6 text-xs text-pastel-muted bg-white rounded-2xl border border-dashed border-pastel-border">تراکنشی مطابق جستجو یافت نشد.</div>`;
+        return;
+      }
+
+      filtered.forEach(tx => {
+        const cat = appState.categories.find(c => c.id === tx.categoryId) || { name: 'سایر', icon: '•', color: '#D97B96' };
+        const isIncome = tx.type === 'income';
+
+        const card = document.createElement('div');
+        card.className = 'bg-white border border-pastel-border/80 rounded-2xl p-3 shadow-card flex items-center justify-between gap-2';
+        card.innerHTML = `
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="w-9 h-9 rounded-2xl flex items-center justify-center text-base shrink-0" style="background-color: ${cat.color}20;">
+              ${cat.icon}
+            </span>
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-pastel-charcoal truncate">${tx.note || cat.name}</div>
+              <div class="text-[10px] text-pastel-muted mt-0.5 flex items-center gap-1.5">
+                <span class="${isIncome ? 'text-emerald-700 font-semibold' : 'text-pastel-roseDark font-semibold'}">${cat.name}</span>
+                <span>•</span>
+                <span class="num-fa">${toPersianDigits(tx.date)}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2.5 shrink-0">
+            <span class="text-xs font-extrabold num-fa ${isIncome ? 'text-emerald-600' : 'text-pastel-charcoal'}" dir="ltr">
+              ${isIncome ? '+' : '-'}${formatCurrency(tx.amount)}
+            </span>
+            <button type="button" onclick="deleteTransaction('${tx.id}')" aria-label="حذف تراکنش" class="p-1.5 text-pastel-muted hover:text-rose-600 rounded-xl hover:bg-pastel-soft transition">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+            </button>
+          </div>
+        `;
+        listEl.appendChild(card);
+      });
+    }
+
+    function deleteTransaction(id) {
+      customConfirm('حذف تراکنش', 'این تراکنش از دفترچه حذف شود؟', () => {
+        appState.transactions = appState.transactions.filter(t => t.id !== id);
+        saveState();
+        renderHistoryList();
+        renderDashboard();
+        showToast('تراکنش حذف شد');
+      });
+    }
+
+    function renderManageCategories() {
+      const incContainer = document.getElementById('manage-income-categories-list');
+      const expContainer = document.getElementById('manage-expense-categories-list');
+      incContainer.innerHTML = '';
+      expContainer.innerHTML = '';
+      const defaultIds = DEFAULT_CATEGORIES.map(c => c.id);
+
+      appState.categories.forEach(cat => {
+        const isCustom = !defaultIds.includes(cat.id);
+        const isIncomeCat = (cat.type || 'expense') === 'income';
+        const chip = document.createElement('div');
+        chip.className = isIncomeCat
+          ? 'bg-emerald-50/70 border border-emerald-200 rounded-2xl px-3 py-1.5 text-xs flex items-center gap-1.5'
+          : 'bg-[#FDF8F9] border border-pastel-border rounded-2xl px-3 py-1.5 text-xs flex items-center gap-1.5';
+        chip.innerHTML = `
+          <span>${cat.icon}</span>
+          <span class="font-bold text-pastel-charcoal">${cat.name}</span>
+          ${isCustom ? `<button type="button" onclick="deleteCustomCategory('${cat.id}')" class="text-rose-500 font-bold mr-1">✕</button>` : ''}
+        `;
+        if (isIncomeCat) {
+          incContainer.appendChild(chip);
+        } else {
+          expContainer.appendChild(chip);
+        }
+      });
+    }
+
+    function deleteCustomCategory(id) {
+      appState.categories = appState.categories.filter(c => c.id !== id);
+      if (appState.selectedCategoryId === id) {
+        const fallback = appState.categories.find(c => (c.type || 'expense') === appState.currentTxType);
+        appState.selectedCategoryId = fallback ? fallback.id : 'other';
+      }
+      saveState();
+      renderManageCategories();
+      renderCategoryChips();
+      updateHistoryCategoryFilterOptions();
+      showToast('دسته‌بندی حذف شد');
+    }
+
+    /**
+     * پشتیبان‌گیری JSON (دانلود فایل آفلاین)
+     */
+    function exportBackupJSON() {
+      const dataStr = JSON.stringify({
+        app: 'NAFAS_FINANCE',
+        exportedAt: new Date().toISOString(),
+        categories: appState.categories,
+        transactions: appState.transactions,
+        fixedCommitments: appState.fixedCommitments
+      }, null, 2);
+
+      const blob = new Blob([dataStr], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `nafas-finance-backup-${getTodayJalali().iso.replace(/\//g, '-')}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('📦 فایل پشتیبان ذخیره شد');
+    }
+
+    /**
+     * بازگردانی پشتیبان JSON
+     */
+    function importBackupJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (!Array.isArray(parsed.transactions)) throw new Error('فرمت نامعتبر');
+          appState.categories = Array.isArray(parsed.categories) && parsed.categories.length ? parsed.categories : [...DEFAULT_CATEGORIES];
+          appState.transactions = parsed.transactions;
+          appState.fixedCommitments = Array.isArray(parsed.fixedCommitments) ? parsed.fixedCommitments : [];
+          saveState();
+          renderCategoryChips();
+          renderDashboard();
+          renderFixedTab();
+          renderHistoryTab();
+          showToast('✅ اطلاعات با موفقیت بازگردانی شد');
+        } catch (err) {
+          showToast('❌ فایل پشتیبان معتبر نیست');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    function loadSampleData() {
+      customConfirm('بارگذاری داده‌های نمونه', 'داده‌های نمونه به لیست فعلی اضافه شوند؟', () => {
+        seedInitialDemoData();
+        renderDashboard();
+        renderFixedTab();
+        renderHistoryTab();
+        showToast('✨ داده‌های نمونه بارگذاری شدند');
+      });
+    }
+
+    function confirmClearAllData() {
+      customConfirm('پاک کردن کل اطلاعات', 'تمام تراکنش‌ها و چک‌ها پاک می‌شوند و دفترچه خالی می‌شود. مطمئن هستید؟', () => {
+        appState.transactions = [];
+        appState.fixedCommitments = [];
+        saveState();
+        renderDashboard();
+        renderFixedTab();
+        renderHistoryTab();
+        showToast('دفترچه کاملاً پاک شد');
+      });
+    }
+
+    /**
+     * کنترل مودال‌ها
+     */
+    function openAddFixedModal() {
+      document.getElementById('fixed-due-date').value = toPersianDigits(getTodayJalali().iso);
+      document.getElementById('fixed-modal').classList.remove('hidden');
+    }
+    function closeFixedModal() {
+      document.getElementById('fixed-modal').classList.add('hidden');
+    }
+    function openAddCategoryModal() {
+      setNewCatModalType(appState.currentTxType);
+      document.getElementById('category-modal').classList.remove('hidden');
+    }
+    function closeCategoryModal() {
+      document.getElementById('category-modal').classList.add('hidden');
+    }
+    function setNewCatModalType(type) {
+      appState.newCatModalType = type;
+      const expBtn = document.getElementById('cat-modal-type-expense');
+      const incBtn = document.getElementById('cat-modal-type-income');
+      if (type === 'expense') {
+        expBtn.className = 'py-2 rounded-xl text-xs font-bold bg-pastel-rose text-white transition';
+        incBtn.className = 'py-2 rounded-xl text-xs font-bold text-pastel-muted transition';
+      } else {
+        incBtn.className = 'py-2 rounded-xl text-xs font-bold bg-emerald-600 text-white transition';
+        expBtn.className = 'py-2 rounded-xl text-xs font-bold text-pastel-muted transition';
+      }
+    }
+
+    /**
+     * اتصال رویدادهای فرم‌ها و ورودی‌ها هنگام بارگذاری صفحه
+     */
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+
+      // نمایش تاریخ امروز در هدر و تنظیم مقدار پیش‌فرض فرم
+      const today = getTodayJalali();
+      document.getElementById('header-today-date').textContent = `امروز: ${toPersianDigits(today.jd)} ${JALALI_MONTHS[today.jm - 1]} ${toPersianDigits(today.jy)}`;
+      document.getElementById('tx-date').value = toPersianDigits(today.iso);
+
+      // فرمت خودکار سه‌رقمی مبلغ هنگام تایپ در فرم اصلی و فرم تعهدات
+      const bindAmountFormatter = (inputId) => {
+        const el = document.getElementById(inputId);
+        el.addEventListener('input', () => {
+          const val = parseCurrency(el.value);
+          el.value = val > 0 ? formatCurrency(val) : '';
+        });
+      };
+      bindAmountFormatter('tx-amount');
+      bindAmountFormatter('fixed-amount');
+
+      // تشخیص هوشمند دسته‌بندی هنگام تایپ شرح تراکنش (برای درآمد و هزینه)
+      const noteInput = document.getElementById('tx-note');
+      noteInput.addEventListener('input', () => {
+        if (appState.manualCategoryLocked) return;
+        const detected = detectCategoryFromNote(noteInput.value);
+        const badge = document.getElementById('auto-cat-badge');
+
+        if (detected) {
+          const detectedType = detected.type || 'expense';
+          if (detectedType !== appState.currentTxType) {
+            setTxType(detectedType);
+          }
+          appState.selectedCategoryId = detected.id;
+          badge.classList.remove('hidden');
+          renderCategoryChips();
+        } else {
+          badge.classList.add('hidden');
+        }
+      });
+
+      // ثبت فرم تراکنش سریع
+      document.getElementById('quick-tx-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const amount = parseCurrency(document.getElementById('tx-amount').value);
+        if (amount <= 0) {
+          showToast('لطفاً مبلغ معتبر وارد کنید');
+          return;
+        }
+
+        const note = document.getElementById('tx-note').value.trim();
+        const rawDate = document.getElementById('tx-date').value;
+        const normalizedDate = normalizeJalaliDate(rawDate) || getTodayJalali().iso;
+
+        const newTx = {
+          id: 'tx_' + Date.now(),
+          type: appState.currentTxType,
+          amount,
+          note,
+          categoryId: appState.selectedCategoryId,
+          date: normalizedDate
+        };
+
+        appState.transactions.unshift(newTx);
+        saveState();
+
+        // ریست سریع فرم برای ثبت بعدی
+        document.getElementById('tx-amount').value = '';
+        document.getElementById('tx-note').value = '';
+        document.getElementById('auto-cat-badge').classList.add('hidden');
+        appState.manualCategoryLocked = false;
+
+        // همگام‌سازی ماه انتخاب‌شده با تاریخ تراکنش ثبت‌شده
+        const [ty, tm] = normalizedDate.split('/').map(Number);
+        appState.selectedYear = ty;
+        appState.selectedMonth = tm;
+
+        renderDashboard();
+        showToast(newTx.type === 'income' ? '💰 درآمد با موفقیت ثبت شد' : '✅ هزینه با موفقیت ثبت شد');
+      });
+
+      // ثبت فرم تعهد ثابت / چک
+      document.getElementById('fixed-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const title = document.getElementById('fixed-title').value.trim();
+        const amount = parseCurrency(document.getElementById('fixed-amount').value);
+        const kind = document.getElementById('fixed-kind').value;
+        const dueDate = normalizeJalaliDate(document.getElementById('fixed-due-date').value) || getTodayJalali().iso;
+        const recurring = document.getElementById('fixed-recurring').checked;
+
+        if (!title || amount <= 0) {
+          showToast('عنوان و مبلغ را کامل وارد کنید');
+          return;
+        }
+
+        appState.fixedCommitments.push({
+          id: 'fix_' + Date.now(),
+          title,
+          amount,
+          kind,
+          dueDate,
+          recurring,
+          paidMonths: []
+        });
+
+        saveState();
+        closeFixedModal();
+        document.getElementById('fixed-form').reset();
+        renderFixedTab();
+        updateUpcomingAlerts(true);
+        showToast('📌 تعهد جدید به لیست اضافه شد');
+      });
+
+      // ثبت فرم دسته‌بندی سفارشی جدید (درآمد یا هزینه)
+      document.getElementById('category-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const icon = document.getElementById('cat-icon').value.trim() || '✨';
+        const name = document.getElementById('cat-name').value.trim();
+        const kwRaw = document.getElementById('cat-keywords').value;
+        const keywords = kwRaw.split(/[،,]/).map(k => k.trim()).filter(Boolean);
+        const catType = appState.newCatModalType || 'expense';
+
+        if (!name) return;
+
+        const palette = catType === 'income'
+          ? ['#2E9E6B', '#3B82F6', '#10B981', '#8B5CF6', '#0EA5E9', '#14B8A6']
+          : ['#D97B96', '#9B89B3', '#7FB3A8', '#D49A6A', '#8EA8C3', '#C98BB9'];
+        const color = palette[appState.categories.length % palette.length];
+
+        const newCat = {
+          id: 'cat_' + Date.now(),
+          type: catType,
+          name,
+          icon,
+          color,
+          keywords
+        };
+
+        appState.categories.push(newCat);
+        if (appState.currentTxType !== catType) {
+          setTxType(catType);
+        }
+        appState.selectedCategoryId = newCat.id;
+        saveState();
+
+        closeCategoryModal();
+        document.getElementById('category-form').reset();
+        document.getElementById('cat-icon').value = '✨';
+        renderCategoryChips();
+        renderManageCategories();
+        updateHistoryCategoryFilterOptions();
+        showToast(`دسته‌بندی «${name}» به بخش ${catType === 'income' ? 'درآمدها' : 'هزینه‌ها'} اضافه شد`);
+      });
+
+      // تغییر ماه در هدر
+      document.getElementById('prev-month-btn').addEventListener('click', () => {
+        appState.selectedMonth--;
+        if (appState.selectedMonth < 1) {
+          appState.selectedMonth = 12;
+          appState.selectedYear--;
+        }
+        renderDashboard();
+        renderFixedTab();
+        renderHistoryList();
+      });
+
+      document.getElementById('next-month-btn').addEventListener('click', () => {
+        appState.selectedMonth++;
+        if (appState.selectedMonth > 12) {
+          appState.selectedMonth = 1;
+          appState.selectedYear++;
+        }
+        renderDashboard();
+        renderFixedTab();
+        renderHistoryList();
+      });
+
+      // رندر اولیه تمام بخش‌ها
+      renderCategoryChips();
+      renderDashboard();
+      renderFixedTab();
+      refreshNotificationUI();
+      updateUpcomingAlerts(true);
+      registerOfflinePWAEngine();
+    });
+
+    /**
+     * ثبت موتور حافظه آفلاین (PWA Service Worker) برای اجرای کاملاً بدون اینترنت روی آیفون
+     */
+    function registerOfflinePWAEngine() {
+      if (!('serviceWorker' in navigator)) return;
+      if (window.location.protocol !== 'https:' && window.location.hostname !== 'localhost') return;
+
+      const swCode = `
+        const CACHE_NAME = 'nafas-finance-offline-v1';
+        self.addEventListener('install', (event) => {
+          self.skipWaiting();
+          event.waitUntil(
+            caches.open(CACHE_NAME).then((cache) => cache.addAll([self.location.href]))
+          );
+        });
+        self.addEventListener('activate', (event) => {
+          event.waitUntil(self.clients.claim());
+        });
+        self.addEventListener('fetch', (event) => {
+          event.respondWith(
+            caches.match(event.request).then((cached) => {
+              const networkFetch = fetch(event.request).then((res) => {
+                if (res && res.status === 200) {
+                  const copy = res.clone();
+                  caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+                }
+                return res;
+              }).catch(() => cached);
+              return cached || networkFetch;
+            })
+          );
+        });
+      `;
+
+      try {
+        const blob = new Blob([swCode], { type: 'application/javascript' });
+        const swUrl = URL.createObjectURL(blob);
+        navigator.serviceWorker.register(swUrl).catch(() => {});
+      } catch (e) {
+        // در محیط‌های محدود نادیده گرفته می‌شود
+      }
+    }
+  </script>
+</body>
+</html>
