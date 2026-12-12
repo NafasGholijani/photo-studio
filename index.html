@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NAFAS Studio - استودیو حرفه‌ای عکس محصول</title>
+    <title>NAFAS Studio - استودیو حرفه‌ای عکس محصول (نسخه API ابری)</title>
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -95,13 +95,13 @@
                     <h1 class="text-base sm:text-xl font-extrabold text-gray-800 tracking-tight flex flex-wrap items-center gap-2">
                         <span>NAFAS Studio</span>
                         <span class="text-pink-200 font-normal hidden sm:inline">|</span>
-                        <span class="text-sm sm:text-base font-bold text-gray-700">استودیو حرفه‌ای عکس محصول</span>
+                        <span class="text-sm sm:text-base font-bold text-gray-700">استودیو ابری عکس محصول</span>
                         <span class="text-[11px] font-bold bg-studio-accent text-studio-primaryHover px-2.5 py-0.5 rounded-full" dir="ltr">
                             1000×1000 WebP &lt; 500KB
                         </span>
                     </h1>
                     <p class="text-xs text-gray-500 mt-0.5">
-                        حذف پس‌زمینه استودیویی با RMBG-1.4 • لبه‌های نرم و بدون هاله • خروجی ۱۰۰۰×۱۰۰۰ WebP زیر ۵۰۰ کیلوبایت
+                        حذف پس‌زمینه استودیویی با API (فوق‌سبک و روان روی کروم ویندوز) • ارتقا به ۱۰۰۰×۱۰۰۰ • خروجی WebP زیر ۵۰۰ کیلوبایت
                     </p>
                 </div>
             </div>
@@ -123,66 +123,132 @@
          ===================================================================== -->
     <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-8 py-6 space-y-6">
 
-        <!-- AI Model Download Progress & Error Banner -->
-        <section id="engineBanner" class="hidden studio-card rounded-2xl p-4 border-pink-200">
+        <!-- API Connection Card -->
+        <section id="apiConfigCard" class="studio-card rounded-3xl p-5 sm:p-6 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-3">
                 <div class="flex items-center gap-2.5">
-                    <span id="engineDot" class="w-2.5 h-2.5 rounded-full bg-studio-primary animate-pulse shrink-0"></span>
-                    <span id="engineText" class="text-xs sm:text-sm font-bold text-gray-800"></span>
+                    <div class="w-9 h-9 rounded-xl bg-studio-accent text-studio-primary flex items-center justify-center shrink-0">
+                        <i data-lucide="key-round" class="w-4 h-4"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-sm sm:text-base font-extrabold text-gray-800">اتصال به سرویس حذف پس‌زمینه (API)</h2>
+                        <p class="text-[11px] text-gray-500">کلید شما فقط داخل مرورگر خودتان (localStorage) ذخیره می‌شود و مستقیم به سرور سرویس ارسال می‌گردد</p>
+                    </div>
                 </div>
-                <div class="flex items-center gap-2">
-                    <span id="enginePct" class="hidden text-xs font-extrabold text-studio-primaryHover bg-studio-accent px-2.5 py-0.5 rounded-full" dir="ltr">0%</span>
-                    <button id="engineRetryBtn" type="button"
-                        class="hidden px-3.5 py-1.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold transition cursor-pointer">
-                        تلاش مجدد
+                <span id="apiStatusBadge" class="text-[11px] font-extrabold px-3 py-1 rounded-full bg-amber-50 text-amber-700 border border-amber-200">
+                    کلید API وارد نشده
+                </span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-end">
+                <!-- Provider Selector -->
+                <div class="lg:col-span-3 space-y-1.5">
+                    <label for="apiProviderSelect" class="block text-xs font-bold text-gray-700">سرویس‌دهنده API (رایگان بدون کارت)</label>
+                    <select id="apiProviderSelect"
+                        class="w-full rounded-xl border border-pink-200 bg-studio-soft px-3 py-2.5 text-xs font-bold text-gray-800 focus:outline-none focus:ring-2 focus:ring-studio-primary cursor-pointer">
+                        <option value="poof">Poof.bg — ۱۰۰ عکس رایگان هر ماه (پیشنهادی)</option>
+                        <option value="clipdrop">Clipdrop — ۱۰۰ عکس رایگان</option>
+                        <option value="bgremover">Background-Remover.org — ۱۰۰ عکس رایگان</option>
+                        <option value="photoroom">Photoroom — ۱۰ عکس رایگان</option>
+                        <option value="custom">آدرس دلخواه (Custom API)</option>
+                    </select>
+                </div>
+
+                <!-- API Key Input -->
+                <div class="lg:col-span-6 space-y-1.5">
+                    <div class="flex items-center justify-between">
+                        <label for="apiKeyInput" class="block text-xs font-bold text-gray-700">کلید API رایگان (API Key)</label>
+                        <a id="apiHelpLink" href="https://dash.poof.bg" target="_blank" rel="noopener noreferrer"
+                           class="text-[11px] font-bold text-studio-primary hover:text-studio-primaryHover underline flex items-center gap-1">
+                            <span>دریافت کلید رایگان از Poof.bg</span>
+                            <i data-lucide="external-link" class="w-3 h-3"></i>
+                        </a>
+                    </div>
+                    <div class="relative">
+                        <input id="apiKeyInput" type="password" dir="ltr" autocomplete="off" spellcheck="false"
+                            placeholder="کلید API خود را اینجا پیست کنید..."
+                            class="w-full rounded-xl border border-pink-200 bg-white pl-10 pr-3.5 py-2.5 text-xs font-mono text-gray-800 focus:outline-none focus:ring-2 focus:ring-studio-primary">
+                        <button id="toggleKeyVisibilityBtn" type="button" title="نمایش / مخفی کردن کلید"
+                            class="absolute left-2.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-700 p-1 cursor-pointer">
+                            <i data-lucide="eye" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Save / Clear Buttons -->
+                <div class="lg:col-span-3 flex items-center gap-2">
+                    <button id="saveApiKeyBtn" type="button"
+                        class="flex-1 py-2.5 px-4 rounded-xl text-xs font-extrabold bg-studio-primary hover:bg-studio-primaryHover text-white shadow-sm transition flex items-center justify-center gap-1.5 cursor-pointer">
+                        <i data-lucide="save" class="w-3.5 h-3.5"></i>
+                        <span>ذخیره کلید</span>
+                    </button>
+                    <button id="clearApiKeyBtn" type="button" title="حذف کلید ذخیره‌شده"
+                        class="py-2.5 px-3 rounded-xl text-xs font-bold bg-gray-100 hover:bg-red-50 text-gray-500 hover:text-red-600 border border-gray-200 transition cursor-pointer">
+                        <i data-lucide="trash-2" class="w-4 h-4"></i>
                     </button>
                 </div>
             </div>
-            <div id="engineProgressWrap" class="hidden mt-3">
-                <div class="w-full h-2 bg-studio-accent rounded-full overflow-hidden">
-                    <div id="engineProgressFill" class="h-full bg-gradient-to-l from-studio-deep to-studio-primary rounded-full transition-all duration-200" style="width: 0%"></div>
+
+            <!-- Custom Endpoint Extra Fields (Hidden unless Custom selected) -->
+            <div id="customEndpointWrap" class="hidden grid grid-cols-1 md:grid-cols-3 gap-3 pt-2 border-t border-studio-accent">
+                <div class="md:col-span-2 space-y-1">
+                    <label for="customEndpointInput" class="block text-xs font-bold text-gray-700">آدرس Endpoint (POST multipart/form-data)</label>
+                    <input id="customEndpointInput" type="url" dir="ltr" placeholder="https://your-domain.com/api/remove-bg"
+                        class="w-full rounded-xl border border-pink-200 bg-white px-3 py-2 text-xs font-mono text-gray-800 focus:outline-none focus:ring-2 focus:ring-studio-primary">
                 </div>
-                <p id="engineSubText" class="text-[11px] text-gray-500 mt-1.5"></p>
+                <div class="space-y-1">
+                    <label for="customHeaderInput" class="block text-xs font-bold text-gray-700">نام هدر احراز هویت</label>
+                    <input id="customHeaderInput" type="text" dir="ltr" value="x-api-key" placeholder="x-api-key"
+                        class="w-full rounded-xl border border-pink-200 bg-white px-3 py-2 text-xs font-mono text-gray-800 focus:outline-none focus:ring-2 focus:ring-studio-primary">
+                </div>
+            </div>
+
+            <!-- Helpful Provider Hint -->
+            <div id="apiProviderNote" class="text-[11px] text-gray-600 bg-studio-soft border border-studio-accent rounded-xl px-3.5 py-2.5 leading-relaxed">
+                <strong class="text-studio-primaryHover">بهترین گزینه رایگان (Poof.bg):</strong> بدون نیاز به کارت بانکی، <strong>هر ماه ۱۰۰ عکس رایگان</strong> با کیفیت کامل و <strong>بدون واترمارک</strong> دریافت می‌کنید (مناسب کار فروشگاهی). کافی است با ایمیل ثبت‌نام کرده و کلید API را کپی کنید. تغییر رنگ پس‌زمینه یا حاشیه بعد از پردازش هیچ اعتباری مصرف نمی‌کند.
             </div>
         </section>
 
         <!-- Compact Settings Bar -->
-        <section class="studio-card rounded-3xl p-5 sm:p-6 space-y-5">
+        <section class="studio-card rounded-3xl p-5 sm:p-6">
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
 
                 <!-- 1. Processing Mode -->
                 <div class="bg-studio-bg rounded-2xl p-4 border border-studio-accent flex flex-col justify-between gap-3">
                     <span class="text-xs font-extrabold text-gray-700 flex items-center gap-1.5">
-                        <i data-lucide="cpu" class="w-4 h-4 text-studio-primary"></i>
-                        <span>حالت پردازش</span>
+                        <i data-lucide="wand-2" class="w-4 h-4 text-studio-primary"></i>
+                        <span>حالت پردازش (صرفه‌جویی در اعتبار)</span>
                     </span>
                     <div class="grid grid-cols-3 gap-1.5">
                         <button type="button" data-proc="smart"
                             class="proc-btn ring-2 ring-studio-primary bg-white text-studio-primaryHover rounded-xl px-2 py-2.5 text-[11px] font-bold border border-pink-200 transition cursor-pointer">
                             هوشمند (پیشنهادی)
                         </button>
-                        <button type="button" data-proc="all"
+                        <button type="button" data-proc="always"
                             class="proc-btn bg-white hover:bg-gray-50 text-gray-600 rounded-xl px-2 py-2.5 text-[11px] font-semibold border border-gray-200 transition cursor-pointer">
-                            حذف پس‌زمینه برای همه
+                            حذف همیشه با API
                         </button>
                         <button type="button" data-proc="direct"
                             class="proc-btn bg-white hover:bg-gray-50 text-gray-600 rounded-xl px-2 py-2.5 text-[11px] font-semibold border border-gray-200 transition cursor-pointer">
                             فقط سایز و WebP
                         </button>
                     </div>
+                    <p id="procHintText" class="text-[10px] text-gray-500">
+                        اگر پس‌زمینه عکس از قبل سفید باشد، بدون مصرف اعتبار API و با کیفیت ۱۰۰٪ تبدیل می‌شود.
+                    </p>
                 </div>
 
-                <!-- 2. Background Selector (Instant Re-Render) -->
+                <!-- 2. Background Selector (Instant Re-Render, Zero Extra API Credits) -->
                 <div class="bg-studio-bg rounded-2xl p-4 border border-studio-accent flex flex-col justify-between gap-3">
                     <span class="text-xs font-extrabold text-gray-700 flex items-center gap-1.5">
                         <i data-lucide="palette" class="w-4 h-4 text-studio-primary"></i>
-                        <span>پس‌زمینه خروجی (اعمال لحظه‌ای)</span>
+                        <span>پس‌زمینه خروجی (تغییر آنی بدون مصرف اعتبار)</span>
                     </span>
                     <div class="grid grid-cols-3 gap-1.5">
                         <button type="button" data-bg="transparent"
                             class="bg-btn bg-white hover:bg-gray-50 text-gray-600 rounded-xl px-2 py-2.5 text-[11px] font-semibold border border-gray-200 flex items-center justify-center gap-1.5 transition cursor-pointer">
                             <span class="w-3.5 h-3.5 rounded-full checkerboard border border-gray-300 shrink-0"></span>
-                            <span>شفاف</span>
+                            <span>بی‌رنگ (شفاف)</span>
                         </button>
                         <button type="button" data-bg="#FFFFFF"
                             class="bg-btn ring-2 ring-studio-primary bg-white text-studio-primaryHover rounded-xl px-2 py-2.5 text-[11px] font-bold border border-pink-200 flex items-center justify-center gap-1.5 transition cursor-pointer">
@@ -202,7 +268,7 @@
                     <div class="flex items-center justify-between gap-2">
                         <span class="text-xs font-extrabold text-gray-700 flex items-center gap-1.5">
                             <i data-lucide="maximize-2" class="w-4 h-4 text-studio-primary"></i>
-                            <span>کادربندی ۱۰۰۰×۱۰۰۰</span>
+                            <span>کادربندی دقیق ۱۰۰۰×۱۰۰۰</span>
                         </span>
                         <div class="inline-flex rounded-xl bg-white p-0.5 border border-studio-accent text-[11px]">
                             <button type="button" data-frame="contain"
@@ -239,7 +305,7 @@
                     تصاویر محصولات را اینجا رها کنید یا کلیک نمایید
                 </h2>
                 <p class="text-xs sm:text-sm text-gray-500 mb-5 leading-relaxed">
-                    پشتیبانی از JPG، PNG و WebP • پردازش صف‌بندی‌شده (یک‌به‌یک) بدون سنگین شدن کروم ویندوز
+                    پشتیبانی از JPG، PNG و WebP • ارتقای خودکار عکس‌های کوچک‌تر به ۱۰۰۰×۱۰۰۰ • فوق‌سریع و بدون فشار به سیستم
                 </p>
                 <span class="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-studio-primary group-hover:bg-studio-primaryHover text-white text-xs sm:text-sm font-bold shadow-md shadow-pink-500/20 transition">
                     <i data-lucide="image-plus" class="w-4 h-4"></i>
@@ -269,19 +335,19 @@
     </main>
 
     <!-- =====================================================================
-         SOFT-EDGE BRUSH REFINEMENT MODAL
+         LIGHTWEIGHT SOFT-EDGE BRUSH REFINEMENT MODAL
          ===================================================================== -->
-    <div id="brushModal" class="hidden fixed inset-0 z-50 bg-gray-900/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
-        <div class="bg-white rounded-3xl shadow-2xl border border-studio-accent w-full max-w-4xl max-h-[92vh] flex flex-col overflow-hidden">
+    <div id="brushModal" class="hidden fixed inset-0 z-50 bg-gray-900/60 backdrop-blur-sm flex items-center justify-center p-2 sm:p-5">
+        <div class="bg-white rounded-3xl shadow-2xl border border-studio-accent w-full max-w-4xl max-h-[94vh] flex flex-col overflow-hidden">
             <!-- Modal Header -->
-            <div class="px-5 py-4 bg-studio-soft border-b border-studio-accent flex flex-wrap items-center justify-between gap-3">
+            <div class="shrink-0 px-5 py-3.5 bg-studio-soft border-b border-studio-accent flex flex-wrap items-center justify-between gap-3">
                 <div class="flex items-center gap-2.5">
                     <div class="w-9 h-9 rounded-xl bg-studio-primary text-white flex items-center justify-center">
                         <i data-lucide="paintbrush" class="w-4 h-4"></i>
                     </div>
                     <div>
-                        <h3 class="text-sm sm:text-base font-extrabold text-gray-800">اصلاح نرم لبه‌ها (قلم‌مو)</h3>
-                        <p class="text-[11px] text-gray-500">با قلم‌موی سبز بخش‌های جاافتاده را برگردانید و با قلم‌موی قرمز اضافات را پاک کنید</p>
+                        <h3 class="text-sm sm:text-base font-extrabold text-gray-800">اصلاح دستی لبه‌ها و حذف اجزای اضافه</h3>
+                        <p class="text-[11px] text-gray-500">با قلم‌موی قرمز بخش اضافه (مثل دست یا بند اضافه) را پاک کنید و با سبز بخش‌های پاک‌شده را برگردانید</p>
                     </div>
                 </div>
                 <button id="closeBrushModalBtn" type="button" class="p-2 rounded-xl hover:bg-studio-accent text-gray-500 hover:text-gray-800 transition cursor-pointer">
@@ -289,49 +355,51 @@
                 </button>
             </div>
 
-            <!-- Modal Toolbar -->
-            <div class="px-5 py-3 bg-white border-b border-studio-accent flex flex-wrap items-center justify-between gap-3">
-                <div class="flex flex-wrap items-center gap-2">
-                    <button type="button" data-brush="keep"
-                        class="brush-tool-btn ring-2 ring-emerald-500 bg-emerald-50 text-emerald-800 px-3.5 py-2 rounded-xl text-xs font-bold border border-emerald-200 flex items-center gap-1.5 transition cursor-pointer">
-                        <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
-                        <span>نگه داشتن (سبز)</span>
-                    </button>
-                    <button type="button" data-brush="erase"
-                        class="brush-tool-btn bg-white hover:bg-red-50 text-gray-700 px-3.5 py-2 rounded-xl text-xs font-bold border border-gray-200 flex items-center gap-1.5 transition cursor-pointer">
-                        <span class="w-3 h-3 rounded-full bg-red-500"></span>
-                        <span>پاک‌کن (قرمز)</span>
-                    </button>
+            <!-- Scrollable Brush Body -->
+            <div class="flex-1 min-h-0 overflow-y-auto flex flex-col">
+                <div class="px-5 py-2.5 bg-white border-b border-studio-accent flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" data-brush="erase"
+                            class="brush-tool-btn ring-2 ring-red-500 bg-red-50 text-red-800 px-3.5 py-2 rounded-xl text-xs font-bold border border-red-200 flex items-center gap-1.5 transition cursor-pointer">
+                            <span class="w-3 h-3 rounded-full bg-red-500"></span>
+                            <span>پاک‌کن (قرمز)</span>
+                        </button>
+                        <button type="button" data-brush="keep"
+                            class="brush-tool-btn bg-white hover:bg-emerald-50 text-gray-700 px-3.5 py-2 rounded-xl text-xs font-bold border border-gray-200 flex items-center gap-1.5 transition cursor-pointer">
+                            <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                            <span>برگرداندن (سبز)</span>
+                        </button>
 
-                    <div class="flex items-center gap-2 bg-studio-bg px-3 py-1.5 rounded-xl border border-studio-accent">
-                        <span class="text-[11px] font-bold text-gray-600">اندازه:</span>
-                        <input id="brushSizeSlider" type="range" min="8" max="90" value="32" class="w-24 cursor-pointer">
-                        <span id="brushSizeVal" class="text-[11px] font-extrabold text-studio-primaryHover w-6 text-center" dir="ltr">32</span>
+                        <div class="flex items-center gap-2 bg-studio-bg px-3 py-1.5 rounded-xl border border-studio-accent">
+                            <span class="text-[11px] font-bold text-gray-600">اندازه:</span>
+                            <input id="brushSizeSlider" type="range" min="8" max="90" value="32" class="w-24 cursor-pointer">
+                            <span id="brushSizeVal" class="text-[11px] font-extrabold text-studio-primaryHover w-6 text-center" dir="ltr">32</span>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                        <label class="flex items-center gap-1.5 text-xs font-bold text-gray-600 bg-gray-50 px-3 py-2 rounded-xl border border-gray-200 cursor-pointer select-none">
+                            <input id="ghostToggle" type="checkbox" checked class="accent-pink-500 rounded">
+                            <span>نمایش شبح عکس اصلی</span>
+                        </label>
+                        <button id="brushUndoBtn" type="button" disabled
+                            class="px-3 py-2 rounded-xl text-xs font-bold bg-gray-50 hover:bg-gray-100 disabled:opacity-40 disabled:cursor-not-allowed text-gray-700 border border-gray-200 flex items-center gap-1 transition cursor-pointer">
+                            <i data-lucide="undo-2" class="w-3.5 h-3.5"></i>
+                            <span>بازگشت</span>
+                        </button>
                     </div>
                 </div>
 
-                <div class="flex items-center gap-2">
-                    <label class="flex items-center gap-1.5 text-xs font-bold text-gray-600 bg-gray-50 px-3 py-2 rounded-xl border border-gray-200 cursor-pointer select-none">
-                        <input id="ghostToggle" type="checkbox" checked class="accent-pink-500 rounded">
-                        <span>نمایش شبح عکس اصلی</span>
-                    </label>
-                    <button id="brushUndoBtn" type="button" disabled
-                        class="px-3 py-2 rounded-xl text-xs font-bold bg-gray-50 hover:bg-gray-100 disabled:opacity-40 disabled:cursor-not-allowed text-gray-700 border border-gray-200 flex items-center gap-1 transition cursor-pointer">
-                        <i data-lucide="undo-2" class="w-3.5 h-3.5"></i>
-                        <span>بازگشت</span>
-                    </button>
+                <!-- Brush Canvas Area -->
+                <div class="flex-1 bg-gray-100 flex items-center justify-center p-3 sm:p-4">
+                    <div class="relative inline-flex items-center justify-center rounded-2xl overflow-hidden shadow-lg border-2 border-white checkerboard">
+                        <canvas id="brushCanvas" class="block max-w-full max-h-[50vh] w-auto h-auto cursor-crosshair"></canvas>
+                    </div>
                 </div>
             </div>
 
-            <!-- Brush Canvas Area -->
-            <div class="flex-1 bg-gray-100 flex items-center justify-center p-4 overflow-hidden min-h-[320px]">
-                <div class="relative inline-flex items-center justify-center rounded-2xl overflow-hidden shadow-lg border-2 border-white checkerboard">
-                    <canvas id="brushCanvas" class="block max-w-full max-h-[55vh] w-auto h-auto cursor-crosshair"></canvas>
-                </div>
-            </div>
-
-            <!-- Modal Footer -->
-            <div class="px-5 py-4 bg-white border-t border-studio-accent flex items-center justify-end gap-2.5">
+            <!-- Modal Footer (Pinned) -->
+            <div class="shrink-0 px-5 py-3.5 bg-white border-t-2 border-studio-accent flex items-center justify-end gap-2.5">
                 <button id="cancelBrushBtn" type="button"
                     class="px-4 py-2.5 rounded-xl text-xs font-bold bg-gray-100 hover:bg-gray-200 text-gray-700 transition cursor-pointer">
                     انصراف
@@ -353,507 +421,345 @@
     </footer>
 
     <!-- =====================================================================
-         MAIN APPLICATION SCRIPT
+         APPLICATION SCRIPT (100% Cloud API + Pure Fast Canvas — Zero Lag)
          ===================================================================== -->
-    <script type="module">
-        lucide.createIcons();
+    <script>
+        // Render initial icons
+        if (window.lucide) {
+            lucide.createIcons();
+        }
 
         // =====================================================================
-        // GLOBAL STATE
+        // STORAGE KEYS & APPLICATION STATE
         // =====================================================================
+        const STORAGE_KEYS = {
+            provider: 'nafas_studio_api_provider',
+            keyPrefix: 'nafas_studio_api_key_',
+            customEndpoint: 'nafas_studio_custom_endpoint',
+            customHeader: 'nafas_studio_custom_header'
+        };
+
+        const PROVIDERS = {
+            poof: {
+                name: 'Poof.bg',
+                endpoint: 'https://api.poof.bg/v1/remove',
+                header: 'x-api-key',
+                fileField: 'file',
+                sendFormatPng: true,
+                helpUrl: 'https://dash.poof.bg',
+                helpText: 'دریافت کلید رایگان از Poof.bg',
+                noteHtml: '<strong class="text-studio-primaryHover">بهترین گزینه رایگان (Poof.bg):</strong> بدون نیاز به کارت بانکی، <strong>هر ماه ۱۰۰ عکس رایگان</strong> با کیفیت کامل و <strong>بدون واترمارک</strong> می‌گیرید (هر ماه تمدید می‌شود). فقط با ایمیل در dash.poof.bg ثبت‌نام کنید و کلید را اینجا بگذارید.'
+            },
+            clipdrop: {
+                name: 'Clipdrop',
+                endpoint: 'https://clipdrop-api.co/remove-background/v1',
+                header: 'x-api-key',
+                fileField: 'image_file',
+                sendFormatPng: false,
+                helpUrl: 'https://clipdrop.co/apis',
+                helpText: 'دریافت کلید رایگان از Clipdrop',
+                noteHtml: '<strong class="text-studio-primaryHover">گزینه رایگان دوم (Clipdrop):</strong> بدون نیاز به کارت بانکی، <strong>۱۰۰ اعتبار رایگان</strong> برای حساب جدید می‌دهد (بدون واترمارک و با رزولوشن کامل).'
+            },
+            bgremover: {
+                name: 'Background-Remover.org',
+                endpoint: 'https://background-remover.org/api/v2/remove-background',
+                header: 'X-API-Key',
+                fileField: 'file',
+                sendFormatPng: false,
+                helpUrl: 'https://background-remover.org/developers',
+                helpText: 'دریافت کلید رایگان از Background-Remover.org',
+                noteHtml: '<strong class="text-studio-primaryHover">گزینه رایگان سوم (Background-Remover.org):</strong> بدون نیاز به کارت بانکی، <strong>۱۰۰ عکس رایگان</strong> با کیفیت کامل و بدون واترمارک از طریق ایمیل یا گوگل.'
+            },
+            photoroom: {
+                name: 'Photoroom',
+                endpoint: 'https://sdk.photoroom.com/v1/segment',
+                header: 'x-api-key',
+                fileField: 'image_file',
+                sendFormatPng: true,
+                helpUrl: 'https://app.photoroom.com/api-dashboard',
+                helpText: 'دریافت کلید از Photoroom',
+                noteHtml: '<strong class="text-studio-primaryHover">نکته Photoroom:</strong> حساب جدید ۱۰ عکس رایگان بدون واترمارک دارد (کلید Sandbox واترمارک دارد). برای استفاده دائمی رایگان، <strong>Poof.bg</strong> بهتر است.'
+            },
+            custom: {
+                name: 'Custom API',
+                endpoint: '',
+                header: 'x-api-key',
+                fileField: 'file',
+                sendFormatPng: false,
+                helpUrl: 'https://poof.bg/background-removal-api',
+                helpText: 'راهنمای فرمت استاندارد',
+                noteHtml: '<strong class="text-studio-primaryHover">آدرس دلخواه (یا پروکسی هاست شما):</strong> اگر هر سرویسی در مرورگر خطای CORS داد، می‌توانید آدرس یک فایل پروکسی ساده روی هاست سایت خودتان را اینجا وارد کنید.'
+            }
+        };
+
         const state = {
-            procMode: 'smart',        // 'smart' | 'all' | 'direct'
-            bgColor: '#FFFFFF',       // 'transparent' | '#FFFFFF' | '#FFF0F5'
-            frameMode: 'contain',     // 'contain' | 'cover'
-            paddingPct: 8,            // 0..20 (%)
-            items: [],                // Uploaded & processed product items
-            queue: [],                // Sequential processing queue
-            isProcessingQueue: false,
-            worker: null,
-            workerUrl: null,
-            workerReady: false,
-            useMainThreadFallback: false,
-            mainThreadEngine: null,
-            pendingWorkerCalls: new Map()
+            provider: 'poof',
+            apiKey: '',
+            customEndpoint: '',
+            customHeader: 'x-api-key',
+            procMode: 'smart',      // 'smart' | 'always' | 'direct'
+            bgColor: '#FFFFFF',     // 'transparent' | '#FFFFFF' | '#FFF0F5'
+            frameMode: 'contain',   // 'contain' | 'cover'
+            paddingPct: 8,
+            items: [],
+            queue: [],
+            isProcessingQueue: false
         };
 
         // =====================================================================
-        // UI HELPERS (TOASTS, ENGINE BANNER & FORMATTING)
+        // UTILITY HELPERS
         // =====================================================================
-        const toPersianDigits = (n) => String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
-        const formatKB = (bytes) => bytes ? `${(bytes / 1024).toFixed(1)} KB` : '0 KB';
-
-        function showToast(message, type = 'info') {
-            const container = document.getElementById('toastContainer');
-            if (!container) return;
-
-            const colors = {
-                success: 'bg-emerald-600 text-white border-emerald-500',
-                error: 'bg-red-600 text-white border-red-500',
-                info: 'bg-gray-900 text-white border-gray-700'
-            };
-
-            const toast = document.createElement('div');
-            toast.className = `pointer-events-auto px-4 py-3 rounded-2xl text-xs sm:text-sm font-bold shadow-lg border transition-all duration-300 ${colors[type] || colors.info}`;
-            toast.textContent = message;
-            container.appendChild(toast);
-
-            setTimeout(() => {
-                toast.classList.add('opacity-0', 'translate-y-2');
-                setTimeout(() => toast.remove(), 300);
-            }, 3500);
+        function toPersianDigits(val) {
+            return String(val).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
         }
 
-        let engineHideTimer = null;
-        function setEngineBanner(status, progress = 0, subText = '') {
-            const banner = document.getElementById('engineBanner');
-            const dot = document.getElementById('engineDot');
-            const text = document.getElementById('engineText');
-            const pct = document.getElementById('enginePct');
-            const retryBtn = document.getElementById('engineRetryBtn');
-            const progressWrap = document.getElementById('engineProgressWrap');
-            const progressFill = document.getElementById('engineProgressFill');
-            const sub = document.getElementById('engineSubText');
-
-            if (!banner) return;
-            if (engineHideTimer) {
-                clearTimeout(engineHideTimer);
-                engineHideTimer = null;
-            }
-
-            banner.classList.remove('hidden');
-
-            if (status === 'loading') {
-                dot.className = 'w-2.5 h-2.5 rounded-full bg-studio-primary animate-pulse shrink-0';
-                text.textContent = 'در حال بارگذاری مدل هوش مصنوعی حذف پس‌زمینه (فقط بار اول)...';
-                pct.textContent = `${Math.max(0, Math.min(100, progress))}%`;
-                pct.classList.remove('hidden');
-                retryBtn.classList.add('hidden');
-                progressWrap.classList.remove('hidden');
-                progressFill.style.width = `${Math.max(0, Math.min(100, progress))}%`;
-                sub.textContent = subText || 'briaai/RMBG-1.4';
-            } else if (status === 'ready') {
-                state.workerReady = true;
-                dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0';
-                text.textContent = 'موتور هوش مصنوعی حذف پس‌زمینه آماده است ✓';
-                pct.textContent = '100%';
-                pct.classList.remove('hidden');
-                retryBtn.classList.add('hidden');
-                progressWrap.classList.add('hidden');
-                engineHideTimer = setTimeout(() => {
-                    banner.classList.add('hidden');
-                }, 2200);
-            } else if (status === 'error') {
-                dot.className = 'w-2.5 h-2.5 rounded-full bg-red-500 shrink-0';
-                text.textContent = 'خطا در اتصال یا اجرای موتور حذف پس‌زمینه — لطفاً اتصال اینترنت را بررسی کرده و دوباره تلاش کنید.';
-                pct.classList.add('hidden');
-                retryBtn.classList.remove('hidden');
-                progressWrap.classList.add('hidden');
-            }
+        function formatKB(bytes) {
+            if (!bytes || bytes <= 0) return '0 KB';
+            const kb = bytes / 1024;
+            return kb >= 100 ? `${Math.round(kb)} KB` : `${kb.toFixed(1)} KB`;
         }
-
-        // =====================================================================
-        // DEDICATED MODULE WEB WORKER (briaai/RMBG-1.4) + MULTI-CDN WASM FIX
-        // =====================================================================
-        const workerCode = `
-            let transformers = null;
-            let model = null;
-            let processor = null;
-            let loadPromise = null;
-            const fileProgress = new Map();
-
-            const LIB_CDNS = [
-                'https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2/dist/transformers.min.js',
-                'https://unpkg.com/@xenova/transformers@2.17.2/dist/transformers.min.js'
-            ];
-
-            const WASM_CDNS = [
-                'https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2/dist/',
-                'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.14.0/dist/',
-                'https://unpkg.com/@xenova/transformers@2.17.2/dist/',
-                'https://unpkg.com/onnxruntime-web@1.14.0/dist/'
-            ];
-
-            function detectWasmSimd() {
-                try {
-                    return WebAssembly.validate(new Uint8Array([
-                        0,97,115,109,1,0,0,0,1,5,1,96,0,1,123,3,2,1,0,10,10,1,8,0,65,0,253,15,253,98,11
-                    ]));
-                } catch (e) {
-                    return false;
-                }
-            }
-
-            async function importTransformers() {
-                if (transformers) return transformers;
-                let lastErr = null;
-                for (const url of LIB_CDNS) {
-                    try {
-                        transformers = await import(url);
-                        return transformers;
-                    } catch (e) {
-                        lastErr = e;
-                    }
-                }
-                throw lastErr || new Error('Failed to import Transformers.js from CDNs');
-            }
-
-            async function resolveWasmPaths(wasmFile) {
-                for (const base of WASM_CDNS) {
-                    try {
-                        const res = await fetch(base + wasmFile, { method: 'HEAD', mode: 'cors' });
-                        if (res.ok) return base;
-                    } catch (e) {}
-                }
-                for (const base of WASM_CDNS) {
-                    try {
-                        const res = await fetch(base + wasmFile, { mode: 'cors' });
-                        if (res.ok) {
-                            const buf = await res.arrayBuffer();
-                            const b = new Uint8Array(buf);
-                            if (b.length > 4 && b[0] === 0x00 && b[1] === 0x61 && b[2] === 0x73 && b[3] === 0x6d) {
-                                const blobUrl = URL.createObjectURL(new Blob([buf], { type: 'application/wasm' }));
-                                return {
-                                    'ort-wasm.wasm': blobUrl,
-                                    'ort-wasm-simd.wasm': blobUrl,
-                                    'ort-wasm-threaded.wasm': blobUrl,
-                                    'ort-wasm-simd-threaded.wasm': blobUrl
-                                };
-                            }
-                        }
-                    } catch (e) {}
-                }
-                return null;
-            }
-
-            async function initCacheSafety(env) {
-                try {
-                    await caches.open('nafas-rmbg-cache');
-                    env.useBrowserCache = true;
-                } catch (e) {
-                    env.useBrowserCache = false;
-                }
-            }
-
-            async function ensureModel() {
-                if (model && processor) return { model, processor };
-                if (loadPromise) return loadPromise;
-
-                loadPromise = (async () => {
-                    self.postMessage({ type: 'status', status: 'loading', progress: 0 });
-                    const lib = await importTransformers();
-                    const { AutoModel, AutoProcessor, env } = lib;
-
-                    env.allowLocalModels = false;
-                    env.backends.onnx.wasm.proxy = false;
-                    env.backends.onnx.wasm.numThreads = 1;
-
-                    let useSimd = detectWasmSimd();
-                    let wasmPaths = await resolveWasmPaths(useSimd ? 'ort-wasm-simd.wasm' : 'ort-wasm.wasm');
-                    if (!wasmPaths && useSimd) {
-                        useSimd = false;
-                        wasmPaths = await resolveWasmPaths('ort-wasm.wasm');
-                    }
-                    env.backends.onnx.wasm.simd = useSimd;
-                    env.backends.onnx.wasm.wasmPaths = wasmPaths || WASM_CDNS[0];
-
-                    await initCacheSafety(env);
-
-                    const loadedModel = await AutoModel.from_pretrained('briaai/RMBG-1.4', {
-                        config: { model_type: 'custom' },
-                        progress_callback: (info) => {
-                            if (info && info.status === 'progress' && info.file) {
-                                fileProgress.set(info.file, { loaded: info.loaded || 0, total: info.total || 0 });
-                                let loaded = 0, total = 0;
-                                for (const v of fileProgress.values()) {
-                                    loaded += v.loaded;
-                                    total += v.total;
-                                }
-                                const pct = total > 0
-                                    ? Math.min(99, Math.round((loaded / total) * 100))
-                                    : Math.min(99, Math.round(info.progress || 0));
-                                self.postMessage({
-                                    type: 'status',
-                                    status: 'loading',
-                                    progress: pct,
-                                    loadedMB: (loaded / 1048576).toFixed(1),
-                                    totalMB: total > 0 ? (total / 1048576).toFixed(1) : '?'
-                                });
-                            }
-                        }
-                    });
-
-                    const loadedProcessor = await AutoProcessor.from_pretrained('briaai/RMBG-1.4', {
-                        config: {
-                            do_normalize: true,
-                            do_pad: false,
-                            do_rescale: true,
-                            do_resize: true,
-                            image_mean: [0.5, 0.5, 0.5],
-                            feature_extractor_type: 'ImageFeatureExtractor',
-                            image_std: [1, 1, 1],
-                            resample: 2,
-                            rescale_factor: 0.00392156862745098,
-                            size: { width: 1024, height: 1024 },
-                        }
-                    });
-
-                    model = loadedModel;
-                    processor = loadedProcessor;
-                    self.postMessage({ type: 'status', status: 'ready', progress: 100 });
-                    return { model, processor };
-                })();
-
-                try {
-                    return await loadPromise;
-                } catch (err) {
-                    loadPromise = null;
-                    throw err;
-                }
-            }
-
-            self.onmessage = async (event) => {
-                const { id, type, dataUrl } = event.data || {};
-                if (type !== 'segment') return;
-
-                try {
-                    await ensureModel();
-                    const { RawImage } = transformers;
-                    const image = await RawImage.fromURL(dataUrl);
-                    const { pixel_values } = await processor(image);
-                    const { output } = await model({ input: pixel_values });
-
-                    const raw = output.data;
-                    const len = 1024 * 1024;
-                    const alpha = new Uint8ClampedArray(len);
-
-                    // Safely clamp float predictions to [0, 1] before scaling to 0..255
-                    for (let i = 0; i < len; i++) {
-                        let v = raw[i];
-                        if (v < 0) v = 0;
-                        else if (v > 1) v = 1;
-                        alpha[i] = Math.round(v * 255);
-                    }
-
-                    self.postMessage(
-                        { type: 'result', id, width: 1024, height: 1024, alphaBuffer: alpha.buffer },
-                        [alpha.buffer]
-                    );
-                } catch (err) {
-                    self.postMessage({ type: 'error', id, message: err && err.message ? err.message : String(err) });
-                }
-            };
-        `;
-
-        function terminateWorker() {
-            if (state.worker) {
-                try { state.worker.terminate(); } catch (e) {}
-                state.worker = null;
-            }
-            if (state.workerUrl) {
-                try { URL.revokeObjectURL(state.workerUrl); } catch (e) {}
-                state.workerUrl = null;
-            }
-            state.workerReady = false;
-            for (const [id, pending] of state.pendingWorkerCalls.entries()) {
-                state.pendingWorkerCalls.delete(id);
-                pending.reject(new Error('Worker terminated'));
-            }
-        }
-
-        function initWorker() {
-            if (state.worker) return;
-            const blob = new Blob([workerCode], { type: 'text/javascript' });
-            state.workerUrl = URL.createObjectURL(blob);
-            const worker = new Worker(state.workerUrl, { type: 'module' });
-
-            worker.onmessage = (event) => {
-                const msg = event.data || {};
-                if (msg.type === 'status') {
-                    const sub = msg.totalMB && msg.totalMB !== '?'
-                        ? `${msg.loadedMB} MB / ${msg.totalMB} MB (briaai/RMBG-1.4)`
-                        : 'briaai/RMBG-1.4';
-                    setEngineBanner(msg.status, msg.progress || 0, sub);
-                } else if (msg.type === 'result') {
-                    const pending = state.pendingWorkerCalls.get(msg.id);
-                    if (pending) {
-                        state.pendingWorkerCalls.delete(msg.id);
-                        pending.resolve(new Uint8ClampedArray(msg.alphaBuffer));
-                    }
-                } else if (msg.type === 'error') {
-                    const pending = state.pendingWorkerCalls.get(msg.id);
-                    const errMsg = msg.message || 'Worker inference failed';
-                    if (pending) {
-                        state.pendingWorkerCalls.delete(msg.id);
-                        pending.reject(new Error(errMsg));
-                    }
-                    // Reset worker if ONNX WASM backend failed so cached init errors are cleared
-                    if (/no available backend|wasm|Failed to fetch/i.test(errMsg)) {
-                        terminateWorker();
-                    }
-                }
-            };
-
-            worker.onerror = (err) => {
-                console.error('Worker error:', err);
-                terminateWorker();
-            };
-
-            state.worker = worker;
-        }
-
-        // Main-thread fallback if Blob Worker WASM fetch is blocked by sandbox/CSP
-        async function ensureMainThreadEngine() {
-            if (state.mainThreadEngine) return state.mainThreadEngine;
-
-            const LIB_CDNS = [
-                'https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2/dist/transformers.min.js',
-                'https://unpkg.com/@xenova/transformers@2.17.2/dist/transformers.min.js'
-            ];
-            const WASM_CDNS = [
-                'https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2/dist/',
-                'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.14.0/dist/',
-                'https://unpkg.com/@xenova/transformers@2.17.2/dist/',
-                'https://unpkg.com/onnxruntime-web@1.14.0/dist/'
-            ];
-
-            setEngineBanner('loading', 0, 'در حال بارگذاری موتور پشتیبان...');
-
-            let lib = null;
-            for (const url of LIB_CDNS) {
-                try {
-                    lib = await import(url);
-                    break;
-                } catch (e) {}
-            }
-            if (!lib) throw new Error('Failed to load Transformers.js');
-
-            const { AutoModel, AutoProcessor, RawImage, env } = lib;
-            env.allowLocalModels = false;
-            env.backends.onnx.wasm.proxy = false;
-            env.backends.onnx.wasm.numThreads = 1;
-
-            let useSimd = false;
-            try {
-                useSimd = WebAssembly.validate(new Uint8Array([
-                    0,97,115,109,1,0,0,0,1,5,1,96,0,1,123,3,2,1,0,10,10,1,8,0,65,0,253,15,253,98,11
-                ]));
-            } catch (e) {}
-            env.backends.onnx.wasm.simd = useSimd;
-
-            const wasmFile = useSimd ? 'ort-wasm-simd.wasm' : 'ort-wasm.wasm';
-            let resolvedBase = WASM_CDNS[0];
-            for (const base of WASM_CDNS) {
-                try {
-                    const res = await fetch(base + wasmFile, { method: 'HEAD', mode: 'cors' });
-                    if (res.ok) { resolvedBase = base; break; }
-                } catch (e) {}
-            }
-            env.backends.onnx.wasm.wasmPaths = resolvedBase;
-
-            try {
-                await caches.open('nafas-rmbg-cache');
-                env.useBrowserCache = true;
-            } catch (e) {
-                env.useBrowserCache = false;
-            }
-
-            const fileProgress = new Map();
-            const model = await AutoModel.from_pretrained('briaai/RMBG-1.4', {
-                config: { model_type: 'custom' },
-                progress_callback: (info) => {
-                    if (info?.status === 'progress' && info.file) {
-                        fileProgress.set(info.file, { loaded: info.loaded || 0, total: info.total || 0 });
-                        let loaded = 0, total = 0;
-                        for (const v of fileProgress.values()) {
-                            loaded += v.loaded;
-                            total += v.total;
-                        }
-                        const pct = total > 0
-                            ? Math.min(99, Math.round((loaded / total) * 100))
-                            : Math.min(99, Math.round(info.progress || 0));
-                        setEngineBanner(
-                            'loading',
-                            pct,
-                            total > 0 ? `${(loaded / 1048576).toFixed(1)} MB / ${(total / 1048576).toFixed(1)} MB (briaai/RMBG-1.4)` : 'briaai/RMBG-1.4'
-                        );
-                    }
-                }
-            });
-
-            const processor = await AutoProcessor.from_pretrained('briaai/RMBG-1.4', {
-                config: {
-                    do_normalize: true,
-                    do_pad: false,
-                    do_rescale: true,
-                    do_resize: true,
-                    image_mean: [0.5, 0.5, 0.5],
-                    feature_extractor_type: 'ImageFeatureExtractor',
-                    image_std: [1, 1, 1],
-                    resample: 2,
-                    rescale_factor: 0.00392156862745098,
-                    size: { width: 1024, height: 1024 },
-                }
-            });
-
-            setEngineBanner('ready', 100);
-            state.mainThreadEngine = { model, processor, RawImage };
-            return state.mainThreadEngine;
-        }
-
-        async function segmentOnMainThread(dataUrl) {
-            const { model, processor, RawImage } = await ensureMainThreadEngine();
-            const image = await RawImage.fromURL(dataUrl);
-            const { pixel_values } = await processor(image);
-            const { output } = await model({ input: pixel_values });
-            const raw = output.data;
-            const len = 1024 * 1024;
-            const alpha = new Uint8ClampedArray(len);
-            for (let i = 0; i < len; i++) {
-                let v = raw[i];
-                if (v < 0) v = 0;
-                else if (v > 1) v = 1;
-                alpha[i] = Math.round(v * 255);
-            }
-            return alpha;
-        }
-
-        async function segmentWithWorker(dataUrl) {
-            if (state.useMainThreadFallback) {
-                return segmentOnMainThread(dataUrl);
-            }
-            try {
-                initWorker();
-                const id = 'seg_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
-                return await new Promise((resolve, reject) => {
-                    state.pendingWorkerCalls.set(id, { resolve, reject });
-                    state.worker.postMessage({ type: 'segment', id, dataUrl });
-                });
-            } catch (workerErr) {
-                console.warn('Worker WASM backend failed, falling back to main thread:', workerErr);
-                terminateWorker();
-                state.useMainThreadFallback = true;
-                return segmentOnMainThread(dataUrl);
-            }
-        }
-
-        // =====================================================================
-        // STUDIO-GRADE MASK POLISHING & IMAGE PIPELINE
-        // =====================================================================
 
         function loadImage(url) {
             return new Promise((resolve, reject) => {
                 const img = new Image();
                 img.onload = () => resolve(img);
-                img.onerror = () => reject(new Error('Image load error'));
+                img.onerror = (err) => reject(err);
                 img.src = url;
             });
         }
 
-        /**
-         * Cap extremely large uploads to 2400px max dimension to save Windows RAM
-         * while staying 2.4x sharper than the 1000x1000 output.
-         */
+        function canvasToBlob(canvas, mime, quality) {
+            return new Promise((resolve) => canvas.toBlob(resolve, mime, quality));
+        }
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            if (!container) return;
+            const toast = document.createElement('div');
+            const styles = type === 'error'
+                ? 'bg-red-600 text-white border-red-700'
+                : type === 'success'
+                    ? 'bg-emerald-600 text-white border-emerald-700'
+                    : 'bg-gray-900 text-white border-gray-800';
+            toast.className = `pointer-events-auto px-4 py-3 rounded-2xl border shadow-xl text-xs font-bold flex items-center justify-between gap-3 transition-all duration-300 ${styles}`;
+            toast.textContent = message;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(8px)';
+                setTimeout(() => toast.remove(), 300);
+            }, 3800);
+        }
+
+        // =====================================================================
+        // API CONFIGURATION & LOCALSTORAGE PERSISTENCE
+        // =====================================================================
+        function safeGetStorage(key, fallback = '') {
+            try { return localStorage.getItem(key) || fallback; } catch (e) { return fallback; }
+        }
+
+        function safeSetStorage(key, value) {
+            try { localStorage.setItem(key, value); } catch (e) {}
+        }
+
+        function safeRemoveStorage(key) {
+            try { localStorage.removeItem(key); } catch (e) {}
+        }
+
+        function updateApiStatusUI() {
+            const badge = document.getElementById('apiStatusBadge');
+            const providerCfg = PROVIDERS[state.provider];
+            const hasKey = state.apiKey.trim().length > 0;
+            const hasEndpoint = state.provider !== 'custom' || state.customEndpoint.trim().startsWith('http');
+
+            if (hasKey && hasEndpoint) {
+                const isSandbox = state.provider === 'photoroom' && state.apiKey.trim().startsWith('sandbox_');
+                badge.className = isSandbox
+                    ? 'text-[11px] font-extrabold px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200'
+                    : 'text-[11px] font-extrabold px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200';
+                badge.textContent = isSandbox
+                    ? `متصل به ${providerCfg.name} (حالت تست Sandbox ✓)`
+                    : `متصل به ${providerCfg.name} ✓`;
+            } else if (state.provider === 'custom' && !hasEndpoint) {
+                badge.className = 'text-[11px] font-extrabold px-3 py-1 rounded-full bg-amber-50 text-amber-700 border border-amber-200';
+                badge.textContent = 'آدرس Endpoint وارد نشده';
+            } else {
+                badge.className = 'text-[11px] font-extrabold px-3 py-1 rounded-full bg-amber-50 text-amber-700 border border-amber-200';
+                badge.textContent = 'کلید API وارد نشده';
+            }
+        }
+
+        function syncProviderUI(provider) {
+            state.provider = PROVIDERS[provider] ? provider : 'poof';
+            const cfg = PROVIDERS[state.provider];
+
+            document.getElementById('apiProviderSelect').value = state.provider;
+            document.getElementById('apiHelpLink').href = cfg.helpUrl;
+            document.getElementById('apiHelpLink').querySelector('span').textContent = cfg.helpText;
+            document.getElementById('apiProviderNote').innerHTML = cfg.noteHtml;
+            document.getElementById('customEndpointWrap').classList.toggle('hidden', state.provider !== 'custom');
+
+            state.apiKey = safeGetStorage(STORAGE_KEYS.keyPrefix + state.provider, '');
+            document.getElementById('apiKeyInput').value = state.apiKey;
+
+            if (state.provider === 'custom') {
+                state.customEndpoint = safeGetStorage(STORAGE_KEYS.customEndpoint, '');
+                state.customHeader = safeGetStorage(STORAGE_KEYS.customHeader, 'x-api-key');
+                document.getElementById('customEndpointInput').value = state.customEndpoint;
+                document.getElementById('customHeaderInput').value = state.customHeader;
+            }
+
+            updateApiStatusUI();
+        }
+
+        // Load saved API settings on startup (default to Poof.bg - 100 free/month)
+        syncProviderUI(safeGetStorage(STORAGE_KEYS.provider, 'poof'));
+
+        document.getElementById('apiProviderSelect').addEventListener('change', (e) => {
+            const next = e.target.value;
+            safeSetStorage(STORAGE_KEYS.provider, next);
+            syncProviderUI(next);
+        });
+
+        document.getElementById('toggleKeyVisibilityBtn').addEventListener('click', () => {
+            const input = document.getElementById('apiKeyInput');
+            input.type = input.type === 'password' ? 'text' : 'password';
+        });
+
+        document.getElementById('saveApiKeyBtn').addEventListener('click', () => {
+            const key = document.getElementById('apiKeyInput').value.trim();
+            state.apiKey = key;
+            safeSetStorage(STORAGE_KEYS.provider, state.provider);
+            safeSetStorage(STORAGE_KEYS.keyPrefix + state.provider, key);
+
+            if (state.provider === 'custom') {
+                state.customEndpoint = document.getElementById('customEndpointInput').value.trim();
+                state.customHeader = document.getElementById('customHeaderInput').value.trim() || 'x-api-key';
+                safeSetStorage(STORAGE_KEYS.customEndpoint, state.customEndpoint);
+                safeSetStorage(STORAGE_KEYS.customHeader, state.customHeader);
+            }
+
+            updateApiStatusUI();
+            if (key) {
+                showToast(`کلید ${PROVIDERS[state.provider].name} با موفقیت ذخیره شد ✓`, 'success');
+            } else {
+                showToast('لطفاً کلید API معتبر وارد کنید', 'error');
+            }
+        });
+
+        document.getElementById('clearApiKeyBtn').addEventListener('click', () => {
+            state.apiKey = '';
+            document.getElementById('apiKeyInput').value = '';
+            safeRemoveStorage(STORAGE_KEYS.keyPrefix + state.provider);
+            updateApiStatusUI();
+            showToast('کلید API از مرورگر پاک شد', 'info');
+        });
+
+        // =====================================================================
+        // CLOUD BACKGROUND REMOVAL API CALL (POOF / CLIPDROP / BGREMOVER / PHOTOROOM)
+        // =====================================================================
+        async function callBackgroundRemovalAPI(sourceCanvas) {
+            const apiKey = (document.getElementById('apiKeyInput').value || state.apiKey).trim();
+            state.apiKey = apiKey;
+
+            const cfg = PROVIDERS[state.provider] || PROVIDERS.poof;
+            let endpoint = cfg.endpoint;
+            let headerName = cfg.header;
+            const fileField = cfg.fileField || 'file';
+
+            if (state.provider === 'custom') {
+                endpoint = (document.getElementById('customEndpointInput').value || state.customEndpoint).trim();
+                headerName = (document.getElementById('customHeaderInput').value || state.customHeader).trim() || 'x-api-key';
+                if (!endpoint.startsWith('http')) {
+                    throw new Error('NO_ENDPOINT');
+                }
+            }
+
+            if (!apiKey && state.provider !== 'custom') {
+                throw new Error('NO_API_KEY');
+            }
+
+            // Prepare clean high-quality JPEG upload blob (fast upload, max 2400px)
+            const uploadBlob = await canvasToBlob(sourceCanvas, 'image/jpeg', 0.95);
+            if (!uploadBlob) throw new Error('خطا در آماده‌سازی فایل برای ارسال');
+
+            const formData = new FormData();
+            formData.append(fileField, uploadBlob, 'product.jpg');
+
+            if (cfg.sendFormatPng) {
+                formData.append('format', 'png');
+            }
+
+            const headers = {};
+            if (apiKey) {
+                headers[headerName] = apiKey;
+            }
+
+            let response;
+            try {
+                response = await fetch(endpoint, {
+                    method: 'POST',
+                    headers,
+                    body: formData
+                });
+            } catch (netErr) {
+                throw new Error('خطای اتصال یا محدودیت CORS مرورگر — فیلترشکن را چک کنید یا سرویس رایگان دیگری (مثل Clipdrop / Poof.bg) را انتخاب کنید.');
+            }
+
+            if (!response.ok) {
+                let serverMsg = '';
+                try {
+                    const text = await response.text();
+                    const parsed = JSON.parse(text);
+                    serverMsg = parsed?.detail || parsed?.error?.message || parsed?.message || parsed?.error || '';
+                } catch (e) {}
+
+                if (response.status === 401 || response.status === 403) {
+                    throw new Error('کلید API نامعتبر است یا دسترسی ندارد (خطای ۴۰۱/۴۰۳).');
+                }
+                if (response.status === 402) {
+                    throw new Error('اعتبار ماهانه رایگان شما تمام شده است؛ می‌توانید به سرویس رایگان بعدی در منو سوییچ کنید.');
+                }
+                if (response.status === 429) {
+                    throw new Error('تعداد درخواست در دقیقه زیاد شده یا سهمیه رایگان پر شده؛ چند ثانیه صبر کنید یا سرویس بعدی را انتخاب نمایید.');
+                }
+                throw new Error(serverMsg ? `خطای سرور API (${response.status}): ${serverMsg}` : `خطای سرور API (کد ${response.status})`);
+            }
+
+            const resultBlob = await response.blob();
+            if (!resultBlob || resultBlob.size < 100) {
+                throw new Error('پاسخ معتبری از سرور API دریافت نشد.');
+            }
+
+            // Optional remaining credits header across supported providers
+            const remainingCredits =
+                response.headers.get('x-remaining-credits') ||
+                response.headers.get('x-api-quota-remaining') ||
+                response.headers.get('x-credits-remaining');
+
+            const resultUrl = URL.createObjectURL(resultBlob);
+            try {
+                const cutoutImg = await loadImage(resultUrl);
+                const w = sourceCanvas.width;
+                const h = sourceCanvas.height;
+
+                const cutoutCanvas = document.createElement('canvas');
+                cutoutCanvas.width = w;
+                cutoutCanvas.height = h;
+                const cCtx = cutoutCanvas.getContext('2d', { willReadFrequently: true });
+                cCtx.imageSmoothingEnabled = true;
+                cCtx.imageSmoothingQuality = 'high';
+                cCtx.drawImage(cutoutImg, 0, 0, w, h);
+
+                return { cutoutCanvas, remainingCredits };
+            } finally {
+                URL.revokeObjectURL(resultUrl);
+            }
+        }
+
+        // =====================================================================
+        // PURE CANVAS IMAGE PROCESSING, UPSCALING & WEBP < 500KB ENCODING
+        // =====================================================================
         function prepareWorkingSource(img) {
             const MAX_DIM = 2400;
             let w = img.naturalWidth;
@@ -873,11 +779,7 @@
             return c;
         }
 
-        /**
-         * Smart White/Transparent Background Auto-Detection.
-         * Inspects border pixels; if >92% are pure white (>=245) or transparent (<=15),
-         * skips AI in Smart mode to preserve 100% original quality untouched.
-         */
+        // Detects if border pixels are already pure white (#F5F5F5+) or transparent
         function detectCleanBackground(sourceCanvas) {
             const w = sourceCanvas.width;
             const h = sourceCanvas.height;
@@ -914,155 +816,18 @@
             return totalBorder > 0 && (cleanBorder / totalBorder) > 0.92;
         }
 
-        /**
-         * Fast Connected-Component Tiny-Speckle Removal + Smooth Anti-Aliased Alpha Curve
-         * Removes stray floating noise dots smaller than 0.15% of total area while
-         * keeping all real foreground items (main product + secondary accessories).
-         */
-        function polishAlphaMask1024(rawAlpha1024) {
-            const S = 1024;
-            const H = 512; // Fast 512x512 lookup grid for BFS (< 5ms)
-            const grid = new Uint8Array(H * H);
-
-            // Downsample >20 threshold to 512x512
-            for (let y = 0; y < H; y++) {
-                const y2 = y * 2;
-                const rowOff = y * H;
-                for (let x = 0; x < H; x++) {
-                    const x2 = x * 2;
-                    if (
-                        rawAlpha1024[y2 * S + x2] > 20 ||
-                        rawAlpha1024[y2 * S + x2 + 1] > 20 ||
-                        rawAlpha1024[(y2 + 1) * S + x2] > 20 ||
-                        rawAlpha1024[(y2 + 1) * S + x2 + 1] > 20
-                    ) {
-                        grid[rowOff + x] = 1;
-                    }
-                }
-            }
-
-            // BFS connected components on 512x512
-            const visited = new Uint8Array(H * H);
-            const keepGrid = new Uint8Array(H * H);
-            const minComponentPixels = Math.floor(H * H * 0.0015); // 0.15% of total area
-            const queue = new Int32Array(H * H);
-            const compPixels = new Int32Array(H * H);
-
-            for (let i = 0; i < H * H; i++) {
-                if (grid[i] === 0 || visited[i]) continue;
-
-                let qHead = 0, qTail = 0, cCount = 0;
-                queue[qTail++] = i;
-                visited[i] = 1;
-
-                while (qHead < qTail) {
-                    const idx = queue[qHead++];
-                    compPixels[cCount++] = idx;
-                    const cx = idx % H;
-                    const cy = (idx - cx) / H;
-
-                    if (cx > 0) {
-                        const n = idx - 1;
-                        if (grid[n] && !visited[n]) { visited[n] = 1; queue[qTail++] = n; }
-                    }
-                    if (cx < H - 1) {
-                        const n = idx + 1;
-                        if (grid[n] && !visited[n]) { visited[n] = 1; queue[qTail++] = n; }
-                    }
-                    if (cy > 0) {
-                        const n = idx - H;
-                        if (grid[n] && !visited[n]) { visited[n] = 1; queue[qTail++] = n; }
-                    }
-                    if (cy < H - 1) {
-                        const n = idx + H;
-                        if (grid[n] && !visited[n]) { visited[n] = 1; queue[qTail++] = n; }
-                    }
-                }
-
-                if (cCount >= minComponentPixels) {
-                    for (let k = 0; k < cCount; k++) {
-                        keepGrid[compPixels[k]] = 1;
-                    }
-                }
-            }
-
-            // Apply speckle filter + Smooth Anti-Aliased Alpha Curve (10..242 -> 0..255)
-            const polished = new Uint8ClampedArray(S * S);
-            for (let y = 0; y < S; y++) {
-                const gy = (y >> 1) * H;
-                const rowOff = y * S;
-                for (let x = 0; x < S; x++) {
-                    if (!keepGrid[gy + (x >> 1)]) {
-                        polished[rowOff + x] = 0;
-                        continue;
-                    }
-                    const a = rawAlpha1024[rowOff + x];
-                    if (a <= 10) polished[rowOff + x] = 0;
-                    else if (a >= 242) polished[rowOff + x] = 255;
-                    else polished[rowOff + x] = Math.round(((a - 10) / 232) * 255);
-                }
-            }
-            return polished;
-        }
-
-        /**
-         * Build a 1024x1024 RGBA canvas storing the smooth alpha matte (for smooth GPU scaling & brush editing)
-         */
-        function alphaArrayToMaskCanvas(alpha1024) {
-            const c = document.createElement('canvas');
-            c.width = 1024;
-            c.height = 1024;
-            const ctx = c.getContext('2d', { willReadFrequently: true });
-            const imgData = ctx.createImageData(1024, 1024);
-            const d = imgData.data;
-            for (let i = 0; i < 1024 * 1024; i++) {
-                const p = i * 4;
-                d[p] = 255;
-                d[p + 1] = 255;
-                d[p + 2] = 255;
-                d[p + 3] = alpha1024[i];
-            }
-            ctx.putImageData(imgData, 0, 0);
-            return c;
-        }
-
-        /**
-         * Apply smooth alpha mask to full-res image + Edge Color Decontamination (Anti-Halo)
-         * Eliminates white/colored halos on dark edges (e.g., black leather bags & straps).
-         */
-        function compositeWithDecontamination(sourceCanvas, maskCanvas) {
-            const w = sourceCanvas.width;
-            const h = sourceCanvas.height;
-
-            // Scale 1024x1024 smooth mask to full working resolution with high quality interpolation
-            const scaledMask = document.createElement('canvas');
-            scaledMask.width = w;
-            scaledMask.height = h;
-            const mCtx = scaledMask.getContext('2d', { willReadFrequently: true });
-            mCtx.imageSmoothingEnabled = true;
-            mCtx.imageSmoothingQuality = 'high';
-            mCtx.drawImage(maskCanvas, 0, 0, w, h);
-
-            const out = document.createElement('canvas');
-            out.width = w;
-            out.height = h;
-            const ctx = out.getContext('2d', { willReadFrequently: true });
-            ctx.drawImage(sourceCanvas, 0, 0);
-
-            const imgData = ctx.getImageData(0, 0, w, h);
-            const maskData = mCtx.getImageData(0, 0, w, h).data;
-            const d = imgData.data;
+        // Find tight bounding box of non-transparent product pixels
+        function computeAlphaBoundingBox(canvas) {
+            const w = canvas.width;
+            const h = canvas.height;
+            const ctx = canvas.getContext('2d', { willReadFrequently: true });
+            const data = ctx.getImageData(0, 0, w, h).data;
 
             let minX = w, minY = h, maxX = -1, maxY = -1;
-
-            // 1. Copy smooth alpha channel & compute subject bounding box
             for (let y = 0; y < h; y++) {
                 const row = y * w * 4;
                 for (let x = 0; x < w; x++) {
-                    const p = row + x * 4;
-                    const a = maskData[p + 3];
-                    d[p + 3] = a;
-                    if (a > 20) {
+                    if (data[row + x * 4 + 3] > 14) {
                         if (x < minX) minX = x;
                         if (x > maxX) maxX = x;
                         if (y < minY) minY = y;
@@ -1071,57 +836,19 @@
                 }
             }
 
-            // 2. Edge Color Decontamination for semi-transparent boundary pixels (10 < a < 240)
-            const origCopy = new Uint8ClampedArray(d);
-            const R = 2;
-            for (let y = R; y < h - R; y++) {
-                const row = y * w * 4;
-                for (let x = R; x < w - R; x++) {
-                    const p = row + x * 4;
-                    const a = origCopy[p + 3];
-                    if (a > 10 && a < 240) {
-                        let sumR = 0, sumG = 0, sumB = 0, count = 0;
-                        for (let dy = -R; dy <= R; dy++) {
-                            const nRow = (y + dy) * w * 4;
-                            for (let dx = -R; dx <= R; dx++) {
-                                const np = nRow + (x + dx) * 4;
-                                if (origCopy[np + 3] >= 240) {
-                                    sumR += origCopy[np];
-                                    sumG += origCopy[np + 1];
-                                    sumB += origCopy[np + 2];
-                                    count++;
-                                }
-                            }
-                        }
-                        if (count > 0) {
-                            // Stronger blend as alpha gets more transparent
-                            const blend = Math.min(0.85, (240 - a) / 230);
-                            d[p] = Math.round(origCopy[p] * (1 - blend) + (sumR / count) * blend);
-                            d[p + 1] = Math.round(origCopy[p + 1] * (1 - blend) + (sumG / count) * blend);
-                            d[p + 2] = Math.round(origCopy[p + 2] * (1 - blend) + (sumB / count) * blend);
-                        }
-                    }
-                }
+            if (maxX < minX) {
+                return { x: 0, y: 0, w, h };
             }
-
-            ctx.putImageData(imgData, 0, 0);
-
-            const bbox = maxX >= minX
-                ? { x: minX, y: minY, w: maxX - minX + 1, h: maxY - minY + 1 }
-                : { x: 0, y: 0, w, h };
-
-            return { canvas: out, bbox };
+            return { x: minX, y: minY, w: maxX - minX + 1, h: maxY - minY + 1 };
         }
 
-        /**
-         * Progressive multi-step downscaling for razor-sharp textures & logos
-         */
-        function drawStepped(targetCtx, srcCanvas, sx, sy, sw, sh, dx, dy, dw, dh) {
+        // Multi-step high-quality downscaling + smooth high-quality upscaling for <1000px images
+        function drawHighQuality(targetCtx, srcCanvas, sx, sy, sw, sh, dx, dy, dw, dh) {
             if (sw > dw * 2 || sh > dh * 2) {
                 let curr = document.createElement('canvas');
-                curr.width = sw;
-                curr.height = sh;
-                curr.getContext('2d').drawImage(srcCanvas, sx, sy, sw, sh, 0, 0, sw, sh);
+                curr.width = Math.max(1, Math.round(sw));
+                curr.height = Math.max(1, Math.round(sh));
+                curr.getContext('2d').drawImage(srcCanvas, sx, sy, sw, sh, 0, 0, curr.width, curr.height);
 
                 while (curr.width > dw * 2 || curr.height > dh * 2) {
                     const nextW = Math.max(Math.round(dw), Math.round(curr.width / 2));
@@ -1146,18 +873,11 @@
             }
         }
 
-        /**
-         * High-Quality WebP Encoding strictly under 495 KB
-         * Tries quality 0.95 first; only binary searches if > 495 KB.
-         */
-        function canvasToBlob(canvas, mime, quality) {
-            return new Promise((resolve) => canvas.toBlob(resolve, mime, quality));
-        }
-
+        // Binary-search WebP encoder: preserves maximum sharpness (starts at 95%) while strictly < 500KB
         async function encodeWebPUnder500KB(canvas) {
             const LIMIT = 495 * 1024;
             const q95 = await canvasToBlob(canvas, 'image/webp', 0.95);
-            if (!q95) throw new Error('WebP encoding not supported');
+            if (!q95) throw new Error('مرورگر از خروجی WebP پشتیبانی نمی‌کند');
             if (q95.size <= LIMIT) return { blob: q95, quality: 0.95 };
 
             let low = 0.40;
@@ -1188,9 +908,7 @@
             return { blob: fallback, quality: q };
         }
 
-        /**
-         * Render an item onto an EXACT 1000x1000 canvas and encode WebP < 500 KB
-         */
+        // Renders exact 1000x1000 output (instantly re-callable when changing bg/padding/frame)
         async function renderItemOutput(item) {
             const SIZE = 1000;
             const outCanvas = document.createElement('canvas');
@@ -1205,17 +923,10 @@
                 ctx.clearRect(0, 0, SIZE, SIZE);
             }
 
-            let srcCanvas;
-            let bbox;
-
-            if (item.useAi && item.maskCanvas) {
-                const comp = compositeWithDecontamination(item.sourceCanvas, item.maskCanvas);
-                srcCanvas = comp.canvas;
-                bbox = comp.bbox;
-            } else {
-                srcCanvas = item.sourceCanvas;
-                bbox = { x: 0, y: 0, w: srcCanvas.width, h: srcCanvas.height };
-            }
+            const srcCanvas = (item.useCutout && item.cutoutCanvas) ? item.cutoutCanvas : item.sourceCanvas;
+            const bbox = (item.useCutout && item.cutoutCanvas)
+                ? computeAlphaBoundingBox(item.cutoutCanvas)
+                : { x: 0, y: 0, w: srcCanvas.width, h: srcCanvas.height };
 
             if (state.frameMode === 'contain') {
                 const padRatio = 1 - (state.paddingPct * 2) / 100;
@@ -1225,15 +936,14 @@
                 const dh = bbox.h * scale;
                 const dx = (SIZE - dw) / 2;
                 const dy = (SIZE - dh) / 2;
-                drawStepped(ctx, srcCanvas, bbox.x, bbox.y, bbox.w, bbox.h, dx, dy, dw, dh);
+                drawHighQuality(ctx, srcCanvas, bbox.x, bbox.y, bbox.w, bbox.h, dx, dy, dw, dh);
             } else {
-                // Center crop to fill 1000x1000
                 const scale = Math.max(SIZE / bbox.w, SIZE / bbox.h);
                 const cropW = SIZE / scale;
                 const cropH = SIZE / scale;
                 const sx = bbox.x + (bbox.w - cropW) / 2;
                 const sy = bbox.y + (bbox.h - cropH) / 2;
-                drawStepped(ctx, srcCanvas, sx, sy, cropW, cropH, 0, 0, SIZE, SIZE);
+                drawHighQuality(ctx, srcCanvas, sx, sy, cropW, cropH, 0, 0, SIZE, SIZE);
             }
 
             const { blob, quality } = await encodeWebPUnder500KB(outCanvas);
@@ -1243,11 +953,61 @@
             item.outputSize = blob.size;
             item.qualityPct = Math.round(quality * 100);
             item.status = 'ready';
+            item.errorMsg = '';
         }
 
         // =====================================================================
-        // SEQUENTIAL PROCESSING QUEUE (1-BY-1 FOR LOW WINDOWS RAM)
+        // SEQUENTIAL PROCESSING QUEUE
         // =====================================================================
+        async function processSingleItem(item, forceApi = false) {
+            const shouldUseApi = forceApi
+                || state.procMode === 'always'
+                || (state.procMode === 'smart' && !item.isCleanBg);
+
+            if (!shouldUseApi) {
+                item.useCutout = false;
+                item.skippedCleanBg = (state.procMode === 'smart' && item.isCleanBg);
+                await renderItemOutput(item);
+                return;
+            }
+
+            // Already have cutout from API? Reuse without spending extra credits!
+            if (item.cutoutCanvas && !forceApi) {
+                item.useCutout = true;
+                item.skippedCleanBg = false;
+                await renderItemOutput(item);
+                return;
+            }
+
+            item.status = 'processing';
+            item.errorMsg = '';
+            renderCards();
+
+            try {
+                const { cutoutCanvas, remainingCredits } = await callBackgroundRemovalAPI(item.sourceCanvas);
+                item.cutoutCanvas = cutoutCanvas;
+                item.useCutout = true;
+                item.skippedCleanBg = false;
+                await renderItemOutput(item);
+                if (remainingCredits !== null) {
+                    showToast(`حذف پس‌زمینه انجام شد • اعتبار باقی‌مانده: ${remainingCredits}`, 'success');
+                }
+            } catch (err) {
+                item.status = 'error';
+                if (err.message === 'NO_API_KEY') {
+                    item.errorMsg = 'کلید API وارد نشده است. کلید را در کادر بالا وارد کنید یا روی «تبدیل مستقیم» بزنید.';
+                    document.getElementById('apiKeyInput').focus();
+                    showToast('لطفاً کلید API را در کادر بالا وارد و ذخیره کنید', 'error');
+                } else if (err.message === 'NO_ENDPOINT') {
+                    item.errorMsg = 'آدرس Endpoint دلخواه وارد نشده است.';
+                    document.getElementById('customEndpointInput').focus();
+                } else {
+                    item.errorMsg = err.message || 'خطا در ارتباط با سرویس API';
+                    showToast(item.errorMsg, 'error');
+                }
+            }
+        }
+
         async function processQueue() {
             if (state.isProcessingQueue) return;
             state.isProcessingQueue = true;
@@ -1255,34 +1015,7 @@
             while (state.queue.length > 0) {
                 const item = state.queue.shift();
                 if (!state.items.includes(item)) continue;
-
-                try {
-                    const shouldRunAI =
-                        state.procMode === 'all' ||
-                        (state.procMode === 'smart' && !item.isCleanBg);
-
-                    if (shouldRunAI) {
-                        item.status = 'processing';
-                        renderCards();
-
-                        if (!item.maskCanvas) {
-                            const dataUrl = item.sourceCanvas.toDataURL('image/jpeg', 0.94);
-                            const rawAlpha = await segmentWithWorker(dataUrl);
-                            const polishedAlpha = polishAlphaMask1024(rawAlpha);
-                            item.maskCanvas = alphaArrayToMaskCanvas(polishedAlpha);
-                        }
-                        item.useAi = true;
-                    } else {
-                        item.useAi = false;
-                    }
-
-                    await renderItemOutput(item);
-                } catch (err) {
-                    console.error('Processing error:', err);
-                    item.status = 'error';
-                    setEngineBanner('error');
-                }
-
+                await processSingleItem(item, false);
                 renderCards();
                 updateDownloadAllBtn();
             }
@@ -1313,9 +1046,11 @@
                         isUpscaled: img.naturalWidth < 1000 || img.naturalHeight < 1000,
                         sourceCanvas,
                         isCleanBg,
-                        maskCanvas: null,
-                        useAi: false,
-                        status: 'queued', // 'queued' | 'processing' | 'ready' | 'error'
+                        cutoutCanvas: null,
+                        useCutout: false,
+                        skippedCleanBg: false,
+                        status: 'queued',
+                        errorMsg: '',
                         showBefore: false,
                         outputBlob: null,
                         outputUrl: null,
@@ -1352,7 +1087,7 @@
         }
 
         function downloadSingleWebP(item) {
-            if (!item?.outputBlob) return;
+            if (!item || !item.outputBlob) return;
             const url = URL.createObjectURL(item.outputBlob);
             const a = document.createElement('a');
             a.style.display = 'none';
@@ -1389,30 +1124,30 @@
                 if (item.status === 'queued') {
                     statusBadgeHtml = `<span class="text-[11px] font-bold px-2.5 py-1 rounded-xl bg-gray-100 text-gray-600">در صف پردازش...</span>`;
                 } else if (item.status === 'processing') {
-                    statusBadgeHtml = `<span class="text-[11px] font-bold px-2.5 py-1 rounded-xl bg-pink-50 text-studio-primaryHover border border-pink-200 animate-pulse">در حال حذف پس‌زمینه با RMBG-1.4...</span>`;
+                    statusBadgeHtml = `<span class="text-[11px] font-bold px-2.5 py-1 rounded-xl bg-pink-50 text-studio-primaryHover border border-pink-200 animate-pulse">در حال حذف پس‌زمینه روی سرور API...</span>`;
                 } else if (item.status === 'error') {
-                    statusBadgeHtml = `<span class="text-[11px] font-bold px-2.5 py-1 rounded-xl bg-red-50 text-red-700 border border-red-200">خطا در پردازش AI</span>`;
-                } else if (item.useAi) {
-                    statusBadgeHtml = `<span class="text-[11px] font-bold px-2.5 py-1 rounded-xl bg-pink-50 text-studio-primaryHover border border-pink-200">✨ پس‌زمینه با هوش مصنوعی حذف شد</span>`;
-                } else if (item.isCleanBg) {
-                    statusBadgeHtml = `<span class="text-[11px] font-bold px-2.5 py-1 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200">⚡ پس‌زمینه سفید/شفاف تشخیص داده شد — حفظ ۱۰۰٪ کیفیت</span>`;
+                    statusBadgeHtml = `<div class="text-[11px] font-bold px-3 py-2 rounded-xl bg-red-50 text-red-700 border border-red-200 leading-relaxed">${item.errorMsg || 'خطا در پردازش'}</div>`;
+                } else if (item.useCutout) {
+                    statusBadgeHtml = `<span class="text-[11px] font-bold px-2.5 py-1 rounded-xl bg-pink-50 text-studio-primaryHover border border-pink-200">✨ پس‌زمینه با API استودیویی حذف شد</span>`;
+                } else if (item.skippedCleanBg) {
+                    statusBadgeHtml = `<span class="text-[11px] font-bold px-2.5 py-1 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200">✓ پس‌زمینه سفید تشخیص داده شد (بدون مصرف اعتبار)</span>`;
                 } else {
-                    statusBadgeHtml = `<span class="text-[11px] font-bold px-2.5 py-1 rounded-xl bg-blue-50 text-blue-700 border border-blue-200">⚡ تبدیل مستقیم سایز و WebP</span>`;
+                    statusBadgeHtml = `<span class="text-[11px] font-bold px-2.5 py-1 rounded-xl bg-blue-50 text-blue-700 border border-blue-200">⚡ تبدیل مستقیم به ۱۰۰۰×۱۰۰۰ WebP</span>`;
                 }
 
                 const card = document.createElement('div');
                 card.className = 'studio-card rounded-3xl overflow-hidden flex flex-col justify-between transition hover:shadow-lg';
                 card.innerHTML = `
                     <!-- Preview Box -->
-                    <div class="relative aspect-square ${state.bgColor === 'transparent' || item.showBefore ? 'checkerboard' : ''} border-b border-studio-accent overflow-hidden flex items-center justify-center" style="${previewBgStyle}">
+                    <div class="relative aspect-square ${state.bgColor === 'transparent' || item.showBefore || !isReady ? 'checkerboard' : ''} border-b border-studio-accent overflow-hidden flex items-center justify-center" style="${isReady ? previewBgStyle : ''}">
                         <img src="${(isReady && !item.showBefore) ? item.outputUrl : item.origUrl}"
                              alt="${item.name}"
                              class="w-full h-full object-contain transition-opacity duration-200">
 
                         <!-- Top Right Badges -->
                         <div class="absolute top-3 right-3 flex flex-col gap-1 pointer-events-none">
-                            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${item.showBefore ? 'bg-gray-800/85' : 'bg-studio-primary'} text-white shadow-sm w-fit" dir="ltr">
-                                ${item.showBefore ? `قبل (${item.origW}×${item.origH})` : '1000×1000 px'}
+                            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${item.showBefore || !isReady ? 'bg-gray-800/85' : 'bg-studio-primary'} text-white shadow-sm w-fit" dir="ltr">
+                                ${item.showBefore || !isReady ? `${item.origW}×${item.origH} px` : '1000×1000 px'}
                             </span>
                             ${item.isUpscaled && !item.showBefore && isReady ? `
                                 <span class="px-2 py-0.5 rounded-full text-[9px] font-bold bg-indigo-600/90 text-white shadow-sm w-fit">
@@ -1432,9 +1167,9 @@
 
                         <!-- Processing Spinner Overlay -->
                         ${item.status === 'processing' ? `
-                            <div class="absolute inset-0 bg-white/75 backdrop-blur-xs flex flex-col items-center justify-center gap-2.5 p-4 text-center">
+                            <div class="absolute inset-0 bg-white/80 backdrop-blur-xs flex flex-col items-center justify-center gap-2.5 p-4 text-center">
                                 <div class="w-10 h-10 border-4 border-pink-200 border-t-studio-primary rounded-full animate-spin"></div>
-                                <span class="text-xs font-extrabold text-studio-primaryHover">در حال پردازش دقیق لبه‌ها...</span>
+                                <span class="text-xs font-extrabold text-studio-primaryHover">در حال حذف پس‌زمینه روی سرور...</span>
                             </div>
                         ` : ''}
                     </div>
@@ -1468,27 +1203,41 @@
 
                         <!-- Actions -->
                         <div class="flex flex-wrap items-center gap-2 pt-1">
-                            <button type="button" data-action="download" data-id="${item.id}" ${isReady ? '' : 'disabled'}
-                                class="flex-1 min-w-[120px] py-2.5 px-3 rounded-xl text-xs font-extrabold bg-studio-primary hover:bg-studio-primaryHover disabled:bg-gray-200 disabled:text-gray-400 disabled:cursor-not-allowed text-white shadow-sm transition flex items-center justify-center gap-1.5 cursor-pointer">
-                                <i data-lucide="download" class="w-3.5 h-3.5"></i>
-                                <span>دانلود WebP</span>
-                            </button>
-
-                            ${isReady && item.useAi && item.maskCanvas ? `
-                                <button type="button" data-action="brush" data-id="${item.id}"
-                                    class="py-2.5 px-3 rounded-xl text-xs font-bold bg-studio-soft hover:bg-studio-accent text-studio-primaryHover border border-pink-200 transition flex items-center justify-center gap-1 cursor-pointer"
-                                    title="اصلاح نرم لبه‌ها با قلم‌مو">
-                                    <i data-lucide="paintbrush" class="w-3.5 h-3.5"></i>
-                                    <span>قلم‌مو</span>
+                            ${item.status === 'error' ? `
+                                <button type="button" data-action="retryApi" data-id="${item.id}"
+                                    class="flex-1 py-2.5 px-3 rounded-xl text-xs font-extrabold bg-studio-primary hover:bg-studio-primaryHover text-white shadow-sm transition flex items-center justify-center gap-1.5 cursor-pointer">
+                                    <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                                    <span>تلاش مجدد با API</span>
                                 </button>
-                            ` : ''}
+                                <button type="button" data-action="convertDirect" data-id="${item.id}"
+                                    class="py-2.5 px-3 rounded-xl text-xs font-bold bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 transition cursor-pointer">
+                                    تبدیل مستقیم
+                                </button>
+                            ` : `
+                                <button type="button" data-action="download" data-id="${item.id}" ${isReady ? '' : 'disabled'}
+                                    class="flex-1 min-w-[115px] py-2.5 px-3 rounded-xl text-xs font-extrabold bg-studio-primary hover:bg-studio-primaryHover disabled:bg-gray-200 disabled:text-gray-400 disabled:cursor-not-allowed text-white shadow-sm transition flex items-center justify-center gap-1.5 cursor-pointer">
+                                    <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                                    <span>دانلود WebP</span>
+                                </button>
 
-                            <button type="button" data-action="toggleMode" data-id="${item.id}" ${item.status === 'processing' ? 'disabled' : ''}
-                                class="py-2.5 px-3 rounded-xl text-xs font-bold bg-gray-50 hover:bg-studio-soft text-gray-700 hover:text-studio-primaryHover border border-gray-200 transition flex items-center justify-center gap-1 cursor-pointer"
-                                title="${item.useAi ? 'استفاده از عکس اصلی' : 'حذف پس‌زمینه با هوش مصنوعی'}">
-                                <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-                                <span>${item.useAi ? 'عکس اصلی' : 'حذف پس‌زمینه'}</span>
-                            </button>
+                                ${isReady && !item.useCutout ? `
+                                    <button type="button" data-action="retryApi" data-id="${item.id}"
+                                        class="py-2.5 px-3 rounded-xl text-xs font-bold bg-pink-50 hover:bg-pink-100 text-studio-primaryHover border border-pink-200 transition flex items-center justify-center gap-1 cursor-pointer"
+                                        title="حذف پس‌زمینه این عکس با API">
+                                        <i data-lucide="wand-2" class="w-3.5 h-3.5"></i>
+                                        <span>حذف با API</span>
+                                    </button>
+                                ` : ''}
+
+                                ${isReady && item.useCutout && item.cutoutCanvas ? `
+                                    <button type="button" data-action="brush" data-id="${item.id}"
+                                        class="py-2.5 px-3 rounded-xl text-xs font-bold bg-studio-soft hover:bg-studio-accent text-studio-primaryHover border border-pink-200 transition flex items-center justify-center gap-1 cursor-pointer"
+                                        title="اصلاح دستی لبه‌ها با قلم‌مو">
+                                        <i data-lucide="paintbrush" class="w-3.5 h-3.5"></i>
+                                        <span>قلم‌مو</span>
+                                    </button>
+                                ` : ''}
+                            `}
 
                             <button type="button" data-action="delete" data-id="${item.id}"
                                 class="py-2.5 px-2.5 rounded-xl text-xs font-bold bg-gray-50 hover:bg-red-50 text-gray-400 hover:text-red-600 border border-gray-200 transition cursor-pointer"
@@ -1501,220 +1250,24 @@
                 grid.appendChild(card);
             });
 
-            lucide.createIcons({ root: grid });
+            if (window.lucide) {
+                lucide.createIcons({ root: grid });
+            }
         }
 
         // =====================================================================
-        // SOFT-EDGE BRUSH REFINEMENT MODAL LOGIC
+        // SETTINGS CONTROLS & EVENT LISTENERS
         // =====================================================================
-        const brushModal = document.getElementById('brushModal');
-        const brushCanvas = document.getElementById('brushCanvas');
-        const brushCtx = brushCanvas.getContext('2d');
-
-        const brushState = {
-            item: null,
-            tool: 'keep',      // 'keep' | 'erase'
-            size: 32,
-            showGhost: true,
-            isDrawing: false,
-            workMask: null,    // 1024x1024 working copy of alpha mask
-            history: []
+        const PROC_HINTS = {
+            smart: 'اگر پس‌زمینه عکس از قبل سفید باشد، بدون مصرف اعتبار API و با کیفیت ۱۰۰٪ تبدیل می‌شود.',
+            always: 'تمام عکس‌ها برای حذف پس‌زمینه به سرور API ارسال می‌شوند.',
+            direct: 'کاملاً رایگان و بدون نیاز به کلید API — فقط ارتقا/برش ۱۰۰۰×۱۰۰۰ و تبدیل به WebP زیر ۵۰۰ کیلوبایت.'
         };
 
-        function openBrushModal(item) {
-            if (!item?.maskCanvas) return;
-            brushState.item = item;
-            brushState.history = [];
-            brushState.isDrawing = false;
-
-            const work = document.createElement('canvas');
-            work.width = 1024;
-            work.height = 1024;
-            work.getContext('2d').drawImage(item.maskCanvas, 0, 0);
-            brushState.workMask = work;
-
-            // Display canvas scaled to match original aspect ratio (max 900px)
-            const aspect = item.sourceCanvas.width / item.sourceCanvas.height;
-            if (aspect >= 1) {
-                brushCanvas.width = 800;
-                brushCanvas.height = Math.round(800 / aspect);
-            } else {
-                brushCanvas.height = 800;
-                brushCanvas.width = Math.round(800 * aspect);
-            }
-
-            document.getElementById('brushUndoBtn').disabled = true;
-            brushModal.classList.remove('hidden');
-            renderBrushPreview();
-        }
-
-        function renderBrushPreview() {
-            const item = brushState.item;
-            if (!item || !brushState.workMask) return;
-            const w = brushCanvas.width;
-            const h = brushCanvas.height;
-
-            brushCtx.clearRect(0, 0, w, h);
-
-            // Optional ghost of original image underneath
-            if (brushState.showGhost) {
-                brushCtx.save();
-                brushCtx.globalAlpha = 0.28;
-                brushCtx.drawImage(item.sourceCanvas, 0, 0, w, h);
-                brushCtx.restore();
-            }
-
-            // Masked foreground on top
-            const fg = document.createElement('canvas');
-            fg.width = w;
-            fg.height = h;
-            const fCtx = fg.getContext('2d');
-            fCtx.drawImage(item.sourceCanvas, 0, 0, w, h);
-            fCtx.globalCompositeOperation = 'destination-in';
-            fCtx.drawImage(brushState.workMask, 0, 0, w, h);
-
-            brushCtx.drawImage(fg, 0, 0);
-        }
-
-        function paintOnMask(e) {
-            const rect = brushCanvas.getBoundingClientRect();
-            const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-            const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-            const nx = (clientX - rect.left) / rect.width;
-            const ny = (clientY - rect.top) / rect.height;
-
-            const mx = nx * 1024;
-            const my = ny * 1024;
-            const radius = brushState.size * 1.4;
-
-            const mCtx = brushState.workMask.getContext('2d');
-            mCtx.save();
-            const grad = mCtx.createRadialGradient(mx, my, radius * 0.25, mx, my, radius);
-            if (brushState.tool === 'keep') {
-                mCtx.globalCompositeOperation = 'source-over';
-                grad.addColorStop(0, 'rgba(255,255,255,1)');
-                grad.addColorStop(1, 'rgba(255,255,255,0)');
-            } else {
-                mCtx.globalCompositeOperation = 'destination-out';
-                grad.addColorStop(0, 'rgba(0,0,0,1)');
-                grad.addColorStop(1, 'rgba(0,0,0,0)');
-            }
-            mCtx.fillStyle = grad;
-            mCtx.beginPath();
-            mCtx.arc(mx, my, radius, 0, Math.PI * 2);
-            mCtx.fill();
-            mCtx.restore();
-
-            renderBrushPreview();
-        }
-
-        function pushBrushHistory() {
-            const snap = document.createElement('canvas');
-            snap.width = 1024;
-            snap.height = 1024;
-            snap.getContext('2d').drawImage(brushState.workMask, 0, 0);
-            brushState.history.push(snap);
-            if (brushState.history.length > 15) brushState.history.shift();
-            document.getElementById('brushUndoBtn').disabled = false;
-        }
-
-        brushCanvas.addEventListener('pointerdown', (e) => {
-            e.preventDefault();
-            pushBrushHistory();
-            brushState.isDrawing = true;
-            paintOnMask(e);
-        });
-        window.addEventListener('pointermove', (e) => {
-            if (brushState.isDrawing) paintOnMask(e);
-        });
-        window.addEventListener('pointerup', () => {
-            brushState.isDrawing = false;
-        });
-
-        document.querySelectorAll('.brush-tool-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                brushState.tool = btn.dataset.brush;
-                document.querySelectorAll('.brush-tool-btn').forEach(b => {
-                    const active = b.dataset.brush === brushState.tool;
-                    if (active && brushState.tool === 'keep') {
-                        b.className = 'brush-tool-btn ring-2 ring-emerald-500 bg-emerald-50 text-emerald-800 px-3.5 py-2 rounded-xl text-xs font-bold border border-emerald-200 flex items-center gap-1.5 transition cursor-pointer';
-                    } else if (active && brushState.tool === 'erase') {
-                        b.className = 'brush-tool-btn ring-2 ring-red-500 bg-red-50 text-red-800 px-3.5 py-2 rounded-xl text-xs font-bold border border-red-200 flex items-center gap-1.5 transition cursor-pointer';
-                    } else {
-                        b.className = 'brush-tool-btn bg-white hover:bg-gray-50 text-gray-700 px-3.5 py-2 rounded-xl text-xs font-bold border border-gray-200 flex items-center gap-1.5 transition cursor-pointer';
-                    }
-                });
-            });
-        });
-
-        document.getElementById('brushSizeSlider').addEventListener('input', (e) => {
-            brushState.size = parseInt(e.target.value, 10);
-            document.getElementById('brushSizeVal').textContent = brushState.size;
-        });
-
-        document.getElementById('ghostToggle').addEventListener('change', (e) => {
-            brushState.showGhost = e.target.checked;
-            renderBrushPreview();
-        });
-
-        document.getElementById('brushUndoBtn').addEventListener('click', () => {
-            if (brushState.history.length === 0) return;
-            const prev = brushState.history.pop();
-            const mCtx = brushState.workMask.getContext('2d');
-            mCtx.clearRect(0, 0, 1024, 1024);
-            mCtx.drawImage(prev, 0, 0);
-            document.getElementById('brushUndoBtn').disabled = brushState.history.length === 0;
-            renderBrushPreview();
-        });
-
-        const closeBrushModal = () => {
-            brushModal.classList.add('hidden');
-            brushState.item = null;
-        };
-        document.getElementById('closeBrushModalBtn').addEventListener('click', closeBrushModal);
-        document.getElementById('cancelBrushBtn').addEventListener('click', closeBrushModal);
-
-        document.getElementById('saveBrushBtn').addEventListener('click', async () => {
-            const item = brushState.item;
-            if (!item || !brushState.workMask) return;
-            const mCtx = item.maskCanvas.getContext('2d');
-            mCtx.clearRect(0, 0, 1024, 1024);
-            mCtx.drawImage(brushState.workMask, 0, 0);
-            closeBrushModal();
-            await renderItemOutput(item);
-            renderCards();
-            showToast('اصلاح لبه‌ها اعمال و خروجی ۱۰۰۰×۱۰۰۰ به‌روز شد', 'success');
-        });
-
-        // =====================================================================
-        // UI EVENT LISTENERS
-        // =====================================================================
-        const dropZone = document.getElementById('dropZone');
-        const fileInput = document.getElementById('fileInput');
-        dropZone.addEventListener('click', () => fileInput.click());
-        dropZone.addEventListener('dragover', (e) => {
-            e.preventDefault();
-            dropZone.classList.add('border-studio-primary', 'bg-studio-soft');
-        });
-        dropZone.addEventListener('dragleave', () => {
-            dropZone.classList.remove('border-studio-primary', 'bg-studio-soft');
-        });
-        dropZone.addEventListener('drop', (e) => {
-            e.preventDefault();
-            dropZone.classList.remove('border-studio-primary', 'bg-studio-soft');
-            if (e.dataTransfer.files?.length) handleFiles(e.dataTransfer.files);
-        });
-        fileInput.addEventListener('change', (e) => {
-            if (e.target.files?.length) {
-                handleFiles(e.target.files);
-                fileInput.value = '';
-            }
-        });
-
-        // Processing mode toggle
         document.querySelectorAll('.proc-btn').forEach(btn => {
             btn.addEventListener('click', () => {
                 state.procMode = btn.dataset.proc;
+                document.getElementById('procHintText').textContent = PROC_HINTS[state.procMode];
                 document.querySelectorAll('.proc-btn').forEach(b => {
                     const active = b.dataset.proc === state.procMode;
                     b.className = active
@@ -1724,7 +1277,6 @@
             });
         });
 
-        // Re-render all ready outputs instantly (NO AI re-run)
         async function reRenderAllReady() {
             for (const item of state.items) {
                 if (item.status === 'ready') {
@@ -1734,7 +1286,6 @@
             renderCards();
         }
 
-        // Background color selector
         document.querySelectorAll('.bg-btn').forEach(btn => {
             btn.addEventListener('click', async () => {
                 state.bgColor = btn.dataset.bg;
@@ -1748,7 +1299,6 @@
             });
         });
 
-        // Framing mode toggle
         document.querySelectorAll('.frame-btn').forEach(btn => {
             btn.addEventListener('click', async () => {
                 state.frameMode = btn.dataset.frame;
@@ -1763,7 +1313,6 @@
             });
         });
 
-        // Padding slider
         const paddingSlider = document.getElementById('paddingSlider');
         paddingSlider.addEventListener('input', (e) => {
             state.paddingPct = parseInt(e.target.value, 10);
@@ -1771,21 +1320,7 @@
         });
         paddingSlider.addEventListener('change', reRenderAllReady);
 
-        // Retry Engine Button
-        document.getElementById('engineRetryBtn').addEventListener('click', () => {
-            terminateWorker();
-            state.useMainThreadFallback = false;
-            state.mainThreadEngine = null;
-            const failed = state.items.filter(i => i.status === 'error');
-            failed.forEach(item => {
-                item.status = 'queued';
-                state.queue.push(item);
-            });
-            renderCards();
-            processQueue();
-        });
-
-        // Card Actions
+        // Card Action Delegation
         document.getElementById('cardsGrid').addEventListener('click', async (e) => {
             const btn = e.target.closest('button[data-action]');
             if (!btn) return;
@@ -1800,34 +1335,16 @@
                 renderCards();
             } else if (action === 'brush') {
                 openBrushModal(item);
-            } else if (action === 'toggleMode') {
-                if (item.useAi) {
-                    item.useAi = false;
-                    await renderItemOutput(item);
-                    renderCards();
-                } else {
-                    if (item.maskCanvas) {
-                        item.useAi = true;
-                        await renderItemOutput(item);
-                        renderCards();
-                    } else {
-                        item.status = 'processing';
-                        renderCards();
-                        try {
-                            const dataUrl = item.sourceCanvas.toDataURL('image/jpeg', 0.94);
-                            const rawAlpha = await segmentWithWorker(dataUrl);
-                            const polishedAlpha = polishAlphaMask1024(rawAlpha);
-                            item.maskCanvas = alphaArrayToMaskCanvas(polishedAlpha);
-                            item.useAi = true;
-                            await renderItemOutput(item);
-                        } catch (err) {
-                            item.status = 'error';
-                            setEngineBanner('error');
-                        }
-                        renderCards();
-                        updateDownloadAllBtn();
-                    }
-                }
+            } else if (action === 'retryApi') {
+                await processSingleItem(item, true);
+                renderCards();
+                updateDownloadAllBtn();
+            } else if (action === 'convertDirect') {
+                item.useCutout = false;
+                item.skippedCleanBg = false;
+                await renderItemOutput(item);
+                renderCards();
+                updateDownloadAllBtn();
             } else if (action === 'delete') {
                 if (item.origUrl) URL.revokeObjectURL(item.origUrl);
                 if (item.outputUrl) URL.revokeObjectURL(item.outputUrl);
@@ -1837,7 +1354,6 @@
             }
         });
 
-        // Clear All
         document.getElementById('clearAllBtn').addEventListener('click', () => {
             state.items.forEach(item => {
                 if (item.origUrl) URL.revokeObjectURL(item.origUrl);
@@ -1849,7 +1365,7 @@
             updateDownloadAllBtn();
         });
 
-        // Download All ZIP
+        // Batch ZIP Download
         document.getElementById('downloadAllBtn').addEventListener('click', async () => {
             const ready = state.items.filter(i => i.status === 'ready' && i.outputBlob);
             if (ready.length === 0) return;
@@ -1882,6 +1398,254 @@
                 }
             }
             ready.forEach((item, idx) => setTimeout(() => downloadSingleWebP(item), idx * 350));
+        });
+
+        // =====================================================================
+        // DRAG & DROP / FILE INPUT UPLOAD HANDLERS
+        // =====================================================================
+        const dropZone = document.getElementById('dropZone');
+        const fileInput = document.getElementById('fileInput');
+
+        dropZone.addEventListener('click', () => fileInput.click());
+
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files && e.target.files.length > 0) {
+                handleFiles(e.target.files);
+                fileInput.value = '';
+            }
+        });
+
+        dropZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropZone.classList.add('border-studio-primary', 'bg-studio-soft');
+        });
+
+        dropZone.addEventListener('dragleave', () => {
+            dropZone.classList.remove('border-studio-primary', 'bg-studio-soft');
+        });
+
+        dropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropZone.classList.remove('border-studio-primary', 'bg-studio-soft');
+            if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+                handleFiles(e.dataTransfer.files);
+            }
+        });
+
+        // =====================================================================
+        // LIGHTWEIGHT SOFT-EDGE BRUSH REFINEMENT MODAL
+        // =====================================================================
+        const brushModal = document.getElementById('brushModal');
+        const brushCanvas = document.getElementById('brushCanvas');
+        const brushCtx = brushCanvas.getContext('2d');
+
+        const brushState = {
+            item: null,
+            mode: 'erase',
+            size: 32,
+            showGhost: true,
+            isDrawing: false,
+            lastPt: null,
+            editCanvas: null,
+            editCtx: null,
+            undoStack: []
+        };
+
+        function updateBrushUndoBtn() {
+            document.getElementById('brushUndoBtn').disabled = brushState.undoStack.length === 0;
+        }
+
+        function renderBrushPreview() {
+            const item = brushState.item;
+            if (!item || !brushState.editCanvas) return;
+            const w = brushCanvas.width;
+            const h = brushCanvas.height;
+
+            brushCtx.clearRect(0, 0, w, h);
+
+            if (brushState.showGhost) {
+                brushCtx.save();
+                brushCtx.globalAlpha = 0.28;
+                brushCtx.drawImage(item.sourceCanvas, 0, 0, w, h);
+                brushCtx.restore();
+            }
+
+            brushCtx.drawImage(brushState.editCanvas, 0, 0, w, h);
+        }
+
+        function openBrushModal(item) {
+            if (!item || !item.cutoutCanvas) return;
+            brushState.item = item;
+            brushState.isDrawing = false;
+            brushState.lastPt = null;
+            brushState.undoStack = [];
+
+            const copy = document.createElement('canvas');
+            copy.width = item.cutoutCanvas.width;
+            copy.height = item.cutoutCanvas.height;
+            const cCtx = copy.getContext('2d', { willReadFrequently: true });
+            cCtx.drawImage(item.cutoutCanvas, 0, 0);
+            brushState.editCanvas = copy;
+            brushState.editCtx = cCtx;
+
+            const aspect = item.sourceCanvas.width / item.sourceCanvas.height;
+            if (aspect >= 1) {
+                brushCanvas.width = 800;
+                brushCanvas.height = Math.round(800 / aspect);
+            } else {
+                brushCanvas.height = 640;
+                brushCanvas.width = Math.round(640 * aspect);
+            }
+
+            updateBrushUndoBtn();
+            brushModal.classList.remove('hidden');
+            renderBrushPreview();
+            if (window.lucide) {
+                lucide.createIcons({ root: brushModal });
+            }
+        }
+
+        function closeBrushModal() {
+            brushModal.classList.add('hidden');
+            brushState.item = null;
+            brushState.editCanvas = null;
+            brushState.editCtx = null;
+            brushState.undoStack = [];
+        }
+
+        function getBrushPoint(e) {
+            const rect = brushCanvas.getBoundingClientRect();
+            const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+            const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+            const nx = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+            const ny = Math.max(0, Math.min(1, (clientY - rect.top) / rect.height));
+            return {
+                x: nx * brushState.editCanvas.width,
+                y: ny * brushState.editCanvas.height
+            };
+        }
+
+        function stampBrushAt(x, y) {
+            const ctx = brushState.editCtx;
+            const item = brushState.item;
+            if (!ctx || !item) return;
+
+            const r = Math.max(5, brushState.size * (brushState.editCanvas.width / 700));
+
+            if (brushState.mode === 'erase') {
+                const grad = ctx.createRadialGradient(x, y, r * 0.5, x, y, r);
+                grad.addColorStop(0, 'rgba(0, 0, 0, 1)');
+                grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+                ctx.save();
+                ctx.globalCompositeOperation = 'destination-out';
+                ctx.fillStyle = grad;
+                ctx.beginPath();
+                ctx.arc(x, y, r, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            } else {
+                // Restore original image pixels inside soft circle
+                ctx.save();
+                ctx.beginPath();
+                ctx.arc(x, y, r, 0, Math.PI * 2);
+                ctx.clip();
+                ctx.drawImage(item.sourceCanvas, 0, 0, brushState.editCanvas.width, brushState.editCanvas.height);
+                ctx.restore();
+            }
+        }
+
+        function paintBrushLine(fromPt, toPt) {
+            const dx = toPt.x - fromPt.x;
+            const dy = toPt.y - fromPt.y;
+            const dist = Math.hypot(dx, dy);
+            const step = Math.max(3, brushState.size * 0.25);
+            const steps = Math.max(1, Math.ceil(dist / step));
+            for (let i = 0; i <= steps; i++) {
+                const t = i / steps;
+                stampBrushAt(fromPt.x + dx * t, fromPt.y + dy * t);
+            }
+        }
+
+        brushCanvas.addEventListener('pointerdown', (e) => {
+            if (!brushState.item || !brushState.editCtx) return;
+            e.preventDefault();
+            const snap = brushState.editCtx.getImageData(0, 0, brushState.editCanvas.width, brushState.editCanvas.height);
+            brushState.undoStack.push(snap);
+            if (brushState.undoStack.length > 15) brushState.undoStack.shift();
+            updateBrushUndoBtn();
+
+            brushState.isDrawing = true;
+            const pt = getBrushPoint(e);
+            brushState.lastPt = pt;
+            stampBrushAt(pt.x, pt.y);
+            renderBrushPreview();
+        });
+
+        brushCanvas.addEventListener('pointermove', (e) => {
+            if (!brushState.isDrawing || !brushState.item) return;
+            e.preventDefault();
+            const pt = getBrushPoint(e);
+            paintBrushLine(brushState.lastPt || pt, pt);
+            brushState.lastPt = pt;
+            renderBrushPreview();
+        });
+
+        window.addEventListener('pointerup', () => {
+            if (brushState.isDrawing) {
+                brushState.isDrawing = false;
+                brushState.lastPt = null;
+            }
+        });
+
+        document.querySelectorAll('.brush-tool-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                brushState.mode = btn.dataset.brush;
+                document.querySelectorAll('.brush-tool-btn').forEach(b => {
+                    const active = b.dataset.brush === brushState.mode;
+                    if (b.dataset.brush === 'keep') {
+                        b.className = active
+                            ? 'brush-tool-btn ring-2 ring-emerald-500 bg-emerald-50 text-emerald-800 px-3.5 py-2 rounded-xl text-xs font-bold border border-emerald-200 flex items-center gap-1.5 transition cursor-pointer'
+                            : 'brush-tool-btn bg-white hover:bg-emerald-50 text-gray-700 px-3.5 py-2 rounded-xl text-xs font-bold border border-gray-200 flex items-center gap-1.5 transition cursor-pointer';
+                    } else {
+                        b.className = active
+                            ? 'brush-tool-btn ring-2 ring-red-500 bg-red-50 text-red-800 px-3.5 py-2 rounded-xl text-xs font-bold border border-red-200 flex items-center gap-1.5 transition cursor-pointer'
+                            : 'brush-tool-btn bg-white hover:bg-red-50 text-gray-700 px-3.5 py-2 rounded-xl text-xs font-bold border border-gray-200 flex items-center gap-1.5 transition cursor-pointer';
+                    }
+                });
+            });
+        });
+
+        document.getElementById('brushSizeSlider').addEventListener('input', (e) => {
+            brushState.size = parseInt(e.target.value, 10);
+            document.getElementById('brushSizeVal').textContent = brushState.size;
+        });
+
+        document.getElementById('ghostToggle').addEventListener('change', (e) => {
+            brushState.showGhost = e.target.checked;
+            renderBrushPreview();
+        });
+
+        document.getElementById('brushUndoBtn').addEventListener('click', () => {
+            if (brushState.undoStack.length === 0 || !brushState.editCtx) return;
+            const prev = brushState.undoStack.pop();
+            brushState.editCtx.putImageData(prev, 0, 0);
+            updateBrushUndoBtn();
+            renderBrushPreview();
+        });
+
+        document.getElementById('closeBrushModalBtn').addEventListener('click', closeBrushModal);
+        document.getElementById('cancelBrushBtn').addEventListener('click', closeBrushModal);
+
+        document.getElementById('saveBrushBtn').addEventListener('click', async () => {
+            const item = brushState.item;
+            if (!item || !brushState.editCanvas) return;
+            item.cutoutCanvas = brushState.editCanvas;
+            item.useCutout = true;
+            closeBrushModal();
+            await renderItemOutput(item);
+            renderCards();
+            updateDownloadAllBtn();
+            showToast('اصلاحات ذخیره و خروجی ۱۰۰۰×۱۰۰۰ بروزرسانی شد ✓', 'success');
         });
     </script>
 </body>
